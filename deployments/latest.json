@@ -1,0 +1,69 @@
+{
+  "rules": {
+    "poolFeeBps": 1,
+    "orderFeeBps": 1,
+    "bridgeFeeBps": 1,
+    "minGasPriceWei": 0
+  },
+  "testnet": {
+    "chainId": 2000251,
+    "rpc": "http://127.0.0.1:8545",
+    "pool": "0xb85C5f73547f287E45687C35D450F1D64c9d958D",
+    "book": "0x08214EB149adf0afC8F8437c4ca3f6A412eaF83D",
+    "bridge": "0xfA2d5BbD5d05280A7062cb5a23560C306aCa150a",
+    "tokenA": "0x675a5aEc23154820a4209304871Bb83134CEDA40",
+    "tokenB": "0x14F78A3607abA647428EB71E1abC2f2246686fc6",
+    "block": {
+      "from": 3925,
+      "to": 3926,
+      "blockMs": 2000,
+      "waitedMs": 1726
+    },
+    "swapMs": 4275,
+    "orderMs": 4227,
+    "samples": {
+      "count": 8,
+      "medianInclusionMs": 4257,
+      "minInclusionMs": 4191,
+      "maxInclusionMs": 4289,
+      "maxFeeWei": "514409"
+    }
+  },
+  "mainnet": {
+    "chainId": 200025,
+    "rpc": "http://127.0.0.1:8547",
+    "pool": "0x57cbeF5175F1E068a0A84320d773830578F253bB",
+    "book": "0xE5ebC5bA8245A3a560a4Ad2448Ee1dc4A93d0f4a",
+    "bridge": "0x41eD55D10221DF00C30EEB51e98Af262E478b0CA",
+    "tokenA": "0x8DccAcBdCb784D72AEC6914DA0cdCa4AEBbDfc47",
+    "tokenB": "0x4C881435651556c10804b47797B836e1B901b9E1",
+    "wrapped": "0xa3F0d490E28454839ceAAB4E7A16ac6713f6950e",
+    "block": {
+      "from": 334,
+      "to": 335,
+      "blockMs": 1000,
+      "waitedMs": 1063
+    },
+    "swapMs": 4285,
+    "orderMs": 4228,
+    "samples": {
+      "count": 8,
+      "medianInclusionMs": 4247,
+      "minInclusionMs": 4223,
+      "maxInclusionMs": 4294,
+      "maxFeeWei": "0"
+    }
+  },
+  "bridge": {
+    "locked": "9999000000000000000",
+    "nonce": "1",
+    "release": {
+      "hash": "0x5979ee75ffc5a4707d0b88d423477478c7623c2111dc3d67b81849a6c3fbbc29",
+      "blockNumber": 340,
+      "gasUsed": "102331",
+      "feeWei": "0",
+      "ms": 4292
+    },
+    "ms": 8600
+  }
+}

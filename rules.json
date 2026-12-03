@@ -1,0 +1,30 @@
+{
+  "consensus": "qbft",
+  "blockPeriodSeconds": 1,
+  "requestTimeoutSeconds": 2,
+  "epochLength": 30000,
+  "gasLimit": 60000000,
+  "baseFeePerTxWei": "5000000000000",
+  "referenceGas": 21000,
+  "minGasPriceWei": 238095238,
+  "initialBaseFeeWei": 238095238,
+  "poolFeeBps": 1,
+  "orderFeeBps": 1,
+  "bridgeFeeBps": 1,
+  "testnet": {
+    "name": "Aegis Testnet",
+    "chainId": 2000251,
+    "rpc": "http://127.0.0.1:8545"
+  },
+  "mainnet": {
+    "name": "Aegis",
+    "chainId": 200025,
+    "rpc": "http://127.0.0.1:8547"
+  },
+  "performance": {
+    "solanaSlotMs": 400,
+    "solanaBaseFeeLamports": 5000,
+    "qbftMinimumBlockMs": 1000,
+    "reason": "Besu QBFT 的出块间隔最短是 1 秒。普通转账按 21000 gas 计，基础费大约是 0.000005 AEG。资金池、挂单、跨链另收 0.01%。"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "aegis-chain",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "trade": "node scripts/deploy-and-trade.mjs"
+  },
+  "dependencies": {
+    "ethers": "^6.15.0",
+    "solc": "^0.8.28"
+  }
+}

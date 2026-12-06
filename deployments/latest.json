@@ -3,30 +3,34 @@
     "poolFeeBps": 1,
     "orderFeeBps": 1,
     "bridgeFeeBps": 1,
-    "minGasPriceWei": 0
+    "minGasPriceWei": 238095238
   },
   "testnet": {
     "chainId": 2000251,
     "rpc": "http://127.0.0.1:8545",
-    "pool": "0xb85C5f73547f287E45687C35D450F1D64c9d958D",
-    "book": "0x08214EB149adf0afC8F8437c4ca3f6A412eaF83D",
-    "bridge": "0xfA2d5BbD5d05280A7062cb5a23560C306aCa150a",
-    "tokenA": "0x675a5aEc23154820a4209304871Bb83134CEDA40",
-    "tokenB": "0x14F78A3607abA647428EB71E1abC2f2246686fc6",
+    "pool": "0xc4D418D9203AA645f8934196045fE8AF0b58D9b8",
+    "book": "0xe8c98542Aa6d35AD17F0F31fBc0e93Ccd2E96338",
+    "bridge": "0x5B7af34f20CdD78FCfA260d348a75D20080E0729",
+    "tokenA": "0x6581d1271509AcA5Ff340c3Cf486C0C2f2993ec9",
+    "tokenB": "0xf0bCaF00ceb25169A4C02A44295929E13356C91b",
+    "usdae": "0xf0bCaF00ceb25169A4C02A44295929E13356C91b",
+    "waeg": "0x14F78A3607abA647428EB71E1abC2f2246686fc6",
+    "router": "0xb85C5f73547f287E45687C35D450F1D64c9d958D",
+    "wrapped": "0x675a5aEc23154820a4209304871Bb83134CEDA40",
     "block": {
-      "from": 3925,
-      "to": 3926,
+      "from": 1912,
+      "to": 1913,
       "blockMs": 2000,
-      "waitedMs": 1726
+      "waitedMs": 1383
     },
-    "swapMs": 4275,
-    "orderMs": 4227,
+    "swapMs": 4187,
+    "orderMs": 4163,
     "samples": {
       "count": 8,
-      "medianInclusionMs": 4257,
-      "minInclusionMs": 4191,
-      "maxInclusionMs": 4289,
-      "maxFeeWei": "514409"
+      "medianInclusionMs": 4204,
+      "minInclusionMs": 4168,
+      "maxInclusionMs": 4244,
+      "maxFeeWei": "514052"
     }
   },
   "mainnet": {
@@ -37,33 +41,36 @@
     "bridge": "0x41eD55D10221DF00C30EEB51e98Af262E478b0CA",
     "tokenA": "0x8DccAcBdCb784D72AEC6914DA0cdCa4AEBbDfc47",
     "tokenB": "0x4C881435651556c10804b47797B836e1B901b9E1",
+    "usdae": "0x4C881435651556c10804b47797B836e1B901b9E1",
+    "waeg": "0x1C14610F4E65aD9d3e8BEfd5c15a0Fd7851bE2B6",
+    "router": "0x0d350E0AD5Ec9e42f8D9041814Fa9668c8c0081a",
     "wrapped": "0xa3F0d490E28454839ceAAB4E7A16ac6713f6950e",
     "block": {
-      "from": 334,
-      "to": 335,
+      "from": 338,
+      "to": 339,
       "blockMs": 1000,
-      "waitedMs": 1063
+      "waitedMs": 1027
     },
-    "swapMs": 4285,
-    "orderMs": 4228,
+    "swapMs": 4215,
+    "orderMs": 4217,
     "samples": {
       "count": 8,
-      "medianInclusionMs": 4247,
-      "minInclusionMs": 4223,
-      "maxInclusionMs": 4294,
-      "maxFeeWei": "0"
+      "medianInclusionMs": 4180,
+      "minInclusionMs": 4162,
+      "maxInclusionMs": 4220,
+      "maxFeeWei": "514136"
     }
   },
   "bridge": {
     "locked": "9999000000000000000",
     "nonce": "1",
     "release": {
-      "hash": "0x5979ee75ffc5a4707d0b88d423477478c7623c2111dc3d67b81849a6c3fbbc29",
-      "blockNumber": 340,
+      "hash": "0x4af2ca60ad2c6e4be83ae2d6944eeddfef1d60028df2c88d6d6e7fd46a732aa2",
+      "blockNumber": 344,
       "gasUsed": "102331",
-      "feeWei": "0",
-      "ms": 4292
+      "feeWei": "716317",
+      "ms": 4188
     },
-    "ms": 8600
+    "ms": 8418
   }
 }

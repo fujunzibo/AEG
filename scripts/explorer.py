@@ -32,6 +32,10 @@ def _selector_map() -> dict[str, str]:
         "cancel(uint256)": "cancel",
         "lock(address,uint256,uint256,address)": "lock",
         "release(uint256,address,address,address,uint256,uint256)": "release",
+        "deposit()": "deposit",
+        "withdraw(uint256)": "withdraw",
+        "swapAegForToken(address,uint256)": "swapAegForToken",
+        "swapTokenForAeg(address,uint256,uint256)": "swapTokenForAeg",
     }
     if keccak is None:
         return {}
@@ -81,6 +85,93 @@ def rpc_batch(upstream: str, calls: list[tuple[str, list]], timeout: int = 60) -
     return results
 
 
+NAME_SELECTOR = "0x06fdde03"
+SYMBOL_SELECTOR = "0x95d89b41"
+DECIMALS_SELECTOR = "0x313ce567"
+SUPPLY_SELECTOR = "0x18160ddd"
+OWNER_SELECTOR = "0x8da5cb5b"
+TOKEN_QUERIES = {"aeg": "aeg", "usdae": "usdae"}
+
+
+def abi_word(data: str, index: int) -> bytes | None:
+    raw = data[2:] if str(data).startswith("0x") else str(data or "")
+    start = index * 64
+    if len(raw) < start + 64:
+        return None
+    try:
+        return bytes.fromhex(raw[start:start + 64])
+    except ValueError:
+        return None
+
+
+def abi_uint(data: str) -> int | None:
+    word = abi_word(data, 0)
+    if word is None:
+        return None
+    return int.from_bytes(word, "big")
+
+
+def abi_address(data: str) -> str:
+    word = abi_word(data, 0)
+    if word is None:
+        return ""
+    return "0x" + word[-20:].hex()
+
+
+def abi_string(data: str) -> str:
+    raw = data[2:] if str(data).startswith("0x") else str(data or "")
+    if len(raw) < 128:
+        return ""
+    try:
+        blob = bytes.fromhex(raw)
+    except ValueError:
+        return ""
+    offset = int.from_bytes(blob[:32], "big")
+    if offset + 32 > len(blob):
+        return ""
+    length = int.from_bytes(blob[offset:offset + 32], "big")
+    end = offset + 32 + length
+    if length > 256 or end > len(blob):
+        return ""
+    return blob[offset + 32:end].decode("utf-8", "replace")
+
+
+def read_erc20(upstream: str, address: str) -> dict:
+    info = {
+        "symbol": "USDae",
+        "name": "Aegis USD",
+        "decimals": 18,
+        "kind": "contract",
+        "address": address,
+        "deployed": False,
+        "totalSupply": None,
+        "owner": "",
+    }
+    if not (address.startswith("0x") and len(address) == 42):
+        return info
+    code = rpc_call(upstream, "eth_getCode", [address, "latest"]) or "0x"
+    if code in ("0x", "0x0"):
+        return info
+    info["deployed"] = True
+
+    def call(selector: str) -> str:
+        return rpc_call(upstream, "eth_call", [{"to": address, "data": selector}, "latest"]) or "0x"
+
+    try:
+        info["name"] = abi_string(call(NAME_SELECTOR)) or info["name"]
+        info["symbol"] = abi_string(call(SYMBOL_SELECTOR)) or info["symbol"]
+        decimals = abi_uint(call(DECIMALS_SELECTOR))
+        if decimals is not None:
+            info["decimals"] = decimals
+        supply = abi_uint(call(SUPPLY_SELECTOR))
+        if supply is not None:
+            info["totalSupply"] = str(supply)
+        info["owner"] = abi_address(call(OWNER_SELECTOR))
+    except RuntimeError:
+        return info
+    return info
+
+
 def hex_int(value) -> int:
     if value is None:
         return 0
@@ -114,7 +205,7 @@ def load_labels(root: Path, chain_id: int, faucet: str) -> dict[str, str]:
         network = document.get(section) or {}
         if network.get("chainId") != chain_id:
             continue
-        for key in ("pool", "book", "bridge", "tokenA", "tokenB", "wrapped"):
+        for key in ("pool", "book", "bridge", "tokenA", "tokenB", "wrapped", "waeg", "usdae", "router"):
             address = network.get(key)
             if isinstance(address, str) and address.startswith("0x"):
                 labels[address.lower()] = key
@@ -595,8 +686,40 @@ class Explorer:
             "transfers": [self._transfer_row(row) for row in transfers],
         }
 
+    def _usdae_address(self) -> str:
+        if self.usdae.startswith("0x") and len(self.usdae) == 42:
+            return self.usdae
+        for address, name in self.labels.items():
+            if name == "usdae":
+                return address
+        return ""
+
+    def tokens(self) -> dict:
+        with self.lock:
+            progress = self._progress()
+        usdae = read_erc20(self.upstream, self._usdae_address())
+        return {
+            **progress,
+            "tokens": [
+                {
+                    "symbol": "AEG",
+                    "name": "Aegis",
+                    "decimals": 18,
+                    "kind": "native",
+                    "deployed": True,
+                    "totalSupply": None,
+                    "owner": "",
+                    "address": "",
+                },
+                usdae,
+            ],
+        }
+
     def search(self, query: str) -> dict:
         text = (query or "").strip()
+        symbol = TOKEN_QUERIES.get(text.lower())
+        if symbol:
+            return {"kind": "tokens", "id": symbol}
         if text.startswith("0x") and len(text) == 66 and all(c in "0123456789abcdefABCDEF" for c in text[2:]):
             lowered = text.lower()
             with self.lock:
@@ -653,6 +776,8 @@ class Explorer:
             return self.address(parts[1], page, page_of("transferPage"))
         if parts == ["search"]:
             return self.search((query.get("q") or [""])[0])
+        if parts[0] == "tokens" and len(parts) <= 2:
+            return self.tokens()
         raise NotFound()
 
     def _block_row(self, row: sqlite3.Row) -> dict:

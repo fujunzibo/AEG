@@ -51,10 +51,19 @@ $GatewayArgs = @(
     "--data", $Data
 )
 if ($Network -eq "testnet") {
-    $GatewayArgs += @(
-        "--faucet", (Join-Path $Data "faucet.json"),
-        "--usdae", "0x6581d1271509AcA5Ff340c3Cf486C0C2f2993ec9"
-    )
+    $GatewayArgs += @("--faucet", (Join-Path $Data "faucet.json"))
+}
+$Usdae = ""
+$LatestPath = Join-Path $Root "deployments\latest.json"
+if (Test-Path $LatestPath) {
+    $Deployed = (Get-Content $LatestPath -Raw -Encoding utf8 | ConvertFrom-Json).$Network
+    if ($Deployed -and $Deployed.usdae) { $Usdae = [string]$Deployed.usdae }
+}
+if (-not $Usdae -and $Network -eq "testnet") {
+    $Usdae = "0x6581d1271509AcA5Ff340c3Cf486C0C2f2993ec9"
+}
+if ($Usdae) {
+    $GatewayArgs += @("--usdae", $Usdae)
 }
 $Gateway = Start-Process -FilePath "python" -PassThru -WindowStyle Hidden -ArgumentList $GatewayArgs
 

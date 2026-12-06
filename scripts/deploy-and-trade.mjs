@@ -88,59 +88,75 @@ async function setupChain(label, url, chainId, keyFile, artifacts) {
   const wallet = new Wallet(loadKey(keyFile), provider);
   const fee = BigInt(rules.poolFeeBps);
   const tokenA = await deploy(wallet, artifacts.AegisToken, ['Aegis Test', 'AGT', 1_000_000n * unit, wallet.address]);
-  const tokenB = await deploy(wallet, artifacts.AegisToken, ['Aegis USD', 'AUSD', 1_000_000n * unit, wallet.address]);
+  const usdae = await deploy(wallet, artifacts.AegisToken, ['Aegis USD', 'USDae', 1_000_000n * unit, wallet.address]);
   const pool = await deploy(wallet, artifacts.AegisPool, [fee]);
   const book = await deploy(wallet, artifacts.AegisBook, [BigInt(rules.orderFeeBps)]);
   const bridge = await deploy(wallet, artifacts.AegisBridge, [wallet.address, BigInt(rules.bridgeFeeBps)]);
   const wrapped = await deploy(wallet, artifacts.AegisToken, ['Wrapped AGT', 'wAGT', 0n, wallet.address]);
+  const waeg = await deploy(wallet, artifacts.WrappedAEG, []);
+  const router = await deploy(wallet, artifacts.AegisRouter, [await waeg.getAddress(), await pool.getAddress()]);
   await (await wrapped.setOwner(await bridge.getAddress())).wait();
-  for (const token of [tokenA, tokenB]) {
-    await (await token.approve(await pool.getAddress(), maxApproval)).wait();
-    await (await token.approve(await book.getAddress(), maxApproval)).wait();
-  }
   await (await tokenA.approve(await bridge.getAddress(), maxApproval)).wait();
-  await (await pool.createPair(await tokenA.getAddress(), await tokenB.getAddress())).wait();
+  await (await usdae.approve(await pool.getAddress(), maxApproval)).wait();
+  await (await usdae.approve(await book.getAddress(), maxApproval)).wait();
+  await (await waeg.deposit({ value: 100_000n * unit })).wait();
+  await (await waeg.approve(await pool.getAddress(), maxApproval)).wait();
+  await (await pool.createPair(await waeg.getAddress(), await usdae.getAddress())).wait();
   await (await pool.addLiquidity(
-    await tokenA.getAddress(),
-    await tokenB.getAddress(),
+    await waeg.getAddress(),
+    await usdae.getAddress(),
     100_000n * unit,
     100_000n * unit
   )).wait();
-  return { label, provider, wallet, tokenA, tokenB, pool, book, bridge, wrapped };
+  return { label, provider, wallet, tokenA, tokenB: usdae, usdae, pool, book, bridge, wrapped, waeg, router };
 }
 
 async function tradeOn(chain) {
-  const swap = await send(chain.pool.swap(await chain.tokenA.getAddress(), await chain.tokenB.getAddress(), 1_000n * unit, 1n));
-  const quoted = await chain.pool.quote(await chain.tokenA.getAddress(), await chain.tokenB.getAddress(), 1_000n * unit);
+  const waegAddress = await chain.waeg.getAddress();
+  const usdaeAddress = await chain.usdae.getAddress();
+  const beforeWrap = await chain.provider.getBalance(chain.wallet.address);
+  const deposited = await send(chain.waeg.deposit({ value: unit }));
+  const withdrawn = await send(chain.waeg.withdraw(unit));
+  const afterWrap = await chain.provider.getBalance(chain.wallet.address);
+  const wrapGas = BigInt(deposited.feeWei) + BigInt(withdrawn.feeWei);
+  if (beforeWrap - afterWrap !== wrapGas) throw new Error(`${chain.label} WAEG 没有按 1:1 换回 AEG`);
+
+  await (await chain.waeg.deposit({ value: 20_000n * unit })).wait();
+  await (await chain.waeg.approve(await chain.pool.getAddress(), maxApproval)).wait();
+  const swap = await send(chain.pool.swap(waegAddress, usdaeAddress, 1_000n * unit, 1n));
+  const quoted = await chain.pool.quote(waegAddress, usdaeAddress, 1_000n * unit);
   if (quoted <= 0n) throw new Error(`${chain.label} 资金池报价为 0`);
 
   const takerKey = Wallet.createRandom();
   const taker = takerKey.connect(chain.provider);
-  await (await chain.wallet.sendTransaction({ to: taker.address, value: 10n * unit })).wait();
-  await (await chain.tokenA.transfer(taker.address, 2_000n * unit)).wait();
-  const place = await send(chain.book.place(
-    await chain.tokenB.getAddress(),
-    await chain.tokenA.getAddress(),
-    1_000n * unit,
-    1_000n * unit
-  ));
+  await (await chain.wallet.sendTransaction({ to: taker.address, value: 110n * unit })).wait();
+  await (await chain.waeg.connect(taker).deposit({ value: 100n * unit })).wait();
+  const place = await send(chain.book.place(usdaeAddress, waegAddress, 1_000n * unit, 1_000n * unit));
   const takerBook = chain.book.connect(taker);
-  await (await chain.tokenA.connect(taker).approve(await chain.book.getAddress(), maxApproval)).wait();
-  const before = await chain.tokenB.balanceOf(taker.address);
+  await (await chain.waeg.connect(taker).approve(await chain.book.getAddress(), maxApproval)).wait();
+  const before = await chain.usdae.balanceOf(taker.address);
   const fill = await send(takerBook.fill(1n, 100n * unit));
-  const after = await chain.tokenB.balanceOf(taker.address);
+  const after = await chain.usdae.balanceOf(taker.address);
   if (after <= before) throw new Error(`${chain.label} 挂单成交没有把代币付给对手`);
+
+  const usdaeBefore = await chain.usdae.balanceOf(chain.wallet.address);
+  const aegBefore = await chain.provider.getBalance(chain.wallet.address);
+  const buy = await send(chain.router.swapAegForToken(usdaeAddress, 1n, { value: 100n * unit }));
+  const usdaeAfter = await chain.usdae.balanceOf(chain.wallet.address);
+  const bought = usdaeAfter - usdaeBefore;
+  if (bought <= 0n) throw new Error(`${chain.label} 用 AEG 没有买到 USDae`);
+  await (await chain.usdae.approve(await chain.router.getAddress(), maxApproval)).wait();
+  const sell = await send(chain.router.swapTokenForAeg(usdaeAddress, bought, 1n));
+  const aegAfter = await chain.provider.getBalance(chain.wallet.address);
+  if (aegAfter + BigInt(sell.feeWei) <= aegBefore - 100n * unit) {
+    throw new Error(`${chain.label} 卖出 USDae 没有换回 AEG`);
+  }
 
   const samples = [];
   for (let i = 0; i < 8; i += 1) {
-    samples.push(await send(chain.pool.swap(
-      await chain.tokenA.getAddress(),
-      await chain.tokenB.getAddress(),
-      unit,
-      1n
-    )));
+    samples.push(await send(chain.pool.swap(waegAddress, usdaeAddress, unit, 1n)));
   }
-  return { swap, quoted: quoted.toString(), place, fill, samples };
+  return { swap, quoted: quoted.toString(), place, fill, buy, sell, samples };
 }
 
 async function bridge(from, to) {
@@ -231,6 +247,10 @@ const report = {
     bridge: addressOf(testnet.bridge),
     tokenA: addressOf(testnet.tokenA),
     tokenB: addressOf(testnet.tokenB),
+    usdae: addressOf(testnet.usdae),
+    waeg: addressOf(testnet.waeg),
+    router: addressOf(testnet.router),
+    wrapped: addressOf(testnet.wrapped),
     block: testnetBlock,
     swapMs: testnetTrade.swap.ms,
     orderMs: testnetTrade.fill.ms,
@@ -244,6 +264,9 @@ const report = {
     bridge: addressOf(mainnet.bridge),
     tokenA: addressOf(mainnet.tokenA),
     tokenB: addressOf(mainnet.tokenB),
+    usdae: addressOf(mainnet.usdae),
+    waeg: addressOf(mainnet.waeg),
+    router: addressOf(mainnet.router),
     wrapped: addressOf(mainnet.wrapped),
     block: mainnetBlock,
     swapMs: mainnetTrade.swap.ms,

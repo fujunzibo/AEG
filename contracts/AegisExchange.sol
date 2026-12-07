@@ -14,6 +14,7 @@ contract AegisToken {
     event Approval(address indexed owner, address indexed spender, uint256 value);
 
     constructor(string memory tokenName, string memory tokenSymbol, uint256 supply, address mintTo) {
+        require(!_sameLabel(tokenName, tokenSymbol), "same");
         name = tokenName;
         symbol = tokenSymbol;
         owner = msg.sender;
@@ -56,6 +57,31 @@ contract AegisToken {
         }
         _transfer(from, to, amount);
         return true;
+    }
+
+    function _sameLabel(string memory left, string memory right) internal pure returns (bool) {
+        bytes memory a = _trim(bytes(left));
+        bytes memory b = _trim(bytes(right));
+        if (a.length != b.length) return false;
+        for (uint256 i = 0; i < a.length; i++) {
+            if (_lower(a[i]) != _lower(b[i])) return false;
+        }
+        return true;
+    }
+
+    function _trim(bytes memory src) internal pure returns (bytes memory) {
+        uint256 start = 0;
+        uint256 end = src.length;
+        while (start < end && src[start] == 0x20) start++;
+        while (end > start && src[end - 1] == 0x20) end--;
+        bytes memory out = new bytes(end - start);
+        for (uint256 i = 0; i < out.length; i++) out[i] = src[start + i];
+        return out;
+    }
+
+    function _lower(bytes1 char) internal pure returns (bytes1) {
+        if (char >= 0x41 && char <= 0x5A) return bytes1(uint8(char) + 32);
+        return char;
     }
 
     function _transfer(address from, address to, uint256 amount) internal {

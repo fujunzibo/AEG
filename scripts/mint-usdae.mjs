@@ -33,8 +33,13 @@ if (wallet.address.toLowerCase() !== '0x0d00c81b1deeecfad12685c4e084cc25f6d3242d
   throw new Error(`签名账户是 ${wallet.address}，不是创世账户`);
 }
 
+const tokenName = 'Aegis USD';
+const tokenSymbol = 'USDae';
+if (tokenName.trim().toLowerCase() === tokenSymbol.trim().toLowerCase()) {
+  throw new Error('代币名字和符号不能相同');
+}
 const contract = await new ContractFactory(artifact.abi, `0x${artifact.evm.bytecode.object}`, wallet)
-  .deploy('Aegis USD', 'USDae', supply, wallet.address);
+  .deploy(tokenName, tokenSymbol, supply, wallet.address);
 await contract.waitForDeployment();
 const address = await contract.getAddress();
 const [name, symbol, total, balance, owner] = await Promise.all([

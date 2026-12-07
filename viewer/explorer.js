@@ -3,7 +3,7 @@ const RTL = new Set(["ar"]);
 const TEXT = {
   en: {
     language: "Language", explorer: "Aegis Explorer", home: "Home", blocks: "Blocks", transactions: "Transactions", faucetNav: "Faucet",
-    searchPlaceholder: "Search by address, transaction, block, AEG, or USDae", search: "Search", searching: "Searching…",
+    searchPlaceholder: "Search by address, transaction, block, or token symbol", search: "Search", searching: "Searching…",
     networkTestnet: "Testnet", networkMainnet: "Mainnet", latestBlock: "Latest block", chainId: "Chain ID", indexedTxs: "Transactions", baseFee: "Base fee",
     indexing: "Indexing blocks {indexed} / {latest}. Earlier records appear as indexing finishes.", latestBlocks: "Latest blocks", latestTxs: "Latest transactions", viewAll: "View all",
     block: "Block", time: "Time", txn: "Txn", gasUsed: "Gas used", miner: "Validator", hash: "Hash", from: "From", to: "To", value: "Value", status: "Status", method: "Method",
@@ -12,7 +12,7 @@ const TEXT = {
     overview: "Overview", parentHash: "Parent hash", gasLimit: "Gas limit", gasPrice: "Gas price", txFee: "Transaction fee", nonce: "Nonce", input: "Input data", logs: "Logs", noLogs: "No logs.",
     tokenTransfers: "Token transfers", noTransfers: "No token transfers yet.", balance: "Balance", accountType: "Type", contract: "Contract", eoa: "Address", size: "Size", showAll: "Show all",
     approval: "Approval", transferEvent: "Transfer", token: "Token",
-    tokensHeading: "AEG and USDae", nativeKind: "Native coin", contractKind: "Contract token", decimals: "Decimals", totalSupply: "Total supply", owner: "Owner", tokenContract: "Contract", notDeployed: "Not deployed on this chain.", nativeNote: "AEG pays gas and is transferred as the chain's native coin.",
+    tokensHeading: "Tokens", nativeKind: "Native coin", contractKind: "Contract token", decimals: "Decimals", totalSupply: "Total supply", owner: "Owner", tokenContract: "Contract", notDeployed: "Not deployed on this chain.", nativeNote: "AEG pays gas and is transferred as the chain's native coin.",
     label_faucet: "Faucet", label_pool: "Pool", label_book: "Order book", label_bridge: "Bridge", label_tokenA: "Token A", label_tokenB: "Token B", label_wrapped: "Wrapped AEG", label_waeg: "WAEG", label_usdae: "USDae", label_router: "Router",
     intro: "Each address can claim at most twice a day, 1 AEG and 1 USDae each time. Enter the code in the image before claiming. RPC: {url}",
     faucetBalance: "Faucet balance", claimHeading: "Claim test coins", claimHint: "Each address can claim at most twice a day, 1 AEG and 1 USDae each time. Enter the code in the image before claiming.",
@@ -25,7 +25,7 @@ const TEXT = {
   },
   zh: {
     language: "语言", explorer: "Aegis 浏览器", home: "首页", blocks: "区块", transactions: "交易", faucetNav: "水龙头",
-    searchPlaceholder: "搜索地址、交易哈希、区块、AEG 或 USDae", search: "搜索", searching: "正在搜索…",
+    searchPlaceholder: "搜索地址、交易哈希、区块或代币符号", search: "搜索", searching: "正在搜索…",
     networkTestnet: "测试网", networkMainnet: "主网", latestBlock: "最新区块", chainId: "链 ID", indexedTxs: "交易数", baseFee: "基础费用",
     indexing: "正在索引区块 {indexed} / {latest}。索引完成后会显示更早的记录。", latestBlocks: "最新区块", latestTxs: "最新交易", viewAll: "查看全部",
     block: "区块", time: "时间", txn: "交易数", gasUsed: "Gas 用量", miner: "验证者", hash: "哈希", from: "发送方", to: "接收方", value: "金额", status: "状态", method: "方法",
@@ -34,7 +34,7 @@ const TEXT = {
     overview: "概览", parentHash: "父区块哈希", gasLimit: "Gas 上限", gasPrice: "Gas 价格", txFee: "交易费", nonce: "序号", input: "输入数据", logs: "日志", noLogs: "没有日志。",
     tokenTransfers: "代币转账", noTransfers: "还没有代币转账。", balance: "余额", accountType: "类型", contract: "合约", eoa: "普通地址", size: "大小", showAll: "展开",
     approval: "授权", transferEvent: "转账", token: "代币",
-    tokensHeading: "AEG 和 USDae", nativeKind: "原生代币", contractKind: "合约代币", decimals: "小数位", totalSupply: "总供应量", owner: "所有者", tokenContract: "合约", notDeployed: "这条链上还没有部署。", nativeNote: "AEG 用来支付 gas，并作为这条链的原生币转账。",
+    tokensHeading: "代币", nativeKind: "原生代币", contractKind: "合约代币", decimals: "小数位", totalSupply: "总供应量", owner: "所有者", tokenContract: "合约", notDeployed: "这条链上还没有部署。", nativeNote: "AEG 用来支付 gas，并作为这条链的原生币转账。",
     label_faucet: "水龙头", label_pool: "资金池", label_book: "订单簿", label_bridge: "跨链桥", label_tokenA: "代币 A", label_tokenB: "代币 B", label_wrapped: "封装 AEG", label_waeg: "封装 AEG", label_usdae: "USDae", label_router: "路由",
     intro: "每个地址每天最多领取 2 次，每次 1 AEG 和 1 USDae。填写图中的验证码后再领取。RPC：{url}",
     faucetBalance: "水龙头余额", claimHeading: "领取测试币", claimHint: "每个地址每天最多领取 2 次，每次 1 AEG 和 1 USDae。填写图中的验证码后再领取。",
@@ -47,7 +47,7 @@ const TEXT = {
   },
   ja: {
     language: "言語", explorer: "Aegis エクスプローラー", home: "ホーム", blocks: "ブロック", transactions: "トランザクション", faucetNav: "フォーセット",
-    searchPlaceholder: "アドレス、トランザクション、ブロック、AEG、USDae を検索", search: "検索", searching: "検索しています…",
+    searchPlaceholder: "アドレス、トランザクション、ブロック、トークン記号を検索", search: "検索", searching: "検索しています…",
     networkTestnet: "テストネット", networkMainnet: "メインネット", latestBlock: "最新ブロック", chainId: "チェーン ID", indexedTxs: "トランザクション数", baseFee: "基本手数料",
     indexing: "ブロック {indexed} / {latest} を索引しています。完了すると過去の記録も表示されます。", latestBlocks: "最新ブロック", latestTxs: "最新トランザクション", viewAll: "すべて表示",
     block: "ブロック", time: "時刻", txn: "取引数", gasUsed: "Gas 使用量", miner: "バリデータ", hash: "ハッシュ", from: "送信元", to: "送信先", value: "金額", status: "状態", method: "メソッド",
@@ -56,7 +56,7 @@ const TEXT = {
     overview: "概要", parentHash: "親ブロックハッシュ", gasLimit: "Gas 上限", gasPrice: "Gas 価格", txFee: "トランザクション手数料", nonce: "ナンス", input: "入力データ", logs: "ログ", noLogs: "ログはありません。",
     tokenTransfers: "トークン転送", noTransfers: "トークン転送はまだありません。", balance: "残高", accountType: "種類", contract: "コントラクト", eoa: "アドレス", size: "サイズ", showAll: "すべて表示",
     approval: "承認", transferEvent: "転送", token: "トークン",
-    tokensHeading: "AEG と USDae", nativeKind: "ネイティブコイン", contractKind: "コントラクトトークン", decimals: "小数桁", totalSupply: "総供給量", owner: "所有者", tokenContract: "コントラクト", notDeployed: "このチェーンにはまだデプロイされていません。", nativeNote: "AEG はガスの支払いに使い、チェーンのネイティブコインとして送金します。",
+    tokensHeading: "トークン", nativeKind: "ネイティブコイン", contractKind: "コントラクトトークン", decimals: "小数桁", totalSupply: "総供給量", owner: "所有者", tokenContract: "コントラクト", notDeployed: "このチェーンにはまだデプロイされていません。", nativeNote: "AEG はガスの支払いに使い、チェーンのネイティブコインとして送金します。",
     label_faucet: "フォーセット", label_pool: "プール", label_book: "オーダーブック", label_bridge: "ブリッジ", label_tokenA: "トークン A", label_tokenB: "トークン B", label_wrapped: "ラップド AEG", label_waeg: "ラップド AEG", label_usdae: "USDae", label_router: "ルーター",
     intro: "各アドレスは 1 日 2 回まで、1 回につき 1 AEG と 1 USDae を受け取れます。画像の確認コードを入力してから受け取ってください。RPC: {url}",
     faucetBalance: "フォーセット残高", claimHeading: "テストコインを受け取る", claimHint: "各アドレスは 1 日 2 回まで、1 回につき 1 AEG と 1 USDae を受け取れます。画像の確認コードを入力してから受け取ってください。",
@@ -69,7 +69,7 @@ const TEXT = {
   },
   ko: {
     language: "언어", explorer: "Aegis 탐색기", home: "홈", blocks: "블록", transactions: "트랜잭션", faucetNav: "파우셋",
-    searchPlaceholder: "주소, 트랜잭션, 블록, AEG 또는 USDae 검색", search: "검색", searching: "검색 중…",
+    searchPlaceholder: "주소, 트랜잭션, 블록 또는 토큰 기호 검색", search: "검색", searching: "검색 중…",
     networkTestnet: "테스트넷", networkMainnet: "메인넷", latestBlock: "최신 블록", chainId: "체인 ID", indexedTxs: "트랜잭션 수", baseFee: "기본 수수료",
     indexing: "블록 {indexed} / {latest} 색인 중입니다. 색인이 끝나면 이전 기록이 나타납니다.", latestBlocks: "최신 블록", latestTxs: "최신 트랜잭션", viewAll: "전체 보기",
     block: "블록", time: "시간", txn: "거래 수", gasUsed: "가스 사용량", miner: "검증자", hash: "해시", from: "보낸 주소", to: "받는 주소", value: "금액", status: "상태", method: "메서드",
@@ -78,7 +78,7 @@ const TEXT = {
     overview: "개요", parentHash: "부모 블록 해시", gasLimit: "가스 한도", gasPrice: "가스 가격", txFee: "트랜잭션 수수료", nonce: "논스", input: "입력 데이터", logs: "로그", noLogs: "로그가 없습니다.",
     tokenTransfers: "토큰 전송", noTransfers: "토큰 전송이 아직 없습니다.", balance: "잔액", accountType: "유형", contract: "컨트랙트", eoa: "주소", size: "크기", showAll: "모두 보기",
     approval: "승인", transferEvent: "전송", token: "토큰",
-    tokensHeading: "AEG 및 USDae", nativeKind: "네이티브 코인", contractKind: "컨트랙트 토큰", decimals: "소수 자릿수", totalSupply: "총발행량", owner: "소유자", tokenContract: "컨트랙트", notDeployed: "이 체인에는 아직 배포되지 않았습니다.", nativeNote: "AEG는 가스 결제에 쓰이며 이 체인의 네이티브 코인으로 전송됩니다.",
+    tokensHeading: "토큰", nativeKind: "네이티브 코인", contractKind: "컨트랙트 토큰", decimals: "소수 자릿수", totalSupply: "총발행량", owner: "소유자", tokenContract: "컨트랙트", notDeployed: "이 체인에는 아직 배포되지 않았습니다.", nativeNote: "AEG는 가스 결제에 쓰이며 이 체인의 네이티브 코인으로 전송됩니다.",
     label_faucet: "파우셋", label_pool: "풀", label_book: "오더북", label_bridge: "브리지", label_tokenA: "토큰 A", label_tokenB: "토큰 B", label_wrapped: "랩드 AEG", label_waeg: "랩드 AEG", label_usdae: "USDae", label_router: "라우터",
     intro: "주소당 하루에 최대 2회, 회당 1 AEG와 1 USDae를 받을 수 있습니다. 그림의 확인 코드를 입력한 뒤 받으세요. RPC: {url}",
     faucetBalance: "파우셋 잔액", claimHeading: "테스트 코인 받기", claimHint: "주소당 하루에 최대 2회, 회당 1 AEG와 1 USDae를 받을 수 있습니다. 그림의 확인 코드를 입력한 뒤 받으세요.",
@@ -91,7 +91,7 @@ const TEXT = {
   },
   de: {
     language: "Sprache", explorer: "Aegis Explorer", home: "Start", blocks: "Blöcke", transactions: "Transaktionen", faucetNav: "Faucet",
-    searchPlaceholder: "Adresse, Transaktion, Block, AEG oder USDae suchen", search: "Suchen", searching: "Suche…",
+    searchPlaceholder: "Adresse, Transaktion, Block oder Token-Symbol suchen", search: "Suchen", searching: "Suche…",
     networkTestnet: "Testnetz", networkMainnet: "Hauptnetz", latestBlock: "Neuester Block", chainId: "Chain-ID", indexedTxs: "Transaktionen", baseFee: "Basisgebühr",
     indexing: "Blöcke {indexed} / {latest} werden indexiert. Ältere Einträge erscheinen danach.", latestBlocks: "Neueste Blöcke", latestTxs: "Neueste Transaktionen", viewAll: "Alle anzeigen",
     block: "Block", time: "Zeit", txn: "Tx", gasUsed: "Gas verbraucht", miner: "Validator", hash: "Hash", from: "Von", to: "An", value: "Wert", status: "Status", method: "Methode",
@@ -100,7 +100,7 @@ const TEXT = {
     overview: "Übersicht", parentHash: "Eltern-Hash", gasLimit: "Gas-Limit", gasPrice: "Gaspreis", txFee: "Transaktionsgebühr", nonce: "Nonce", input: "Eingabedaten", logs: "Logs", noLogs: "Keine Logs.",
     tokenTransfers: "Token-Transfers", noTransfers: "Noch keine Token-Transfers.", balance: "Guthaben", accountType: "Typ", contract: "Vertrag", eoa: "Adresse", size: "Größe", showAll: "Alles anzeigen",
     approval: "Genehmigung", transferEvent: "Transfer", token: "Token",
-    tokensHeading: "AEG und USDae", nativeKind: "Native Münze", contractKind: "Contract-Token", decimals: "Dezimalstellen", totalSupply: "Gesamtmenge", owner: "Inhaber", tokenContract: "Contract", notDeployed: "Auf dieser Chain noch nicht bereitgestellt.", nativeNote: "AEG bezahlt Gas und wird als native Münze dieser Chain übertragen.",
+    tokensHeading: "Tokens", nativeKind: "Native Münze", contractKind: "Contract-Token", decimals: "Dezimalstellen", totalSupply: "Gesamtmenge", owner: "Inhaber", tokenContract: "Contract", notDeployed: "Auf dieser Chain noch nicht bereitgestellt.", nativeNote: "AEG bezahlt Gas und wird als native Münze dieser Chain übertragen.",
     label_faucet: "Faucet", label_pool: "Pool", label_book: "Orderbuch", label_bridge: "Brücke", label_tokenA: "Token A", label_tokenB: "Token B", label_wrapped: "Wrapped AEG", label_waeg: "WAEG", label_usdae: "USDae", label_router: "Router",
     intro: "Jede Adresse kann höchstens zweimal am Tag je 1 AEG und 1 USDae abholen. Geben Sie den Code aus dem Bild ein. RPC: {url}",
     faucetBalance: "Faucet-Guthaben", claimHeading: "Testmünzen abholen", claimHint: "Jede Adresse kann höchstens zweimal am Tag je 1 AEG und 1 USDae abholen. Geben Sie den Code aus dem Bild ein.",
@@ -113,7 +113,7 @@ const TEXT = {
   },
   fr: {
     language: "Langue", explorer: "Explorateur Aegis", home: "Accueil", blocks: "Blocs", transactions: "Transactions", faucetNav: "Faucet",
-    searchPlaceholder: "Rechercher une adresse, une transaction, un bloc, AEG ou USDae", search: "Rechercher", searching: "Recherche…",
+    searchPlaceholder: "Rechercher une adresse, une transaction, un bloc ou un symbole", search: "Rechercher", searching: "Recherche…",
     networkTestnet: "Testnet", networkMainnet: "Réseau principal", latestBlock: "Dernier bloc", chainId: "ID de chaîne", indexedTxs: "Transactions", baseFee: "Frais de base",
     indexing: "Indexation des blocs {indexed} / {latest}. Les enregistrements plus anciens apparaissent ensuite.", latestBlocks: "Derniers blocs", latestTxs: "Dernières transactions", viewAll: "Tout voir",
     block: "Bloc", time: "Heure", txn: "Tx", gasUsed: "Gaz utilisé", miner: "Validateur", hash: "Hachage", from: "De", to: "À", value: "Valeur", status: "État", method: "Méthode",
@@ -122,7 +122,7 @@ const TEXT = {
     overview: "Aperçu", parentHash: "Hachage parent", gasLimit: "Limite de gaz", gasPrice: "Prix du gaz", txFee: "Frais de transaction", nonce: "Nonce", input: "Données d’entrée", logs: "Journaux", noLogs: "Aucun journal.",
     tokenTransfers: "Transferts de jetons", noTransfers: "Aucun transfert de jeton pour le moment.", balance: "Solde", accountType: "Type", contract: "Contrat", eoa: "Adresse", size: "Taille", showAll: "Tout afficher",
     approval: "Approbation", transferEvent: "Transfert", token: "Jeton",
-    tokensHeading: "AEG et USDae", nativeKind: "Pièce native", contractKind: "Jeton de contrat", decimals: "Décimales", totalSupply: "Offre totale", owner: "Propriétaire", tokenContract: "Contrat", notDeployed: "Pas encore déployé sur cette chaîne.", nativeNote: "AEG paie le gaz et se transfère comme pièce native de la chaîne.",
+    tokensHeading: "Jetons", nativeKind: "Pièce native", contractKind: "Jeton de contrat", decimals: "Décimales", totalSupply: "Offre totale", owner: "Propriétaire", tokenContract: "Contrat", notDeployed: "Pas encore déployé sur cette chaîne.", nativeNote: "AEG paie le gaz et se transfère comme pièce native de la chaîne.",
     label_faucet: "Faucet", label_pool: "Pool", label_book: "Carnet d’ordres", label_bridge: "Pont", label_tokenA: "Jeton A", label_tokenB: "Jeton B", label_wrapped: "AEG encapsulé", label_waeg: "AEG encapsulé", label_usdae: "USDae", label_router: "Routeur",
     intro: "Chaque adresse peut recevoir au plus 2 fois par jour, 1 AEG et 1 USDae à chaque fois. Saisissez le code de l’image avant de recevoir. RPC : {url}",
     faucetBalance: "Solde du faucet", claimHeading: "Recevoir des pièces de test", claimHint: "Chaque adresse peut recevoir au plus 2 fois par jour, 1 AEG et 1 USDae à chaque fois. Saisissez le code de l’image avant de recevoir.",
@@ -135,7 +135,7 @@ const TEXT = {
   },
   ar: {
     language: "اللغة", explorer: "مستكشف Aegis", home: "الرئيسية", blocks: "الكتل", transactions: "المعاملات", faucetNav: "الصنبور",
-    searchPlaceholder: "ابحث بالعنوان أو المعاملة أو الكتلة أو AEG أو USDae", search: "بحث", searching: "جارٍ البحث…",
+    searchPlaceholder: "ابحث بالعنوان أو المعاملة أو الكتلة أو رمز التوكن", search: "بحث", searching: "جارٍ البحث…",
     networkTestnet: "شبكة تجريبية", networkMainnet: "الشبكة الرئيسية", latestBlock: "أحدث كتلة", chainId: "معرّف السلسلة", indexedTxs: "المعاملات", baseFee: "الرسوم الأساسية",
     indexing: "تجري فهرسة الكتل {indexed} / {latest}. تظهر السجلات الأقدم بعد اكتمال الفهرسة.", latestBlocks: "أحدث الكتل", latestTxs: "أحدث المعاملات", viewAll: "عرض الكل",
     block: "الكتلة", time: "الوقت", txn: "المعاملات", gasUsed: "الغاز المستخدم", miner: "المدقق", hash: "التجزئة", from: "من", to: "إلى", value: "القيمة", status: "الحالة", method: "الأسلوب",
@@ -144,7 +144,7 @@ const TEXT = {
     overview: "نظرة عامة", parentHash: "تجزئة الكتلة الأم", gasLimit: "حد الغاز", gasPrice: "سعر الغاز", txFee: "رسوم المعاملة", nonce: "الرقم التسلسلي", input: "بيانات الإدخال", logs: "السجلات", noLogs: "لا توجد سجلات.",
     tokenTransfers: "تحويلات الرموز", noTransfers: "لا توجد تحويلات رموز بعد.", balance: "الرصيد", accountType: "النوع", contract: "عقد", eoa: "عنوان", size: "الحجم", showAll: "عرض الكل",
     approval: "تفويض", transferEvent: "تحويل", token: "الرمز",
-    tokensHeading: "AEG وUSDae", nativeKind: "عملة أصلية", contractKind: "رمز عقد", decimals: "الخانات العشرية", totalSupply: "المعروض الكلي", owner: "المالك", tokenContract: "العقد", notDeployed: "لم يُنشر على هذه السلسلة بعد.", nativeNote: "يُستخدم AEG لدفع الغاز ويُحوَّل كعملة أصلية لهذه السلسلة.",
+    tokensHeading: "الرموز", nativeKind: "عملة أصلية", contractKind: "رمز عقد", decimals: "الخانات العشرية", totalSupply: "المعروض الكلي", owner: "المالك", tokenContract: "العقد", notDeployed: "لم يُنشر على هذه السلسلة بعد.", nativeNote: "يُستخدم AEG لدفع الغاز ويُحوَّل كعملة أصلية لهذه السلسلة.",
     label_faucet: "الصنبور", label_pool: "مجمع السيولة", label_book: "دفتر الأوامر", label_bridge: "الجسر", label_tokenA: "الرمز A", label_tokenB: "الرمز B", label_wrapped: "AEG المغلف", label_waeg: "AEG المغلف", label_usdae: "USDae", label_router: "الموجّه",
     intro: "يمكن لكل عنوان الاستلام مرتين في اليوم كحد أقصى، و1 AEG و1 USDae في كل مرة. أدخل الرمز الظاهر في الصورة قبل الاستلام. RPC: {url}",
     faucetBalance: "رصيد الصنبور", claimHeading: "استلام عملات التجربة", claimHint: "يمكن لكل عنوان الاستلام مرتين في اليوم كحد أقصى، و1 AEG و1 USDae في كل مرة. أدخل الرمز الظاهر في الصورة قبل الاستلام.",
@@ -182,11 +182,12 @@ function esc(value) {
   return String(value ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
 }
 
-function formatUnits(wei, symbol) {
+function formatUnits(wei, decimals, symbol) {
+  const places = Number.isFinite(Number(decimals)) ? Math.max(0, Math.trunc(Number(decimals))) : 18;
   const raw = String(wei || "0").replace(/^-/, "");
   const negative = String(wei || "").startsWith("-");
-  const whole = raw.length > 18 ? raw.slice(0, -18) : "0";
-  const fracFull = (raw.length > 18 ? raw.slice(-18) : raw.padStart(18, "0")).replace(/0+$/, "");
+  const whole = places === 0 ? (raw || "0") : raw.length > places ? raw.slice(0, -places) : "0";
+  const fracFull = places === 0 ? "" : (raw.length > places ? raw.slice(-places) : raw.padStart(places, "0")).replace(/0+$/, "");
   const frac = fracFull.slice(0, 6);
   let grouped;
   try {
@@ -198,7 +199,7 @@ function formatUnits(wei, symbol) {
 }
 
 function formatAeg(wei) {
-  return formatUnits(wei, "AEG");
+  return formatUnits(wei, 18, "AEG");
 }
 
 function tokenSymbol(address) {
@@ -211,8 +212,15 @@ function tokenSymbol(address) {
   return "";
 }
 
-function tokenAmount(wei, token) {
-  return formatUnits(wei, tokenSymbol(token) || t("token"));
+function tokenAmount(wei, decimals, symbol) {
+  return formatUnits(wei, decimals, symbol || t("token"));
+}
+
+function tokenLink(address, symbol) {
+  const label = symbol || tokenSymbol(address);
+  if (!address) return "—";
+  if (!label) return addr(address);
+  return `<a class="mono" href="#/token/${address}">${esc(label)}</a>`;
 }
 
 function formatGwei(wei) {
@@ -296,9 +304,9 @@ function blockTable(items) {
 
 function presentTx(tx) {
   if (!tx.tokenAmount) return tx;
-  const symbol = tokenSymbol(tx.token) || t("token");
+  const symbol = tx.tokenSymbol || tokenSymbol(tx.token) || t("token");
   const native = String(tx.value) !== "0" ? " + " + formatAeg(tx.value) : "";
-  return { ...tx, from: tx.tokenFrom, to: tx.tokenTo, methodText: t("tokenTransfer", { symbol }), valueText: tokenAmount(tx.tokenAmount, tx.token) + native };
+  return { ...tx, from: tx.tokenFrom, to: tx.tokenTo, methodText: t("tokenTransfer", { symbol }), valueText: tokenAmount(tx.tokenAmount, tx.tokenDecimals, symbol) + native };
 }
 
 function txTable(items) {
@@ -346,6 +354,7 @@ function applyLanguage() {
 function currentNav() {
   const part = (location.hash.replace(/^#\/?/, "").split("/")[0] || "home");
   if (part === "block") return "blocks";
+  if (part === "token" || part === "tokens") return "tokens";
   if (part === "tx" || part === "address") return "transactions";
   if (part === "faucet") return "faucet";
   if (part === "txs") return "txs";
@@ -435,7 +444,7 @@ async function fillAddressToken(address) {
   try {
     const data = "0x70a08231" + address.slice(2).toLowerCase().padStart(64, "0");
     const raw = await rpc("eth_call", [{ to: meta.usdae, data }, "latest"]);
-    if (document.getElementById("token-balance") === node) node.textContent = formatUnits(BigInt(raw).toString(), "USDae");
+    if (document.getElementById("token-balance") === node) node.textContent = formatUnits(BigInt(raw).toString(), 18, "USDae");
   } catch (error) {
     if (document.getElementById("token-balance") === node) node.textContent = t("offline");
   }
@@ -511,7 +520,7 @@ function bindFaucet() {
 
 function renderTokenCard(token) {
   const kind = token.kind === "native" ? t("nativeKind") : t("contractKind");
-  const supply = token.totalSupply != null ? esc(formatUnits(token.totalSupply, token.symbol)) : "—";
+  const supply = token.totalSupply != null ? esc(formatUnits(token.totalSupply, token.decimals, token.symbol)) : "—";
   const contract = token.address ? addr(token.address, true) : "—";
   const owner = token.owner ? addr(token.owner, true) : "—";
   const note = token.kind === "native"
@@ -590,8 +599,8 @@ async function route() {
         ${data.logs.map((log) => {
           if (log.decoded) {
             const kind = log.decoded.type === "Approval" ? t("approval") : t("transferEvent");
-            const amount = log.decoded.type === "Approval" ? formatAeg(log.decoded.amount) : tokenAmount(log.decoded.amount, log.address);
-            return `<tr><td>${addr(log.address)}</td><td>${esc(kind)}</td><td>${addr(log.decoded.from)}</td><td>${addr(log.decoded.to)}</td><td>${esc(amount)}</td></tr>`;
+            const amount = tokenAmount(log.decoded.amount, log.decimals, log.symbol || tokenSymbol(log.address));
+            return `<tr><td>${tokenLink(log.address, log.symbol)}</td><td>${esc(kind)}</td><td>${addr(log.decoded.from)}</td><td>${addr(log.decoded.to)}</td><td>${esc(amount)}</td></tr>`;
           }
           return `<tr><td>${addr(log.address)}</td><td class="mono" colspan="4">${esc((log.topics || []).join(" "))}</td></tr>`;
         }).join("")}
@@ -605,7 +614,7 @@ async function route() {
           ${kv(t("from"), addr(data.from, true))}
           ${kv(t("to"), addr(data.to, true))}
           ${kv(t("value"), esc(formatAeg(data.value)))}
-          ${(data.logs || []).filter((log) => log.decoded && log.decoded.type === "Transfer").map((log) => kv(t("tokenTransfers"), `${addr(log.decoded.from, true)} → ${addr(log.decoded.to, true)} ${esc(tokenAmount(log.decoded.amount, log.address))}`)).join("")}
+          ${(data.logs || []).filter((log) => log.decoded && log.decoded.type === "Transfer").map((log) => kv(t("tokenTransfers"), `${addr(log.decoded.from, true)} → ${addr(log.decoded.to, true)} ${esc(tokenAmount(log.decoded.amount, log.decimals, log.symbol || tokenSymbol(log.address)))}`)).join("")}
           ${kv(t("txFee"), esc(formatAeg(fee)))}
           ${kv(t("gasPrice"), esc(formatGwei(data.gasPrice)))}
           ${kv(t("gasUsed"), esc(num(data.gasUsed) + " / " + num(data.gas)))}
@@ -617,11 +626,13 @@ async function route() {
       view.dataset.ready = section;
       return;
     }
-    if (section === "tokens") {
-      const data = await api("/api/explorer/tokens", 3);
+    if (section === "token" || section === "tokens") {
+      const id = section === "token" ? (parts[1] || "aeg") : (parts[1] || "");
+      const data = await api("/api/explorer/tokens" + (id ? "/" + encodeURIComponent(id) : ""), 3);
       if (token !== renderToken) return;
       const cards = (data.tokens || []).map(renderTokenCard).join("");
-      view.innerHTML = `${banner(data)}<h1>${esc(t("tokensHeading"))}</h1>${cards}`;
+      const heading = !id ? t("tokensHeading") : data.tokens.length === 1 ? data.tokens[0].symbol : id;
+      view.innerHTML = `${banner(data)}<h1>${esc(heading)}</h1>${cards}`;
       view.dataset.ready = section;
       return;
     }
@@ -632,14 +643,8 @@ async function route() {
       if (token !== renderToken) return;
       const label = data.label ? ` <span class="tag">${esc(t("label_" + data.label))}</span>` : "";
       const transfers = (data.transfers || []).length ? `<div class="table-wrap"><table><thead><tr><th>${esc(t("hash"))}</th><th>${esc(t("token"))}</th><th>${esc(t("from"))}</th><th>${esc(t("to"))}</th><th>${esc(t("value"))}</th></tr></thead><tbody>
-        ${data.transfers.map((item) => `<tr><td>${hashLink("tx", item.hash)}</td><td>${tokenSymbol(item.token) ? `<a class="mono" href="#/address/${item.token}">${esc(tokenSymbol(item.token))}</a>` : addr(item.token)}</td><td>${addr(item.from)}</td><td>${addr(item.to)}</td><td>${esc(tokenAmount(item.amount, item.token))}</td></tr>`).join("")}
+        ${data.transfers.map((item) => `<tr><td>${hashLink("tx", item.hash)}</td><td>${tokenLink(item.token, item.symbol || tokenSymbol(item.token))}</td><td>${addr(item.from)}</td><td>${addr(item.to)}</td><td>${esc(tokenAmount(item.amount, item.decimals, item.symbol || tokenSymbol(item.token)))}</td></tr>`).join("")}
       </tbody></table></div>` : `<p class="muted">${esc(t("noTransfers"))}</p>`;
-      const transactions = (data.transactions || []).map((tx) => {
-        if (!tx.tokenAmount) return tx;
-        const symbol = tokenSymbol(tx.token) || t("token");
-        const native = String(tx.value) !== "0" ? " + " + formatAeg(tx.value) : "";
-        return { ...tx, from: tx.tokenFrom, to: tx.tokenTo, methodText: t("tokenTransfer", { symbol }), valueText: tokenAmount(tx.tokenAmount, tx.token) + native };
-      });
       view.innerHTML = `${banner(data)}<h1 class="mono">${esc(data.address)}${label}</h1>
         <div class="cards">
           <div class="card"><span>${esc(t("balance"))}</span><strong>${esc(formatAeg(data.balance))}</strong></div>
@@ -650,7 +655,7 @@ async function route() {
         </div>
         <h2>${esc(t("transactions"))}</h2>
         ${pager(data.page, data.pages, (n) => "#/address/" + data.address + "/" + n)}
-        ${txTable(transactions)}
+        ${txTable(data.transactions || [])}
         <h2>${esc(t("tokenTransfers"))}</h2>
         ${pager(data.transferPage, data.transferPages, (n) => "#/address/" + data.address + "/token/" + n)}
         ${transfers}`;

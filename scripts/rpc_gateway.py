@@ -18,6 +18,7 @@ from pathlib import Path
 from eth_account import Account
 
 from explorer import Explorer, NotFound
+from token_rules import TokenRejected, release_labels, review_raw_transaction
 
 DRIP_WEI = 10**18
 TOKEN_GAS = 80000
@@ -170,6 +171,46 @@ def claim(upstream: str, account, claims_path: Path, address: str, challenge_id:
         day_claims[key] = used + 1
         save_claims(claims_path, {day: day_claims})
         return tx_hash, token_hash, DAILY_LIMIT - (used + 1)
+
+
+def _screen_submissions(upstream: str, explorer, body: bytes):
+    try:
+        parsed = json.loads(body.decode() or "null")
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return []
+    calls = [parsed] if isinstance(parsed, dict) else parsed if isinstance(parsed, list) else []
+    reserved = []
+    request_id = parsed.get("id") if isinstance(parsed, dict) else None
+    try:
+        for item in calls:
+            if not isinstance(item, dict) or item.get("method") != "eth_sendRawTransaction":
+                continue
+            params = item.get("params") or []
+            if not params or not isinstance(params[0], str):
+                continue
+            reserved.append(review_raw_transaction(upstream, explorer, params[0]))
+    except TokenRejected as error:
+        for names, symbols in reserved:
+            release_labels(names, symbols)
+        return json.dumps({
+            "jsonrpc": "2.0",
+            "id": request_id,
+            "error": {"code": -32000, "message": error.message},
+        }).encode()
+    except Exception as error:
+        print(f"token rule skipped: {error}", flush=True)
+        for names, symbols in reserved:
+            release_labels(names, symbols)
+        return []
+    return reserved
+
+
+def _submission_failed(payload: bytes) -> bool:
+    try:
+        parsed = json.loads(payload.decode() or "null")
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return True
+    return isinstance(parsed, dict) and "error" in parsed
 
 
 def require_ecdsa_key(path: Path) -> None:
@@ -333,6 +374,10 @@ def main() -> None:
             self._write(200, payload, "application/json")
 
         def _proxy(self, body: bytes) -> None:
+            reserved = _screen_submissions(args.upstream, explorer, body)
+            if isinstance(reserved, bytes):
+                self._write(200, reserved, "application/json")
+                return
             request = urllib.request.Request(
                 args.upstream,
                 data=body,
@@ -353,6 +398,9 @@ def main() -> None:
                 payload = f'{{"jsonrpc":"2.0","error":{{"code":-32000,"message":"{message}"}},"id":null}}'.encode()
                 status = 502
                 content_type = "application/json"
+            if reserved and _submission_failed(payload):
+                for names, symbols in reserved:
+                    release_labels(names, symbols)
             self._write(status, payload, content_type)
 
     if bool(args.tls_cert) != bool(args.tls_key):

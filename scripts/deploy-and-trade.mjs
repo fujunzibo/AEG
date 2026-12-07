@@ -47,7 +47,15 @@ async function providerFor(url, chainId) {
   throw new Error(`节点没有起来: ${url}`);
 }
 
+function assertDistinctTokenName(args) {
+  if (args.length < 2 || typeof args[0] !== "string" || typeof args[1] !== "string") return;
+  if (args[0].trim().toLowerCase() === args[1].trim().toLowerCase()) {
+    throw new Error("代币名字和符号不能相同");
+  }
+}
+
 async function deploy(wallet, artifact, args) {
+  assertDistinctTokenName(args);
   const created = await new ContractFactory(artifact.abi, `0x${artifact.evm.bytecode.object}`, wallet).deploy(...args);
   await created.waitForDeployment();
   return created;

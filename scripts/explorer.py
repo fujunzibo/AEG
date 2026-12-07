@@ -85,12 +85,44 @@ def rpc_batch(upstream: str, calls: list[tuple[str, list]], timeout: int = 60) -
     return results
 
 
+def rpc_batch_soft(upstream: str, calls: list[tuple[str, list]], timeout: int = 60) -> list:
+    """Like rpc_batch, but a reverted call becomes None instead of failing the batch."""
+    if not calls:
+        return []
+    body = json.dumps(
+        [{"jsonrpc": "2.0", "id": index, "method": method, "params": params} for index, (method, params) in enumerate(calls)]
+    ).encode()
+    request = urllib.request.Request(upstream, data=body, headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(request, timeout=timeout) as response:
+        payload = json.loads(response.read().decode())
+    if isinstance(payload, dict):
+        raise RuntimeError(payload.get("error", {}).get("message", "node_rejected"))
+    by_id = {item.get("id"): item for item in payload}
+    results = []
+    for index in range(len(calls)):
+        item = by_id.get(index)
+        if item is None or "error" in item:
+            results.append(None)
+        else:
+            results.append(item.get("result"))
+    return results
+
+
 NAME_SELECTOR = "0x06fdde03"
 SYMBOL_SELECTOR = "0x95d89b41"
 DECIMALS_SELECTOR = "0x313ce567"
 SUPPLY_SELECTOR = "0x18160ddd"
 OWNER_SELECTOR = "0x8da5cb5b"
-TOKEN_QUERIES = {"aeg": "aeg", "usdae": "usdae"}
+NATIVE_TOKEN = {
+    "symbol": "AEG",
+    "name": "Aegis",
+    "decimals": 18,
+    "kind": "native",
+    "deployed": True,
+    "totalSupply": None,
+    "owner": "",
+    "address": "",
+}
 
 
 def abi_word(data: str, index: int) -> bytes | None:
@@ -136,40 +168,73 @@ def abi_string(data: str) -> str:
     return blob[offset + 32:end].decode("utf-8", "replace")
 
 
-def read_erc20(upstream: str, address: str) -> dict:
-    info = {
-        "symbol": "USDae",
-        "name": "Aegis USD",
-        "decimals": 18,
-        "kind": "contract",
-        "address": address,
-        "deployed": False,
-        "totalSupply": None,
-        "owner": "",
-    }
+def abi_text(data: str) -> str:
+    """Decode an ABI string, or a bytes32 symbol used by some ERC-20 contracts."""
+    raw = data[2:] if str(data).startswith("0x") else str(data or "")
+    if len(raw) >= 128:
+        text = abi_string(data).replace("\x00", "").strip()
+        if text:
+            return text
+    if len(raw) < 64:
+        return ""
+    try:
+        blob = bytes.fromhex(raw[:64]).rstrip(b"\x00")
+    except ValueError:
+        return ""
+    if not blob or any(byte < 32 or byte >= 127 for byte in blob):
+        return ""
+    return blob.decode("ascii")
+
+
+def normalize_label(value: str) -> str:
+    chars = []
+    for char in str(value or "").strip(" "):
+        if "A" <= char <= "Z":
+            chars.append(chr(ord(char) + 32))
+        else:
+            chars.append(char)
+    return "".join(chars)
+
+
+def clean_token_text(value: str, limit: int) -> str:
+    text = "".join(ch for ch in value if ch.isprintable()).strip()
+    return text[:limit]
+
+
+def read_erc20(upstream: str, address: str):
+    """Return token metadata, False when the contract is not an ERC-20, or None when it should be retried."""
     if not (address.startswith("0x") and len(address) == 42):
-        return info
-    code = rpc_call(upstream, "eth_getCode", [address, "latest"]) or "0x"
+        return False
+    try:
+        code = rpc_call(upstream, "eth_getCode", [address, "latest"]) or "0x"
+    except Exception:
+        return None
     if code in ("0x", "0x0"):
-        return info
-    info["deployed"] = True
+        return None
 
     def call(selector: str) -> str:
         return rpc_call(upstream, "eth_call", [{"to": address, "data": selector}, "latest"]) or "0x"
 
     try:
-        info["name"] = abi_string(call(NAME_SELECTOR)) or info["name"]
-        info["symbol"] = abi_string(call(SYMBOL_SELECTOR)) or info["symbol"]
+        name = clean_token_text(abi_text(call(NAME_SELECTOR)), 64)
+        symbol = clean_token_text(abi_text(call(SYMBOL_SELECTOR)), 32)
         decimals = abi_uint(call(DECIMALS_SELECTOR))
-        if decimals is not None:
-            info["decimals"] = decimals
-        supply = abi_uint(call(SUPPLY_SELECTOR))
-        if supply is not None:
-            info["totalSupply"] = str(supply)
-        info["owner"] = abi_address(call(OWNER_SELECTOR))
     except RuntimeError:
-        return info
-    return info
+        return False
+    except Exception:
+        return None
+    if not symbol or decimals is None or decimals > 255:
+        return False
+    return {
+        "symbol": symbol,
+        "name": name or symbol,
+        "decimals": int(decimals),
+        "kind": "contract",
+        "address": address.lower(),
+        "deployed": True,
+        "totalSupply": None,
+        "owner": "",
+    }
 
 
 def hex_int(value) -> int:
@@ -225,6 +290,7 @@ class Explorer:
         self.db = sqlite3.connect(database, check_same_thread=False)
         self.db.row_factory = sqlite3.Row
         self.lock = threading.Lock()
+        self._watch_next = None
         self._init_db()
         threading.Thread(target=self._loop, name="aegis-explorer", daemon=True).start()
 
@@ -272,20 +338,44 @@ class Explorer:
                     data TEXT NOT NULL,
                     PRIMARY KEY (tx_hash, log_index)
                 );
+                CREATE TABLE IF NOT EXISTS tokens (
+                    address TEXT PRIMARY KEY,
+                    name TEXT NOT NULL,
+                    symbol TEXT NOT NULL,
+                    decimals INTEGER NOT NULL,
+                    first_block INTEGER NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS token_seen (
+                    address TEXT PRIMARY KEY,
+                    block_number INTEGER NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS token_checked (
+                    address TEXT PRIMARY KEY
+                );
                 CREATE INDEX IF NOT EXISTS idx_tx_from ON txs(from_addr, block_number);
                 CREATE INDEX IF NOT EXISTS idx_tx_to ON txs(to_addr, block_number);
                 CREATE INDEX IF NOT EXISTS idx_tx_block ON txs(block_number);
                 CREATE INDEX IF NOT EXISTS idx_log_topic1 ON logs(topic0, topic1);
                 CREATE INDEX IF NOT EXISTS idx_log_topic2 ON logs(topic0, topic2);
+                CREATE INDEX IF NOT EXISTS idx_tokens_symbol ON tokens(symbol);
                 """
             )
             self.db.commit()
 
     def _loop(self) -> None:
+        seeded = False
         while True:
             try:
                 self._ensure_chain()
+                if not seeded:
+                    self._seed_token_seen()
+                    if self.usdae:
+                        self._remember_token(self.usdae, force=True)
+                    seeded = True
+                self._watch_recent_tokens()
+                self._discover_tokens(30)
                 self._catch_up()
+                self._discover_tokens(30)
             except Exception as error:
                 print(f"explorer index: {error}", flush=True)
                 time.sleep(2)
@@ -347,6 +437,12 @@ class Explorer:
                 if number > 0:
                     previous = self.db.execute("SELECT hash FROM blocks WHERE number = ?", (number - 1,)).fetchone()
                     if previous is not None and previous["hash"] != parent:
+                        self.db.execute(
+                            "DELETE FROM token_checked WHERE address IN (SELECT address FROM tokens WHERE first_block >= ?)",
+                            (number - 1,),
+                        )
+                        self.db.execute("DELETE FROM tokens WHERE first_block >= ?", (number - 1,))
+                        self.db.execute("DELETE FROM token_seen WHERE block_number >= ?", (number - 1,))
                         self.db.execute("DELETE FROM logs WHERE block_number >= ?", (number - 1,))
                         self.db.execute("DELETE FROM txs WHERE block_number >= ?", (number - 1,))
                         self.db.execute("DELETE FROM blocks WHERE number >= ?", (number - 1,))
@@ -377,6 +473,9 @@ class Explorer:
                 for tx in block.get("transactions") or []:
                     receipt = receipts.get(tx["hash"].lower()) or {}
                     to_addr = (tx.get("to") or "").lower()
+                    created = (receipt.get("contractAddress") or "").lower()
+                    if created.startswith("0x") and len(created) == 42:
+                        self._note_token(created, number)
                     self.db.execute(
                         """
                         INSERT OR REPLACE INTO txs
@@ -404,6 +503,9 @@ class Explorer:
                         topics = list(log.get("topics") or [])
                         while len(topics) < 4:
                             topics.append(None)
+                        log_address = (log.get("address") or "").lower()
+                        if topics[0] and topics[0].lower() == TRANSFER_TOPIC and log_address.startswith("0x") and len(log_address) == 42:
+                            self._note_token(log_address, number)
                         self.db.execute(
                             """
                             INSERT OR REPLACE INTO logs
@@ -414,7 +516,7 @@ class Explorer:
                                 tx["hash"].lower(),
                                 hex_int(log.get("logIndex")),
                                 number,
-                                (log.get("address") or "").lower(),
+                                log_address,
                                 topics[0].lower() if topics[0] else None,
                                 topics[1].lower() if topics[1] else None,
                                 topics[2].lower() if topics[2] else None,
@@ -686,40 +788,218 @@ class Explorer:
             "transfers": [self._transfer_row(row) for row in transfers],
         }
 
-    def _usdae_address(self) -> str:
-        if self.usdae.startswith("0x") and len(self.usdae) == 42:
-            return self.usdae
-        for address, name in self.labels.items():
-            if name == "usdae":
-                return address
-        return ""
+    def _note_token(self, address: str, block_number: int) -> None:
+        self.db.execute(
+            "INSERT OR IGNORE INTO token_seen (address, block_number) VALUES (?, ?)",
+            (address.lower(), int(block_number)),
+        )
 
-    def tokens(self) -> dict:
+    def _seed_token_seen(self) -> None:
+        with self.lock:
+            self.db.execute(
+                """
+                INSERT OR IGNORE INTO token_seen (address, block_number)
+                SELECT address, MIN(block_number)
+                FROM logs
+                WHERE topic0 = ? AND length(address) = 42
+                GROUP BY address
+                """,
+                (TRANSFER_TOPIC,),
+            )
+            self.db.commit()
+
+    def _watch_recent_tokens(self) -> None:
+        """Record token contracts near the chain head without waiting for a full reindex."""
+        try:
+            head = hex_int(rpc_call(self.upstream, "eth_blockNumber", []))
+            with self.lock:
+                row = self.db.execute("SELECT MAX(number) AS n FROM blocks").fetchone()
+                indexed = -1 if row["n"] is None else int(row["n"])
+            if self._watch_next is None:
+                self._watch_next = max(indexed + 1, head - 8191)
+            if head < self._watch_next:
+                self._watch_next = head
+            start = self._watch_next
+            if start > head:
+                return
+            end = min(head, start + 63)
+            numbers = list(range(start, end + 1))
+            blocks = rpc_batch(self.upstream, [("eth_getBlockByNumber", [hex(number), True]) for number in numbers])
+            if any(block is None for block in blocks):
+                return
+            receipt_calls = []
+            receipt_keys = []
+            for block in blocks:
+                if not block:
+                    continue
+                for tx in block.get("transactions") or []:
+                    receipt_keys.append((hex_int(block["number"]), tx["hash"]))
+                    receipt_calls.append(("eth_getTransactionReceipt", [tx["hash"]]))
+            receipts = []
+            if receipt_calls:
+                receipts = rpc_batch(self.upstream, receipt_calls)
+            noted = []
+            for (number, _tx_hash), receipt in zip(receipt_keys, receipts):
+                if not receipt:
+                    continue
+                created = (receipt.get("contractAddress") or "").lower()
+                if created.startswith("0x") and len(created) == 42:
+                    noted.append((created, number))
+                for log in receipt.get("logs") or []:
+                    topics = log.get("topics") or []
+                    if not topics or topics[0].lower() != TRANSFER_TOPIC:
+                        continue
+                    log_address = (log.get("address") or "").lower()
+                    if log_address.startswith("0x") and len(log_address) == 42:
+                        noted.append((log_address, number))
+            with self.lock:
+                for address, number in noted:
+                    self._note_token(address, number)
+                self.db.commit()
+            self._watch_next = end + 1
+        except Exception as error:
+            print(f"explorer tokens: {error}", flush=True)
+
+    def _discover_tokens(self, limit: int) -> None:
+        with self.lock:
+            rows = self.db.execute(
+                """
+                SELECT address, block_number FROM token_seen
+                WHERE address NOT IN (SELECT address FROM tokens)
+                  AND address NOT IN (SELECT address FROM token_checked)
+                ORDER BY block_number DESC
+                LIMIT ?
+                """,
+                (limit,),
+            ).fetchall()
+        for row in rows:
+            try:
+                self._remember_token(row["address"], int(row["block_number"]))
+            except Exception as error:
+                print(f"explorer token {row['address']}: {error}", flush=True)
+
+    def _remember_token(self, address: str, first_block: int = 0, force: bool = False) -> bool:
+        key = (address or "").lower()
+        if not (key.startswith("0x") and len(key) == 42):
+            return False
+        with self.lock:
+            if self.db.execute("SELECT 1 FROM tokens WHERE address = ?", (key,)).fetchone():
+                return True
+            if not force and self.db.execute("SELECT 1 FROM token_checked WHERE address = ?", (key,)).fetchone():
+                return False
+        info = read_erc20(self.upstream, key)
+        with self.lock:
+            if info is None:
+                return False
+            if info is False:
+                self.db.execute("INSERT OR IGNORE INTO token_checked (address) VALUES (?)", (key,))
+                self.db.commit()
+                return False
+            if first_block <= 0:
+                seen = self.db.execute("SELECT block_number FROM token_seen WHERE address = ?", (key,)).fetchone()
+                first_block = int(seen["block_number"]) if seen else 0
+            self.db.execute(
+                """
+                INSERT OR REPLACE INTO tokens (address, name, symbol, decimals, first_block)
+                VALUES (?, ?, ?, ?, ?)
+                """,
+                (key, info["name"], info["symbol"], int(info["decimals"]), int(first_block)),
+            )
+            self.db.execute("DELETE FROM token_checked WHERE address = ?", (key,))
+            self.db.commit()
+            return True
+
+    def _token_meta(self, address: str):
+        if not address:
+            return None
+        with self.lock:
+            return self.db.execute(
+                "SELECT symbol, decimals FROM tokens WHERE address = ?",
+                (address.lower(),),
+            ).fetchone()
+
+    def _token_cards(self, rows: list) -> list[dict]:
+        if not rows:
+            return []
+        calls = []
+        for row in rows:
+            calls.append(("eth_call", [{"to": row["address"], "data": SUPPLY_SELECTOR}, "latest"]))
+            calls.append(("eth_call", [{"to": row["address"], "data": OWNER_SELECTOR}, "latest"]))
+        try:
+            results = rpc_batch_soft(self.upstream, calls)
+        except Exception:
+            results = [None] * (len(rows) * 2)
+        cards = []
+        for index, row in enumerate(rows):
+            supply_raw = results[index * 2]
+            owner_raw = results[index * 2 + 1]
+            supply = abi_uint(supply_raw) if supply_raw else None
+            owner = abi_address(owner_raw) if owner_raw else ""
+            if owner and int(owner, 16) == 0:
+                owner = ""
+            cards.append({
+                "symbol": row["symbol"],
+                "name": row["name"],
+                "decimals": row["decimals"],
+                "kind": "contract",
+                "address": row["address"],
+                "deployed": True,
+                "totalSupply": None if supply is None else str(supply),
+                "owner": owner,
+            })
+        return cards
+
+    def used_token_labels(self) -> tuple[set[str], set[str]]:
+        with self.lock:
+            rows = self.db.execute("SELECT name, symbol FROM tokens").fetchall()
+        names = set()
+        symbols = set()
+        for row in rows:
+            name = normalize_label(row["name"])
+            symbol = normalize_label(row["symbol"])
+            if name:
+                names.add(name)
+            if symbol:
+                symbols.add(symbol)
+        names.add("aegis")
+        symbols.add("aeg")
+        return names, symbols
+
+    def tokens(self, key: str = "") -> dict:
+        text = (key or "").strip()
+        lowered = text.lower()
         with self.lock:
             progress = self._progress()
-        usdae = read_erc20(self.upstream, self._usdae_address())
-        return {
-            **progress,
-            "tokens": [
-                {
-                    "symbol": "AEG",
-                    "name": "Aegis",
-                    "decimals": 18,
-                    "kind": "native",
-                    "deployed": True,
-                    "totalSupply": None,
-                    "owner": "",
-                    "address": "",
-                },
-                usdae,
-            ],
-        }
+            if lowered.startswith("0x") and len(lowered) == 42:
+                rows = self.db.execute("SELECT * FROM tokens WHERE address = ?", (lowered,)).fetchall()
+                include_native = False
+            elif lowered in ("",):
+                rows = self.db.execute("SELECT * FROM tokens ORDER BY symbol COLLATE NOCASE, address").fetchall()
+                include_native = True
+            elif lowered in ("aeg", "aegis"):
+                rows = self.db.execute("SELECT * FROM tokens WHERE lower(symbol) = 'aeg' ORDER BY address").fetchall()
+                include_native = True
+            else:
+                rows = self.db.execute(
+                    "SELECT * FROM tokens WHERE lower(symbol) = ? ORDER BY address",
+                    (lowered,),
+                ).fetchall()
+                include_native = False
+        if lowered.startswith("0x") and len(lowered) == 42 and not rows:
+            if self._remember_token(lowered):
+                with self.lock:
+                    rows = self.db.execute("SELECT * FROM tokens WHERE address = ?", (lowered,)).fetchall()
+        cards = self._token_cards(rows)
+        if include_native:
+            cards.insert(0, dict(NATIVE_TOKEN))
+        if text and not cards:
+            raise NotFound()
+        return {**progress, "tokens": cards}
 
     def search(self, query: str) -> dict:
         text = (query or "").strip()
-        symbol = TOKEN_QUERIES.get(text.lower())
-        if symbol:
-            return {"kind": "tokens", "id": symbol}
+        if self._is_symbol_query(text):
+            return self._search_symbol(text)
         if text.startswith("0x") and len(text) == 66 and all(c in "0123456789abcdefABCDEF" for c in text[2:]):
             lowered = text.lower()
             with self.lock:
@@ -741,6 +1021,8 @@ class Explorer:
                 int(text[2:], 16)
             except ValueError as error:
                 raise NotFound() from error
+            if self._remember_token(text):
+                return {"kind": "token", "id": text.lower()}
             return {"kind": "address", "id": text.lower()}
         if text.isdigit() or (text.startswith("0x") and all(c in "0123456789abcdefABCDEF" for c in text[2:])):
             try:
@@ -750,6 +1032,28 @@ class Explorer:
             if number < 0:
                 raise NotFound()
             return {"kind": "block", "id": str(number)}
+        raise NotFound()
+
+    def _is_symbol_query(self, text: str) -> bool:
+        if not text or len(text) > 32 or text.startswith("0x") or text.isdigit():
+            return False
+        return all(ch.isalnum() or ch in "._-$" for ch in text)
+
+    def _search_symbol(self, text: str) -> dict:
+        key = text.lower()
+        with self.lock:
+            rows = self.db.execute(
+                "SELECT address FROM tokens WHERE lower(symbol) = ? ORDER BY address",
+                ("aeg" if key == "aegis" else key,),
+            ).fetchall()
+        if key in ("aeg", "aegis"):
+            if not rows:
+                return {"kind": "token", "id": "aeg"}
+            return {"kind": "tokens", "id": "aeg"}
+        if len(rows) == 1:
+            return {"kind": "token", "id": rows[0]["address"]}
+        if len(rows) > 1:
+            return {"kind": "tokens", "id": text}
         raise NotFound()
 
     def handle(self, parts: list[str], query: dict) -> dict:
@@ -776,8 +1080,8 @@ class Explorer:
             return self.address(parts[1], page, page_of("transferPage"))
         if parts == ["search"]:
             return self.search((query.get("q") or [""])[0])
-        if parts[0] == "tokens" and len(parts) <= 2:
-            return self.tokens()
+        if parts[0] in ("token", "tokens") and len(parts) <= 2:
+            return self.tokens(parts[1] if len(parts) == 2 else "")
         raise NotFound()
 
     def _block_row(self, row: sqlite3.Row) -> dict:
@@ -814,14 +1118,25 @@ class Explorer:
 
     def _token_fields(self, row: sqlite3.Row) -> dict:
         data = row["input"] or ""
-        token = (self.usdae or "").lower()
-        if not token or row["to_addr"] != token or not data.startswith("0xa9059cbb") or len(data) < 138:
+        token = (row["to_addr"] or "").lower()
+        if not token or not data.startswith("0xa9059cbb") or len(data) < 138:
+            return {}
+        meta = self._token_meta(token)
+        if meta is None:
+            return {}
+        try:
+            amount = str(int(data[74:138], 16))
+            receiver = "0x" + data[34:74]
+            int(receiver[2:], 16)
+        except ValueError:
             return {}
         return {
             "token": token,
+            "tokenSymbol": meta["symbol"],
+            "tokenDecimals": meta["decimals"],
             "tokenFrom": row["from_addr"],
-            "tokenTo": "0x" + data[34:74],
-            "tokenAmount": str(int(data[74:138], 16)),
+            "tokenTo": receiver,
+            "tokenAmount": amount,
         }
 
     def _log_row(self, row: sqlite3.Row) -> dict:
@@ -841,15 +1156,23 @@ class Explorer:
                 "to": topic_address(row["topic2"]),
                 "amount": str(hex_int(row["data"])),
             }
-        return {"address": row["address"], "topics": topics, "data": row["data"], "decoded": decoded}
+        payload = {"address": row["address"], "topics": topics, "data": row["data"], "decoded": decoded, "symbol": "", "decimals": None}
+        meta = self._token_meta(row["address"] or "")
+        if meta is not None:
+            payload["symbol"] = meta["symbol"]
+            payload["decimals"] = meta["decimals"]
+        return payload
 
     def _transfer_row(self, row: sqlite3.Row) -> dict:
-        decoded = self._log_row(row)["decoded"] or {}
+        log = self._log_row(row)
+        decoded = log["decoded"] or {}
         return {
             "hash": row["tx_hash"],
             "blockNumber": row["block_number"],
             "timestamp": row["timestamp"],
             "token": row["address"],
+            "symbol": log.get("symbol", ""),
+            "decimals": log.get("decimals"),
             "from": decoded.get("from", ""),
             "to": decoded.get("to", ""),
             "amount": decoded.get("amount", "0"),

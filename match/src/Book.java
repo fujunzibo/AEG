@@ -69,6 +69,20 @@ public final class Book {
         return bestAsk;
     }
 
+    /** Quantity resting at one tick. A contract read must not change the book. */
+    public long levelQty(int orderSide, int orderTick) {
+        if (orderTick < 0 || orderTick >= TICKS) {
+            return 0L;
+        }
+        if (orderSide == BUY) {
+            return bidQty[orderTick];
+        }
+        if (orderSide == SELL) {
+            return askQty[orderTick];
+        }
+        return 0L;
+    }
+
     public long trace() {
         return trace;
     }

@@ -2,3 +2,4 @@ data/
 node_modules/
 match/out/
 match/out2/
+config.bat

@@ -1,5 +1,6 @@
 """Serve the testnet page on the public RPC port and forward JSON-RPC to Besu."""
 
+import utils.session
 import argparse
 from datetime import datetime, timedelta, timezone
 import html

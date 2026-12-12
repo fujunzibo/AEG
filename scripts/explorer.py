@@ -9,14 +9,6 @@ from pathlib import Path
 
 TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
 APPROVAL_TOPIC = "0x8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925"
-PAGE_SIZE = 20
-
-try:
-    from eth_utils import keccak
-except ImportError:
-    keccak = None
-
-
 def _selector_map() -> dict[str, str]:
     signatures = {
         "setOwner(address)": "setOwner",
@@ -130,12 +122,6 @@ def abi_word(data: str, index: int) -> bytes | None:
     start = index * 64
     if len(raw) < start + 64:
         return None
-    try:
-        return bytes.fromhex(raw[start:start + 64])
-    except ValueError:
-        return None
-
-
 def abi_uint(data: str) -> int | None:
     word = abi_word(data, 0)
     if word is None:
@@ -153,10 +139,6 @@ def abi_address(data: str) -> str:
 def abi_string(data: str) -> str:
     raw = data[2:] if str(data).startswith("0x") else str(data or "")
     if len(raw) < 128:
-        return ""
-    try:
-        blob = bytes.fromhex(raw)
-    except ValueError:
         return ""
     offset = int.from_bytes(blob[:32], "big")
     if offset + 32 > len(blob):
@@ -176,10 +158,6 @@ def abi_text(data: str) -> str:
         if text:
             return text
     if len(raw) < 64:
-        return ""
-    try:
-        blob = bytes.fromhex(raw[:64]).rstrip(b"\x00")
-    except ValueError:
         return ""
     if not blob or any(byte < 32 or byte >= 127 for byte in blob):
         return ""
@@ -205,22 +183,11 @@ def read_erc20(upstream: str, address: str):
     """Return token metadata, False when the contract is not an ERC-20, or None when it should be retried."""
     if not (address.startswith("0x") and len(address) == 42):
         return False
-    try:
-        code = rpc_call(upstream, "eth_getCode", [address, "latest"]) or "0x"
-    except Exception:
-        return None
     if code in ("0x", "0x0"):
         return None
 
     def call(selector: str) -> str:
         return rpc_call(upstream, "eth_call", [{"to": address, "data": selector}, "latest"]) or "0x"
-
-    try:
-        name = clean_token_text(abi_text(call(NAME_SELECTOR)), 64)
-        symbol = clean_token_text(abi_text(call(SYMBOL_SELECTOR)), 32)
-        decimals = abi_uint(call(DECIMALS_SELECTOR))
-    except RuntimeError:
-        return False
     except Exception:
         return None
     if not symbol or decimals is None or decimals > 255:
@@ -261,10 +228,6 @@ def load_labels(root: Path, chain_id: int, faucet: str) -> dict[str, str]:
         labels[faucet.lower()] = "faucet"
     path = root / "deployments" / "latest.json"
     if not path.exists():
-        return labels
-    try:
-        document = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
         return labels
     for section in ("testnet", "mainnet"):
         network = document.get(section) or {}

@@ -18,6 +18,8 @@ def _selector_map() -> dict[str, str]:
         "transferFrom(address,address,uint256)": "transferFrom",
         "createPair(address,address)": "createPair",
         "addLiquidity(address,address,uint256,uint256)": "addLiquidity",
+        "addLiquidity(address,address,uint256,uint256,uint256)": "addLiquidity",
+        "removeLiquidity(address,address,uint256,uint256,uint256)": "removeLiquidity",
         "swap(address,address,uint256,uint256)": "swap",
         "place(address,address,uint256,uint256)": "place",
         "fill(uint256,uint256)": "fill",

@@ -225,6 +225,45 @@ def require_ecdsa_key(path: Path) -> None:
         raise SystemExit("HTTPS key must be ECDSA (P-256, P-384, or P-521).")
 
 
+class GatewayServer(ThreadingHTTPServer):
+    """Accept TCP immediately and finish TLS inside the request thread.
+
+    Wrapping the listening socket makes Python do the handshake inside accept().
+    One client that connects and never finishes TLS then blocks every later
+    request, and nginx reports 504 while the process is still running.
+    """
+
+    daemon_threads = True
+
+    def __init__(self, server_address, handler, ssl_context=None):
+        super().__init__(server_address, handler)
+        self.ssl_context = ssl_context
+
+    def process_request(self, request, client_address):
+        threading.Thread(
+            target=self._serve_connection,
+            args=(request, client_address),
+            daemon=True,
+        ).start()
+
+    def _serve_connection(self, request, client_address):
+        try:
+            if self.ssl_context is not None:
+                request.settimeout(10)
+                request = self.ssl_context.wrap_socket(request, server_side=True)
+            request.settimeout(120)
+            self.finish_request(request, client_address)
+        except (ssl.SSLError, TimeoutError, ConnectionError):
+            pass
+        except Exception:
+            self.handle_error(request, client_address)
+        finally:
+            try:
+                self.shutdown_request(request)
+            except Exception:
+                pass
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--host", default="127.0.0.1")
@@ -406,15 +445,15 @@ def main() -> None:
 
     if bool(args.tls_cert) != bool(args.tls_key):
         raise SystemExit("HTTPS needs both --tls-cert and --tls-key.")
-    server = ThreadingHTTPServer((args.host, args.port), Handler)
+    context = None
     scheme = "http"
     if args.tls_cert:
         require_ecdsa_key(Path(args.tls_key))
         context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
         context.minimum_version = ssl.TLSVersion.TLSv1_2
         context.load_cert_chain(certfile=args.tls_cert, keyfile=args.tls_key)
-        server.socket = context.wrap_socket(server.socket, server_side=True)
         scheme = "https"
+    server = GatewayServer((args.host, args.port), Handler, context)
     print(f"Aegis explorer and RPC listening on {scheme}://{args.host}:{args.port}", flush=True)
     server.serve_forever()
 

@@ -106,6 +106,8 @@ contract AegisPool {
     mapping(bytes32 => mapping(address => uint256)) public liquidityOf;
 
     event PairCreated(bytes32 indexed id, address token0, address token1);
+    event LiquidityAdded(bytes32 indexed id, address indexed provider, uint256 amount0, uint256 amount1, uint256 liquidity);
+    event LiquidityRemoved(bytes32 indexed id, address indexed provider, uint256 amount0, uint256 amount1, uint256 liquidity);
     event Swapped(bytes32 indexed id, address indexed sender, uint256 amountIn, uint256 amountOut);
 
     constructor(uint256 feeBps_) {
@@ -128,25 +130,74 @@ contract AegisPool {
         emit PairCreated(id, token0, token1);
     }
 
-    function addLiquidity(address a, address b, uint256 amtA, uint256 amtB) external returns (uint256 minted) {
+    function addLiquidity(
+        address a,
+        address b,
+        uint256 amtA,
+        uint256 amtB,
+        uint256 minMinted
+    ) external returns (uint256 minted, uint256 usedA, uint256 usedB) {
         bytes32 id = pairId(a, b);
         Pair storage pair = pairs[id];
         require(pair.token0 != address(0), "no pair");
-        AegisToken(a).transferFrom(msg.sender, address(this), amtA);
-        AegisToken(b).transferFrom(msg.sender, address(this), amtB);
-        (uint256 amt0, uint256 amt1) = a == pair.token0 ? (amtA, amtB) : (amtB, amtA);
+        require(amtA > 0 && amtB > 0, "amount");
+        (uint256 in0, uint256 in1) = a == pair.token0 ? (amtA, amtB) : (amtB, amtA);
+        uint256 use0;
+        uint256 use1;
         if (totalLiquidity[id] == 0) {
-            minted = _sqrt(amt0 * amt1);
+            use0 = in0;
+            use1 = in1;
+            minted = _sqrt(use0 * use1);
         } else {
-            uint256 from0 = amt0 * totalLiquidity[id] / pair.reserve0;
-            uint256 from1 = amt1 * totalLiquidity[id] / pair.reserve1;
+            require(pair.reserve0 > 0 && pair.reserve1 > 0, "empty");
+            uint256 optimal1 = in0 * pair.reserve1 / pair.reserve0;
+            if (optimal1 <= in1) {
+                use0 = in0;
+                use1 = optimal1;
+            } else {
+                use0 = in1 * pair.reserve0 / pair.reserve1;
+                use1 = in1;
+            }
+            require(use0 > 0 && use1 > 0 && use0 <= in0 && use1 <= in1, "ratio");
+            uint256 from0 = use0 * totalLiquidity[id] / pair.reserve0;
+            uint256 from1 = use1 * totalLiquidity[id] / pair.reserve1;
             minted = from0 < from1 ? from0 : from1;
         }
-        require(minted > 0, "liquidity");
-        pair.reserve0 += amt0;
-        pair.reserve1 += amt1;
+        require(minted > 0 && minted >= minMinted, "liquidity");
+        (usedA, usedB) = a == pair.token0 ? (use0, use1) : (use1, use0);
+        AegisToken(a).transferFrom(msg.sender, address(this), usedA);
+        AegisToken(b).transferFrom(msg.sender, address(this), usedB);
+        pair.reserve0 += use0;
+        pair.reserve1 += use1;
         totalLiquidity[id] += minted;
         liquidityOf[id][msg.sender] += minted;
+        emit LiquidityAdded(id, msg.sender, use0, use1, minted);
+    }
+
+    function removeLiquidity(
+        address a,
+        address b,
+        uint256 liquidity,
+        uint256 minA,
+        uint256 minB
+    ) external returns (uint256 amtA, uint256 amtB) {
+        bytes32 id = pairId(a, b);
+        Pair storage pair = pairs[id];
+        require(pair.token0 != address(0), "no pair");
+        require(liquidity > 0 && liquidityOf[id][msg.sender] >= liquidity, "liquidity");
+        uint256 supply = totalLiquidity[id];
+        uint256 amt0 = liquidity * pair.reserve0 / supply;
+        uint256 amt1 = liquidity * pair.reserve1 / supply;
+        require(amt0 > 0 && amt1 > 0, "liquidity");
+        liquidityOf[id][msg.sender] -= liquidity;
+        totalLiquidity[id] = supply - liquidity;
+        pair.reserve0 -= amt0;
+        pair.reserve1 -= amt1;
+        (amtA, amtB) = a == pair.token0 ? (amt0, amt1) : (amt1, amt0);
+        require(amtA >= minA && amtB >= minB, "output");
+        AegisToken(a).transfer(msg.sender, amtA);
+        AegisToken(b).transfer(msg.sender, amtB);
+        emit LiquidityRemoved(id, msg.sender, amt0, amt1, liquidity);
     }
 
     function quote(address tokenIn, address tokenOut, uint256 amountIn) public view returns (uint256) {

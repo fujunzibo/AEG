@@ -114,7 +114,8 @@ async function setupChain(label, url, chainId, keyFile, artifacts) {
     await waeg.getAddress(),
     await usdae.getAddress(),
     100_000n * unit,
-    100_000n * unit
+    100_000n * unit,
+    0n
   )).wait();
   return { label, provider, wallet, tokenA, tokenB: usdae, usdae, pool, book, bridge, wrapped, waeg, router };
 }

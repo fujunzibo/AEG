@@ -70,6 +70,10 @@ $Gateway = Start-Process -FilePath "python" -PassThru -WindowStyle Hidden -Argum
 $Rules = Get-Content (Join-Path $Root "rules.json") -Raw -Encoding utf8 | ConvertFrom-Json
 $MinGasPrice = [string]$Rules.minGasPriceWei
 $env:BESU_OPTS = "-Xms512m -Xmx2g"
+if ($Network -eq "testnet") {
+    $PluginDir = Join-Path $Root "shielded\plugin"
+    $env:BESU_OPTS = "$env:BESU_OPTS -Dbesu.plugins.dir=$PluginDir"
+}
 try {
     & $Besu `
         --data-path=$NodeData `

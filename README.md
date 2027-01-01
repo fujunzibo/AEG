@@ -2,7 +2,7 @@
 
 Aegis 是一条兼容以太坊的公链。原生代币是 AEG，18 位小数。账户和签名使用 secp256k1，执行环境是 EVM，共识是 QBFT。
 
-这个仓库包含隐私池合约、隐私证明、Besu 校验插件、官网说明和部署脚本。钱包在另一个仓库：<https://github.com/fujunzibo/aegis>。
+这个仓库包含隐私池合约、隐私证明、Besu 校验插件、官网说明和部署脚本。钱包在另一个仓库：<https://github.com/simonaeg/aegis>。
 
 公开说明：<https://www.aegscan.com/docs/>
 
@@ -52,16 +52,16 @@ cargo test
 2. 克隆本仓库：
 
    ```bash
-   git clone https://github.com/fujunzibo/AEG.git
+   git clone https://github.com/simonaeg/AEG.git
    ```
 
 3. 钱包的问题克隆钱包仓库：
 
    ```bash
-   git clone https://github.com/fujunzibo/aegis.git
+   git clone https://github.com/simonaeg/aegis.git
    ```
 
-4. 在对应仓库提交 [Issue](https://github.com/fujunzibo/AEG/issues)，说明现象、网络和交易哈希。
+4. 在对应仓库提交 [Issue](https://github.com/simonaeg/AEG/issues)，说明现象、网络和交易哈希。
 5. 修改代码时请先 Fork，再提交 Pull Request。隐私相关改动请附上 `cd shielded && cargo test` 的结果。
 
 不要提交私钥、助记词、节点数据或钱包口令。`data/` 已在 `.gitignore` 中。

@@ -1,0 +1,1768 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aegis 说明文档</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;600&family=Noto+Sans+JP:wght@400;600&family=Noto+Sans+KR:wght@400;600&family=Noto+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/docs/docs.css?v=20270101">
+</head>
+<body>
+  <div class="bg-gradient"></div>
+  <nav>
+    <div class="inner">
+      <a class="brand" href="/">Aegis <span>Docs</span></a>
+      <div class="nav-links">
+        <a href="/" data-lang-block="zh">下载</a>
+        <a href="/" data-lang-block="en" hidden>Download</a>
+        <a href="/" data-lang-block="fr" hidden>Télécharger</a>
+        <a href="/" data-lang-block="ja" hidden>ダウンロード</a>
+        <a href="/" data-lang-block="ko" hidden>다운로드</a>
+        <a href="/" data-lang-block="de" hidden>Download</a>
+        <a href="/" data-lang-block="ar" hidden>تنزيل</a>
+        <a href="https://aegscan.com" data-lang-block="zh">主网浏览器</a>
+        <a href="https://aegscan.com" data-lang-block="en" hidden>Mainnet explorer</a>
+        <a href="https://aegscan.com" data-lang-block="fr" hidden>Explorateur mainnet</a>
+        <a href="https://aegscan.com" data-lang-block="ja" hidden>メインネット・エクスプローラー</a>
+        <a href="https://aegscan.com" data-lang-block="ko" hidden>메인넷 탐색기</a>
+        <a href="https://aegscan.com" data-lang-block="de" hidden>Mainnet-Explorer</a>
+        <a href="https://aegscan.com" data-lang-block="ar" hidden>مستكشف الشبكة الرئيسية</a>
+        <a href="https://testnet.aegscan.com" data-lang-block="zh">测试网浏览器</a>
+        <a href="https://testnet.aegscan.com" data-lang-block="en" hidden>Testnet explorer</a>
+        <a href="https://testnet.aegscan.com" data-lang-block="fr" hidden>Explorateur testnet</a>
+        <a href="https://testnet.aegscan.com" data-lang-block="ja" hidden>テストネット・エクスプローラー</a>
+        <a href="https://testnet.aegscan.com" data-lang-block="ko" hidden>테스트넷 탐색기</a>
+        <a href="https://testnet.aegscan.com" data-lang-block="de" hidden>Testnet-Explorer</a>
+        <a href="https://testnet.aegscan.com" data-lang-block="ar" hidden>مستكشف الشبكة التجريبية</a>
+        <a href="/docs/project.json">JSON</a>
+        <div class="lang-switcher">
+          <button type="button" data-set-lang="zh">中文</button>
+          <button type="button" data-set-lang="en">English</button>
+          <button type="button" data-set-lang="fr">Français</button>
+          <button type="button" data-set-lang="ja">日本語</button>
+          <button type="button" data-set-lang="ko">한국어</button>
+          <button type="button" data-set-lang="de">Deutsch</button>
+          <button type="button" data-set-lang="ar">العربية</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="layout">
+    <aside class="toc" data-lang-block="zh">
+      <a href="#overview">项目概览</a>
+      <a href="#networks">网络参数</a>
+      <a href="#endpoints">对外接口</a>
+      <a href="#contracts">合约地址</a>
+      <a href="#bridge">跨链桥</a>
+      <a href="#source">开源代码</a>
+      <a href="#wallet">钱包功能</a>
+      <a href="#privacy">隐私功能</a>
+      <a href="#fees">费用</a>
+    </aside>
+    <aside class="toc" data-lang-block="en" hidden>
+      <a href="#overview">Overview</a>
+      <a href="#networks">Networks</a>
+      <a href="#endpoints">Public APIs</a>
+      <a href="#contracts">Contracts</a>
+      <a href="#bridge">Bridge</a>
+      <a href="#source">Source code</a>
+      <a href="#wallet">Wallet</a>
+      <a href="#privacy">Privacy features</a>
+      <a href="#fees">Fees</a>
+    </aside>
+    <aside class="toc" data-lang-block="fr" hidden>
+      <a href="#overview">Aperçu</a>
+      <a href="#networks">Réseaux</a>
+      <a href="#endpoints">API publiques</a>
+      <a href="#contracts">Contrats</a>
+      <a href="#bridge">Pont</a>
+      <a href="#source">Code source</a>
+      <a href="#wallet">Portefeuille</a>
+      <a href="#privacy">Fonctions de confidentialité</a>
+      <a href="#fees">Frais</a>
+    </aside>
+    <aside class="toc" data-lang-block="ja" hidden>
+      <a href="#overview">概要</a>
+      <a href="#networks">ネットワーク</a>
+      <a href="#endpoints">公開 API</a>
+      <a href="#contracts">コントラクト</a>
+      <a href="#bridge">ブリッジ</a>
+      <a href="#source">ソースコード</a>
+      <a href="#wallet">ウォレット</a>
+      <a href="#privacy">プライバシー機能</a>
+      <a href="#fees">手数料</a>
+    </aside>
+    <aside class="toc" data-lang-block="ko" hidden>
+      <a href="#overview">개요</a>
+      <a href="#networks">네트워크</a>
+      <a href="#endpoints">공개 API</a>
+      <a href="#contracts">컨트랙트</a>
+      <a href="#bridge">브리지</a>
+      <a href="#source">소스 코드</a>
+      <a href="#wallet">지갑</a>
+      <a href="#privacy">프라이버시 기능</a>
+      <a href="#fees">수수료</a>
+    </aside>
+    <aside class="toc" data-lang-block="de" hidden>
+      <a href="#overview">Überblick</a>
+      <a href="#networks">Netzwerke</a>
+      <a href="#endpoints">Öffentliche APIs</a>
+      <a href="#contracts">Verträge</a>
+      <a href="#bridge">Bridge</a>
+      <a href="#source">Quellcode</a>
+      <a href="#wallet">Wallet</a>
+      <a href="#privacy">Privatsphäre-Funktionen</a>
+      <a href="#fees">Gebühren</a>
+    </aside>
+    <aside class="toc" data-lang-block="ar" hidden>
+      <a href="#overview">نظرة عامة</a>
+      <a href="#networks">الشبكات</a>
+      <a href="#endpoints">واجهات عامة</a>
+      <a href="#contracts">العقود</a>
+      <a href="#bridge">الجسر</a>
+      <a href="#source">الشفرة المصدرية</a>
+      <a href="#wallet">المحفظة</a>
+      <a href="#privacy">ميزات الخصوصية</a>
+      <a href="#fees">الرسوم</a>
+    </aside>
+
+    <main>
+      <div data-lang-block="zh">
+        <h1>Aegis 说明文档</h1>
+        <p class="lead">Aegis 是一条兼容以太坊的链，原生代币为 AEG。本页列出当前公开网络、合约、接口、开源仓库和钱包功能。机器可读版本见 <a href="/docs/project.json">/docs/project.json</a>。</p>
+      </div>
+      <div data-lang-block="en" hidden>
+        <h1>Aegis documentation</h1>
+        <p class="lead">Aegis is an Ethereum-compatible chain. The native coin is AEG. This page lists the live networks, contracts, public APIs, open-source repositories, and wallet features. A machine-readable copy is at <a href="/docs/project.json">/docs/project.json</a>.</p>
+      </div>
+      <div data-lang-block="fr" hidden>
+        <h1>Documentation Aegis</h1>
+        <p class="lead">Aegis est une chaîne compatible avec Ethereum. La monnaie native est AEG. Cette page présente les réseaux en service, les contrats, les API publiques, les dépôts open source et les fonctions du portefeuille. Une version lisible par machine se trouve à <a href="/docs/project.json">/docs/project.json</a>.</p>
+      </div>
+      <div data-lang-block="ja" hidden>
+        <h1>Aegis 説明ドキュメント</h1>
+        <p class="lead">Aegis は Ethereum 互換のチェーンで、ネイティブ通貨は AEG です。このページでは、現在公開されているネットワーク、コントラクト、API、オープンソースのリポジトリ、ウォレット機能を示します。機械可読版は <a href="/docs/project.json">/docs/project.json</a> です。</p>
+      </div>
+      <div data-lang-block="ko" hidden>
+        <h1>Aegis 설명 문서</h1>
+        <p class="lead">Aegis는 이더리움 호환 체인이며, 네이티브 코인은 AEG입니다. 이 페이지는 현재 공개된 네트워크, 컨트랙트, 공개 API, 오픈소스 저장소, 지갑 기능을 정리합니다. 기계가 읽을 수 있는 버전은 <a href="/docs/project.json">/docs/project.json</a>에 있습니다.</p>
+      </div>
+      <div data-lang-block="de" hidden>
+        <h1>Aegis-Dokumentation</h1>
+        <p class="lead">Aegis ist eine Ethereum-kompatible Chain. Die native Münze ist AEG. Diese Seite listet die laufenden Netzwerke, Verträge, öffentlichen APIs, Open-Source-Repositories und Wallet-Funktionen. Eine maschinenlesbare Fassung liegt unter <a href="/docs/project.json">/docs/project.json</a>.</p>
+      </div>
+      <div data-lang-block="ar" hidden>
+        <h1>وثائق Aegis</h1>
+        <p class="lead">Aegis سلسلة متوافقة مع إيثريوم، والعملة الأصلية هي AEG. تعرض هذه الصفحة الشبكات والعقود والواجهات العامة والمستودعات مفتوحة المصدر ووظائف المحفظة. النسخة المقروءة آلياً موجودة في <a href="/docs/project.json">/docs/project.json</a>.</p>
+      </div>
+
+      <section id="overview">
+        <div data-lang-block="zh">
+          <h2>项目概览</h2>
+          <ul>
+            <li>原生代币：AEG，18 位小数。</li>
+            <li>账户和签名：secp256k1，地址格式与以太坊相同。</li>
+            <li>执行环境：EVM，可使用常见以太坊 JSON-RPC 和 Solidity 合约。</li>
+            <li>共识：QBFT。主网约 1 秒一块，测试网约 2 秒一块。</li>
+            <li>官网与钱包下载：<a href="https://www.aegscan.com">https://www.aegscan.com</a></li>
+            <li>联系邮箱：<a href="mailto:admin@aegscan.com">admin@aegscan.com</a></li>
+          </ul>
+        </div>
+        <div data-lang-block="en" hidden>
+          <h2>Overview</h2>
+          <ul>
+            <li>Native coin: AEG, 18 decimals.</li>
+            <li>Accounts and signatures: secp256k1, Ethereum-style addresses.</li>
+            <li>Execution: EVM, with standard Ethereum JSON-RPC and Solidity contracts.</li>
+            <li>Consensus: QBFT. Mainnet blocks are about 1 second; testnet blocks are about 2 seconds.</li>
+            <li>Website and wallet downloads: <a href="https://www.aegscan.com">https://www.aegscan.com</a></li>
+            <li>Contact: <a href="mailto:admin@aegscan.com">admin@aegscan.com</a></li>
+          </ul>
+        </div>
+        <div data-lang-block="fr" hidden>
+          <h2>Aperçu</h2>
+          <ul>
+            <li>Monnaie native : AEG, 18 décimales.</li>
+            <li>Comptes et signatures : secp256k1, adresses au format Ethereum.</li>
+            <li>Exécution : EVM, avec le JSON-RPC Ethereum courant et des contrats Solidity.</li>
+            <li>Consensus : QBFT. Un bloc mainnet dure environ 1 seconde ; un bloc testnet environ 2 secondes.</li>
+            <li>Site et téléchargement du portefeuille : <a href="https://www.aegscan.com">https://www.aegscan.com</a></li>
+            <li>Contact : <a href="mailto:admin@aegscan.com">admin@aegscan.com</a></li>
+          </ul>
+        </div>
+        <div data-lang-block="ja" hidden>
+          <h2>概要</h2>
+          <ul>
+            <li>ネイティブ通貨：AEG、小数点以下 18 桁。</li>
+            <li>アカウントと署名：secp256k1。アドレス形式は Ethereum と同じです。</li>
+            <li>実行環境：EVM。一般的な Ethereum JSON-RPC と Solidity コントラクトを使えます。</li>
+            <li>コンセンサス：QBFT。メインネットは約 1 秒に 1 ブロック、テストネットは約 2 秒に 1 ブロックです。</li>
+            <li>公式サイトとウォレットのダウンロード：<a href="https://www.aegscan.com">https://www.aegscan.com</a></li>
+            <li>連絡先：<a href="mailto:admin@aegscan.com">admin@aegscan.com</a></li>
+          </ul>
+        </div>
+        <div data-lang-block="ko" hidden>
+          <h2>개요</h2>
+          <ul>
+            <li>네이티브 코인: AEG, 소수점 18자리.</li>
+            <li>계정과 서명: secp256k1, 주소 형식은 이더리움과 같습니다.</li>
+            <li>실행 환경: EVM. 일반적인 이더리움 JSON-RPC와 Solidity 컨트랙트를 사용할 수 있습니다.</li>
+            <li>합의: QBFT. 메인넷은 약 1초에 한 블록, 테스트넷은 약 2초에 한 블록입니다.</li>
+            <li>공식 사이트와 지갑 다운로드: <a href="https://www.aegscan.com">https://www.aegscan.com</a></li>
+            <li>연락처: <a href="mailto:admin@aegscan.com">admin@aegscan.com</a></li>
+          </ul>
+        </div>
+        <div data-lang-block="de" hidden>
+          <h2>Überblick</h2>
+          <ul>
+            <li>Native Münze: AEG, 18 Dezimalstellen.</li>
+            <li>Konten und Signaturen: secp256k1, Adressen im Ethereum-Format.</li>
+            <li>Ausführung: EVM, mit üblichem Ethereum-JSON-RPC und Solidity-Verträgen.</li>
+            <li>Konsens: QBFT. Mainnet-Blöcke dauern etwa 1 Sekunde, Testnet-Blöcke etwa 2 Sekunden.</li>
+            <li>Website und Wallet-Download: <a href="https://www.aegscan.com">https://www.aegscan.com</a></li>
+            <li>Kontakt: <a href="mailto:admin@aegscan.com">admin@aegscan.com</a></li>
+          </ul>
+        </div>
+        <div data-lang-block="ar" hidden>
+          <h2>نظرة عامة</h2>
+          <ul>
+            <li>العملة الأصلية: AEG، بـ 18 منزلة عشرية.</li>
+            <li>الحسابات والتوقيع: secp256k1، وصيغة العنوان مطابقة لإيثريوم.</li>
+            <li>التنفيذ: EVM، مع JSON-RPC المعتاد لإيثريوم وعقود Solidity.</li>
+            <li>الإجماع: QBFT. كتلة الشبكة الرئيسية نحو ثانية واحدة، وكتلة الشبكة التجريبية نحو ثانيتين.</li>
+            <li>الموقع وتنزيل المحفظة: <a href="https://www.aegscan.com">https://www.aegscan.com</a></li>
+            <li>للتواصل: <a href="mailto:admin@aegscan.com">admin@aegscan.com</a></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="networks">
+        <div data-lang-block="zh">
+          <h2>网络参数</h2>
+          <table>
+            <thead><tr><th>项目</th><th>主网</th><th>测试网</th></tr></thead>
+            <tbody>
+              <tr><td>名称</td><td>Aegis</td><td>Aegis 测试网</td></tr>
+              <tr><td>Chain ID</td><td>200025</td><td>2000251</td></tr>
+              <tr><td>RPC</td><td class="mono">https://rpc.aegscan.com</td><td class="mono">https://rpc-testnet.aegscan.com</td></tr>
+              <tr><td>浏览器</td><td><a href="https://aegscan.com">https://aegscan.com</a></td><td><a href="https://testnet.aegscan.com">https://testnet.aegscan.com</a></td></tr>
+              <tr><td>水龙头</td><td>无</td><td><a href="https://faucet.aegscan.com">https://faucet.aegscan.com</a></td></tr>
+              <tr><td>货币符号</td><td>AEG</td><td>AEG</td></tr>
+            </tbody>
+          </table>
+          <p>把 Aegis 加进钱包时，使用上表的 Chain ID、RPC 和符号 AEG。浏览器地址可填对应的 aegscan 站点。</p>
+        </div>
+        <div data-lang-block="en" hidden>
+          <h2>Networks</h2>
+          <table>
+            <thead><tr><th>Item</th><th>Mainnet</th><th>Testnet</th></tr></thead>
+            <tbody>
+              <tr><td>Name</td><td>Aegis</td><td>Aegis testnet</td></tr>
+              <tr><td>Chain ID</td><td>200025</td><td>2000251</td></tr>
+              <tr><td>RPC</td><td class="mono">https://rpc.aegscan.com</td><td class="mono">https://rpc-testnet.aegscan.com</td></tr>
+              <tr><td>Explorer</td><td><a href="https://aegscan.com">https://aegscan.com</a></td><td><a href="https://testnet.aegscan.com">https://testnet.aegscan.com</a></td></tr>
+              <tr><td>Faucet</td><td>None</td><td><a href="https://faucet.aegscan.com">https://faucet.aegscan.com</a></td></tr>
+              <tr><td>Symbol</td><td>AEG</td><td>AEG</td></tr>
+            </tbody>
+          </table>
+          <p>To add Aegis to a wallet, use the chain ID, RPC URL, and symbol AEG from this table. The explorer URL is the matching aegscan site.</p>
+        </div>
+        <div data-lang-block="fr" hidden>
+          <h2>Réseaux</h2>
+          <table>
+            <thead><tr><th>Élément</th><th>Mainnet</th><th>Testnet</th></tr></thead>
+            <tbody>
+              <tr><td>Nom</td><td>Aegis</td><td>Aegis testnet</td></tr>
+              <tr><td>Chain ID</td><td>200025</td><td>2000251</td></tr>
+              <tr><td>RPC</td><td class="mono">https://rpc.aegscan.com</td><td class="mono">https://rpc-testnet.aegscan.com</td></tr>
+              <tr><td>Explorateur</td><td><a href="https://aegscan.com">https://aegscan.com</a></td><td><a href="https://testnet.aegscan.com">https://testnet.aegscan.com</a></td></tr>
+              <tr><td>Faucet</td><td>Aucun</td><td><a href="https://faucet.aegscan.com">https://faucet.aegscan.com</a></td></tr>
+              <tr><td>Symbole</td><td>AEG</td><td>AEG</td></tr>
+            </tbody>
+          </table>
+          <p>Pour ajouter Aegis à un portefeuille, utilisez le Chain ID, l’URL RPC et le symbole AEG de ce tableau. L’URL de l’explorateur est le site aegscan correspondant.</p>
+        </div>
+        <div data-lang-block="ja" hidden>
+          <h2>ネットワーク</h2>
+          <table>
+            <thead><tr><th>項目</th><th>メインネット</th><th>テストネット</th></tr></thead>
+            <tbody>
+              <tr><td>名称</td><td>Aegis</td><td>Aegis テストネット</td></tr>
+              <tr><td>Chain ID</td><td>200025</td><td>2000251</td></tr>
+              <tr><td>RPC</td><td class="mono">https://rpc.aegscan.com</td><td class="mono">https://rpc-testnet.aegscan.com</td></tr>
+              <tr><td>エクスプローラー</td><td><a href="https://aegscan.com">https://aegscan.com</a></td><td><a href="https://testnet.aegscan.com">https://testnet.aegscan.com</a></td></tr>
+              <tr><td>フォーセット</td><td>なし</td><td><a href="https://faucet.aegscan.com">https://faucet.aegscan.com</a></td></tr>
+              <tr><td>通貨記号</td><td>AEG</td><td>AEG</td></tr>
+            </tbody>
+          </table>
+          <p>ウォレットに Aegis を追加するときは、この表の Chain ID、RPC、記号 AEG を使います。エクスプローラーには対応する aegscan サイトを指定します。</p>
+        </div>
+        <div data-lang-block="ko" hidden>
+          <h2>네트워크</h2>
+          <table>
+            <thead><tr><th>항목</th><th>메인넷</th><th>테스트넷</th></tr></thead>
+            <tbody>
+              <tr><td>이름</td><td>Aegis</td><td>Aegis 테스트넷</td></tr>
+              <tr><td>Chain ID</td><td>200025</td><td>2000251</td></tr>
+              <tr><td>RPC</td><td class="mono">https://rpc.aegscan.com</td><td class="mono">https://rpc-testnet.aegscan.com</td></tr>
+              <tr><td>탐색기</td><td><a href="https://aegscan.com">https://aegscan.com</a></td><td><a href="https://testnet.aegscan.com">https://testnet.aegscan.com</a></td></tr>
+              <tr><td>수도꼭지</td><td>없음</td><td><a href="https://faucet.aegscan.com">https://faucet.aegscan.com</a></td></tr>
+              <tr><td>통화 기호</td><td>AEG</td><td>AEG</td></tr>
+            </tbody>
+          </table>
+          <p>지갑에 Aegis를 추가할 때는 이 표의 Chain ID, RPC, 기호 AEG를 사용합니다. 탐색기 주소는 해당 aegscan 사이트를 넣으면 됩니다.</p>
+        </div>
+        <div data-lang-block="de" hidden>
+          <h2>Netzwerke</h2>
+          <table>
+            <thead><tr><th>Eintrag</th><th>Mainnet</th><th>Testnet</th></tr></thead>
+            <tbody>
+              <tr><td>Name</td><td>Aegis</td><td>Aegis Testnet</td></tr>
+              <tr><td>Chain ID</td><td>200025</td><td>2000251</td></tr>
+              <tr><td>RPC</td><td class="mono">https://rpc.aegscan.com</td><td class="mono">https://rpc-testnet.aegscan.com</td></tr>
+              <tr><td>Explorer</td><td><a href="https://aegscan.com">https://aegscan.com</a></td><td><a href="https://testnet.aegscan.com">https://testnet.aegscan.com</a></td></tr>
+              <tr><td>Faucet</td><td>Keiner</td><td><a href="https://faucet.aegscan.com">https://faucet.aegscan.com</a></td></tr>
+              <tr><td>Symbol</td><td>AEG</td><td>AEG</td></tr>
+            </tbody>
+          </table>
+          <p>Um Aegis einer Wallet hinzuzufügen, verwenden Sie Chain-ID, RPC-URL und das Symbol AEG aus dieser Tabelle. Die Explorer-URL ist die passende aegscan-Seite.</p>
+        </div>
+        <div data-lang-block="ar" hidden>
+          <h2>الشبكات</h2>
+          <table>
+            <thead><tr><th>البند</th><th>الشبكة الرئيسية</th><th>الشبكة التجريبية</th></tr></thead>
+            <tbody>
+              <tr><td>الاسم</td><td>Aegis</td><td>شبكة Aegis التجريبية</td></tr>
+              <tr><td>Chain ID</td><td>200025</td><td>2000251</td></tr>
+              <tr><td>RPC</td><td class="mono">https://rpc.aegscan.com</td><td class="mono">https://rpc-testnet.aegscan.com</td></tr>
+              <tr><td>المستكشف</td><td><a href="https://aegscan.com">https://aegscan.com</a></td><td><a href="https://testnet.aegscan.com">https://testnet.aegscan.com</a></td></tr>
+              <tr><td>الصنبور</td><td>لا يوجد</td><td><a href="https://faucet.aegscan.com">https://faucet.aegscan.com</a></td></tr>
+              <tr><td>رمز العملة</td><td>AEG</td><td>AEG</td></tr>
+            </tbody>
+          </table>
+          <p>لإضافة Aegis إلى محفظة، استخدم Chain ID وعنوان RPC والرمز AEG من هذا الجدول. عنوان المستكشف هو موقع aegscan المقابل.</p>
+        </div>
+      </section>
+
+      <section id="endpoints">
+        <div data-lang-block="zh">
+          <h2>对外接口</h2>
+          <h3>JSON-RPC</h3>
+          <p>主网和测试网 RPC 接受标准以太坊 JSON-RPC。常用方法包括 <code>eth_chainId</code>、<code>eth_blockNumber</code>、<code>eth_getBalance</code>、<code>eth_getCode</code>、<code>eth_call</code>、<code>eth_getTransactionReceipt</code>、<code>eth_sendRawTransaction</code>、<code>eth_gasPrice</code>。</p>
+          <pre>curl -sk https://rpc.aegscan.com \
+  -H "Content-Type: application/json" \
+  -d "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]}"</pre>
+          <p>主网返回 <code>0x30d59</code>（200025），测试网返回 <code>0x1e857b</code>（2000251）。</p>
+          <h3>浏览器接口</h3>
+          <p>浏览器站点提供只读 JSON 接口，主网和测试网路径相同，主机不同：</p>
+          <ul>
+            <li><code>GET /api/explorer/meta</code> 链信息</li>
+            <li><code>GET /api/explorer/home</code> 首页摘要</li>
+            <li><code>GET /api/explorer/blocks?page=1</code> 区块列表</li>
+            <li><code>GET /api/explorer/txs?page=1</code> 交易列表</li>
+            <li><code>GET /api/explorer/block/{编号或哈希}</code> 区块详情</li>
+            <li><code>GET /api/explorer/tx/{哈希}</code> 交易详情</li>
+            <li><code>GET /api/explorer/address/{地址}</code> 地址详情</li>
+            <li><code>GET /api/explorer/tokens</code> 已索引代币</li>
+            <li><code>GET /api/explorer/search?q=</code> 搜索地址、交易或区块</li>
+          </ul>
+          <p>例如：<a href="https://aegscan.com/api/explorer/meta">https://aegscan.com/api/explorer/meta</a></p>
+          <h3>测试网水龙头</h3>
+          <p>页面：<a href="https://faucet.aegscan.com">https://faucet.aegscan.com</a>。每次领取 1 AEG，同一地址每天最多 2 次，需要完成验证码。</p>
+          <ul>
+            <li><code>GET https://faucet.aegscan.com/faucet/challenge</code> 取得验证码编号</li>
+            <li><code>GET https://faucet.aegscan.com/faucet/challenge.svg?id=编号</code> 取得验证码图片</li>
+            <li><code>POST https://faucet.aegscan.com/faucet</code>，正文为 <code>{"address":"0x...","challengeId":"...","answer":"..."}</code></li>
+          </ul>
+        </div>
+        <div data-lang-block="en" hidden>
+          <h2>Public APIs</h2>
+          <h3>JSON-RPC</h3>
+          <p>Mainnet and testnet RPCs accept standard Ethereum JSON-RPC. Common methods include <code>eth_chainId</code>, <code>eth_blockNumber</code>, <code>eth_getBalance</code>, <code>eth_getCode</code>, <code>eth_call</code>, <code>eth_getTransactionReceipt</code>, <code>eth_sendRawTransaction</code>, and <code>eth_gasPrice</code>.</p>
+          <pre>curl -sk https://rpc.aegscan.com \
+  -H "Content-Type: application/json" \
+  -d "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]}"</pre>
+          <p>Mainnet returns <code>0x30d59</code> (200025). Testnet returns <code>0x1e857b</code> (2000251).</p>
+          <h3>Explorer API</h3>
+          <p>The explorer sites expose read-only JSON endpoints. Paths are the same on both networks:</p>
+          <ul>
+            <li><code>GET /api/explorer/meta</code> chain info</li>
+            <li><code>GET /api/explorer/home</code> home summary</li>
+            <li><code>GET /api/explorer/blocks?page=1</code> block list</li>
+            <li><code>GET /api/explorer/txs?page=1</code> transaction list</li>
+            <li><code>GET /api/explorer/block/{id or hash}</code> block detail</li>
+            <li><code>GET /api/explorer/tx/{hash}</code> transaction detail</li>
+            <li><code>GET /api/explorer/address/{address}</code> address detail</li>
+            <li><code>GET /api/explorer/tokens</code> indexed tokens</li>
+            <li><code>GET /api/explorer/search?q=</code> search by address, transaction, or block</li>
+          </ul>
+          <p>Example: <a href="https://aegscan.com/api/explorer/meta">https://aegscan.com/api/explorer/meta</a></p>
+          <h3>Testnet faucet</h3>
+          <p>Page: <a href="https://faucet.aegscan.com">https://faucet.aegscan.com</a>. Each claim sends 1 AEG. One address can claim at most twice per day and must complete a captcha.</p>
+          <ul>
+            <li><code>GET https://faucet.aegscan.com/faucet/challenge</code> get a challenge id</li>
+            <li><code>GET https://faucet.aegscan.com/faucet/challenge.svg?id=ID</code> get the captcha image</li>
+            <li><code>POST https://faucet.aegscan.com/faucet</code> with <code>{"address":"0x...","challengeId":"...","answer":"..."}</code></li>
+          </ul>
+        </div>
+        <div data-lang-block="fr" hidden>
+          <h2>API publiques</h2>
+          <h3>JSON-RPC</h3>
+          <p>Les RPC mainnet et testnet acceptent le JSON-RPC Ethereum standard. Les méthodes courantes comprennent <code>eth_chainId</code>, <code>eth_blockNumber</code>, <code>eth_getBalance</code>, <code>eth_getCode</code>, <code>eth_call</code>, <code>eth_getTransactionReceipt</code>, <code>eth_sendRawTransaction</code> et <code>eth_gasPrice</code>.</p>
+          <pre>curl -sk https://rpc.aegscan.com \
+  -H "Content-Type: application/json" \
+  -d "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]}"</pre>
+          <p>Le mainnet renvoie <code>0x30d59</code> (200025). Le testnet renvoie <code>0x1e857b</code> (2000251).</p>
+          <h3>API de l’explorateur</h3>
+          <p>Les sites d’explorateur exposent des points JSON en lecture seule. Les chemins sont les mêmes sur les deux réseaux :</p>
+          <ul>
+            <li><code>GET /api/explorer/meta</code> informations de chaîne</li>
+            <li><code>GET /api/explorer/home</code> résumé de l’accueil</li>
+            <li><code>GET /api/explorer/blocks?page=1</code> liste des blocs</li>
+            <li><code>GET /api/explorer/txs?page=1</code> liste des transactions</li>
+            <li><code>GET /api/explorer/block/{id or hash}</code> détail d’un bloc</li>
+            <li><code>GET /api/explorer/tx/{hash}</code> détail d’une transaction</li>
+            <li><code>GET /api/explorer/address/{address}</code> détail d’une adresse</li>
+            <li><code>GET /api/explorer/tokens</code> jetons indexés</li>
+            <li><code>GET /api/explorer/search?q=</code> recherche par adresse, transaction ou bloc</li>
+          </ul>
+          <p>Exemple : <a href="https://aegscan.com/api/explorer/meta">https://aegscan.com/api/explorer/meta</a></p>
+          <h3>Faucet testnet</h3>
+          <p>Page : <a href="https://faucet.aegscan.com">https://faucet.aegscan.com</a>. Chaque demande envoie 1 AEG. Une adresse peut demander au plus deux fois par jour et doit réussir un captcha.</p>
+          <ul>
+            <li><code>GET https://faucet.aegscan.com/faucet/challenge</code> obtenir un identifiant de défi</li>
+            <li><code>GET https://faucet.aegscan.com/faucet/challenge.svg?id=ID</code> obtenir l’image du captcha</li>
+            <li><code>POST https://faucet.aegscan.com/faucet</code> avec <code>{"address":"0x...","challengeId":"...","answer":"..."}</code></li>
+          </ul>
+        </div>
+        <div data-lang-block="ja" hidden>
+          <h2>公開 API</h2>
+          <h3>JSON-RPC</h3>
+          <p>メインネットとテストネットの RPC は標準の Ethereum JSON-RPC を受け付けます。よく使うメソッドは <code>eth_chainId</code>、<code>eth_blockNumber</code>、<code>eth_getBalance</code>、<code>eth_getCode</code>、<code>eth_call</code>、<code>eth_getTransactionReceipt</code>、<code>eth_sendRawTransaction</code>、<code>eth_gasPrice</code> です。</p>
+          <pre>curl -sk https://rpc.aegscan.com \
+  -H "Content-Type: application/json" \
+  -d "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]}"</pre>
+          <p>メインネットは <code>0x30d59</code>（200025）、テストネットは <code>0x1e857b</code>（2000251）を返します。</p>
+          <h3>エクスプローラー API</h3>
+          <p>エクスプローラーは読み取り専用の JSON インターフェースを提供します。パスは両ネットワークで同じで、ホストだけが異なります。</p>
+          <ul>
+            <li><code>GET /api/explorer/meta</code> チェーン情報</li>
+            <li><code>GET /api/explorer/home</code> ホームの要約</li>
+            <li><code>GET /api/explorer/blocks?page=1</code> ブロック一覧</li>
+            <li><code>GET /api/explorer/txs?page=1</code> 取引一覧</li>
+            <li><code>GET /api/explorer/block/{番号またはハッシュ}</code> ブロック詳細</li>
+            <li><code>GET /api/explorer/tx/{ハッシュ}</code> 取引詳細</li>
+            <li><code>GET /api/explorer/address/{アドレス}</code> アドレス詳細</li>
+            <li><code>GET /api/explorer/tokens</code> 索引済みトークン</li>
+            <li><code>GET /api/explorer/search?q=</code> アドレス、取引、ブロックの検索</li>
+          </ul>
+          <p>例：<a href="https://aegscan.com/api/explorer/meta">https://aegscan.com/api/explorer/meta</a></p>
+          <h3>テストネットのフォーセット</h3>
+          <p>ページ：<a href="https://faucet.aegscan.com">https://faucet.aegscan.com</a>。1 回につき 1 AEG を送ります。同じアドレスは 1 日に最大 2 回までで、キャプチャの完了が必要です。</p>
+          <ul>
+            <li><code>GET https://faucet.aegscan.com/faucet/challenge</code> チャレンジ ID を取得</li>
+            <li><code>GET https://faucet.aegscan.com/faucet/challenge.svg?id=番号</code> キャプチャ画像を取得</li>
+            <li><code>POST https://faucet.aegscan.com/faucet</code>、本文は <code>{"address":"0x...","challengeId":"...","answer":"..."}</code></li>
+          </ul>
+        </div>
+        <div data-lang-block="ko" hidden>
+          <h2>공개 API</h2>
+          <h3>JSON-RPC</h3>
+          <p>메인넷과 테스트넷 RPC는 표준 이더리움 JSON-RPC를 받습니다. 자주 쓰는 메서드는 <code>eth_chainId</code>, <code>eth_blockNumber</code>, <code>eth_getBalance</code>, <code>eth_getCode</code>, <code>eth_call</code>, <code>eth_getTransactionReceipt</code>, <code>eth_sendRawTransaction</code>, <code>eth_gasPrice</code>입니다.</p>
+          <pre>curl -sk https://rpc.aegscan.com \
+  -H "Content-Type: application/json" \
+  -d "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]}"</pre>
+          <p>메인넷은 <code>0x30d59</code>(200025), 테스트넷은 <code>0x1e857b</code>(2000251)을 반환합니다.</p>
+          <h3>탐색기 API</h3>
+          <p>탐색기 사이트는 읽기 전용 JSON 인터페이스를 제공합니다. 경로는 두 네트워크에서 같고, 호스트만 다릅니다.</p>
+          <ul>
+            <li><code>GET /api/explorer/meta</code> 체인 정보</li>
+            <li><code>GET /api/explorer/home</code> 홈 요약</li>
+            <li><code>GET /api/explorer/blocks?page=1</code> 블록 목록</li>
+            <li><code>GET /api/explorer/txs?page=1</code> 거래 목록</li>
+            <li><code>GET /api/explorer/block/{번호 또는 해시}</code> 블록 상세</li>
+            <li><code>GET /api/explorer/tx/{해시}</code> 거래 상세</li>
+            <li><code>GET /api/explorer/address/{주소}</code> 주소 상세</li>
+            <li><code>GET /api/explorer/tokens</code> 색인된 토큰</li>
+            <li><code>GET /api/explorer/search?q=</code> 주소, 거래, 블록 검색</li>
+          </ul>
+          <p>예: <a href="https://aegscan.com/api/explorer/meta">https://aegscan.com/api/explorer/meta</a></p>
+          <h3>테스트넷 수도꼭지</h3>
+          <p>페이지: <a href="https://faucet.aegscan.com">https://faucet.aegscan.com</a>. 한 번에 1 AEG를 보냅니다. 같은 주소는 하루에 최대 2번까지이며, 보안문자를 완료해야 합니다.</p>
+          <ul>
+            <li><code>GET https://faucet.aegscan.com/faucet/challenge</code> 챌린지 번호 받기</li>
+            <li><code>GET https://faucet.aegscan.com/faucet/challenge.svg?id=번호</code> 보안문자 이미지 받기</li>
+            <li><code>POST https://faucet.aegscan.com/faucet</code>, 본문은 <code>{"address":"0x...","challengeId":"...","answer":"..."}</code></li>
+          </ul>
+        </div>
+        <div data-lang-block="de" hidden>
+          <h2>Öffentliche APIs</h2>
+          <h3>JSON-RPC</h3>
+          <p>Mainnet- und Testnet-RPC akzeptieren Standard-Ethereum-JSON-RPC. Häufige Methoden sind <code>eth_chainId</code>, <code>eth_blockNumber</code>, <code>eth_getBalance</code>, <code>eth_getCode</code>, <code>eth_call</code>, <code>eth_getTransactionReceipt</code>, <code>eth_sendRawTransaction</code> und <code>eth_gasPrice</code>.</p>
+          <pre>curl -sk https://rpc.aegscan.com \
+  -H "Content-Type: application/json" \
+  -d "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]}"</pre>
+          <p>Das Mainnet liefert <code>0x30d59</code> (200025). Das Testnet liefert <code>0x1e857b</code> (2000251).</p>
+          <h3>Explorer-API</h3>
+          <p>Die Explorer-Seiten stellen schreibgeschützte JSON-Endpunkte bereit. Die Pfade sind auf beiden Netzen gleich, nur der Host unterscheidet sich.</p>
+          <ul>
+            <li><code>GET /api/explorer/meta</code> Chain-Informationen</li>
+            <li><code>GET /api/explorer/home</code> Startseitenübersicht</li>
+            <li><code>GET /api/explorer/blocks?page=1</code> Blockliste</li>
+            <li><code>GET /api/explorer/txs?page=1</code> Transaktionsliste</li>
+            <li><code>GET /api/explorer/block/{id or hash}</code> Blockdetails</li>
+            <li><code>GET /api/explorer/tx/{hash}</code> Transaktionsdetails</li>
+            <li><code>GET /api/explorer/address/{address}</code> Adressdetails</li>
+            <li><code>GET /api/explorer/tokens</code> indexierte Token</li>
+            <li><code>GET /api/explorer/search?q=</code> Suche nach Adresse, Transaktion oder Block</li>
+          </ul>
+          <p>Beispiel: <a href="https://aegscan.com/api/explorer/meta">https://aegscan.com/api/explorer/meta</a></p>
+          <h3>Testnet-Faucet</h3>
+          <p>Seite: <a href="https://faucet.aegscan.com">https://faucet.aegscan.com</a>. Jede Anforderung sendet 1 AEG. Eine Adresse kann höchstens zweimal pro Tag anfordern und muss ein Captcha lösen.</p>
+          <ul>
+            <li><code>GET https://faucet.aegscan.com/faucet/challenge</code> Challenge-ID holen</li>
+            <li><code>GET https://faucet.aegscan.com/faucet/challenge.svg?id=ID</code> Captcha-Bild holen</li>
+            <li><code>POST https://faucet.aegscan.com/faucet</code> mit <code>{"address":"0x...","challengeId":"...","answer":"..."}</code></li>
+          </ul>
+        </div>
+        <div data-lang-block="ar" hidden>
+          <h2>واجهات عامة</h2>
+          <h3>JSON-RPC</h3>
+          <p>تقبل واجهات RPC للشبكة الرئيسية والتجريبية JSON-RPC القياسي لإيثريوم. من الطرق الشائعة <code>eth_chainId</code> و<code>eth_blockNumber</code> و<code>eth_getBalance</code> و<code>eth_getCode</code> و<code>eth_call</code> و<code>eth_getTransactionReceipt</code> و<code>eth_sendRawTransaction</code> و<code>eth_gasPrice</code>.</p>
+          <pre>curl -sk https://rpc.aegscan.com \
+  -H "Content-Type: application/json" \
+  -d "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"eth_chainId\",\"params\":[]}"</pre>
+          <p>تعيد الشبكة الرئيسية <code>0x30d59</code> (200025)، وتعيد الشبكة التجريبية <code>0x1e857b</code> (2000251).</p>
+          <h3>واجهة المستكشف</h3>
+          <p>توفر مواقع المستكشف واجهات JSON للقراءة فقط. المسارات واحدة على الشبكتين، ويختلف المضيف فقط.</p>
+          <ul>
+            <li><code>GET /api/explorer/meta</code> معلومات السلسلة</li>
+            <li><code>GET /api/explorer/home</code> ملخص الصفحة الرئيسية</li>
+            <li><code>GET /api/explorer/blocks?page=1</code> قائمة الكتل</li>
+            <li><code>GET /api/explorer/txs?page=1</code> قائمة المعاملات</li>
+            <li><code>GET /api/explorer/block/{id or hash}</code> تفاصيل الكتلة</li>
+            <li><code>GET /api/explorer/tx/{hash}</code> تفاصيل المعاملة</li>
+            <li><code>GET /api/explorer/address/{address}</code> تفاصيل العنوان</li>
+            <li><code>GET /api/explorer/tokens</code> الرموز المفهرسة</li>
+            <li><code>GET /api/explorer/search?q=</code> البحث بعنوان أو معاملة أو كتلة</li>
+          </ul>
+          <p>مثال: <a href="https://aegscan.com/api/explorer/meta">https://aegscan.com/api/explorer/meta</a></p>
+          <h3>صنبور الشبكة التجريبية</h3>
+          <p>الصفحة: <a href="https://faucet.aegscan.com">https://faucet.aegscan.com</a>. كل طلب يرسل 1 AEG. يمكن للعنوان الطلب مرتين يومياً كحد أقصى، ويجب إكمال رمز التحقق.</p>
+          <ul>
+            <li><code>GET https://faucet.aegscan.com/faucet/challenge</code> الحصول على رقم التحدي</li>
+            <li><code>GET https://faucet.aegscan.com/faucet/challenge.svg?id=ID</code> الحصول على صورة رمز التحقق</li>
+            <li><code>POST https://faucet.aegscan.com/faucet</code> والمحتوى <code>{"address":"0x...","challengeId":"...","answer":"..."}</code></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="contracts">
+        <div data-lang-block="zh">
+          <h2>合约地址</h2>
+          <p>下列地址已在对应链上核对过合约代码。请按合约地址识别代币，不要只看符号。</p>
+          <h3>Aegis 主网</h3>
+          <table>
+            <thead><tr><th>名称</th><th>地址</th></tr></thead>
+            <tbody>
+              <tr><td>资金池 AegisPool</td><td class="addr mono">0x1C14610F4E65aD9d3e8BEfd5c15a0Fd7851bE2B6 <button class="copy" type="button" data-copy="0x1C14610F4E65aD9d3e8BEfd5c15a0Fd7851bE2B6">复制</button></td></tr>
+              <tr><td>路由 AegisRouter</td><td class="addr mono">0x0d350E0AD5Ec9e42f8D9041814Fa9668c8c0081a <button class="copy" type="button" data-copy="0x0d350E0AD5Ec9e42f8D9041814Fa9668c8c0081a">复制</button></td></tr>
+              <tr><td>WAEG</td><td class="addr mono">0xE5ebC5bA8245A3a560a4Ad2448Ee1dc4A93d0f4a <button class="copy" type="button" data-copy="0xE5ebC5bA8245A3a560a4Ad2448Ee1dc4A93d0f4a">复制</button></td></tr>
+              <tr><td>USDae，钱包和兑换使用</td><td class="addr mono">0x8DccAcBdCb784D72AEC6914DA0cdCa4AEBbDfc47 <button class="copy" type="button" data-copy="0x8DccAcBdCb784D72AEC6914DA0cdCa4AEBbDfc47">复制</button></td></tr>
+              <tr><td>订单簿</td><td class="addr mono">0x9f7DA790A371F0aA79D46b9E2d384780B6ed1EE7 <button class="copy" type="button" data-copy="0x9f7DA790A371F0aA79D46b9E2d384780B6ed1EE7">复制</button></td></tr>
+              <tr><td>NFT 市场</td><td class="addr mono">0x4A7e4e1Bec71E8D85625E362c4d05F5b43119b90 <button class="copy" type="button" data-copy="0x4A7e4e1Bec71E8D85625E362c4d05F5b43119b90">复制</button></td></tr>
+              <tr><td>钱包服务费地址</td><td class="addr mono">0xa104fBbAB4A97Cf15Bd9BF4E2D0937Afa9E95BE4 <button class="copy" type="button" data-copy="0xa104fBbAB4A97Cf15Bd9BF4E2D0937Afa9E95BE4">复制</button></td></tr>
+              <tr><td>隐私池</td><td class="addr mono">0x2206632CE9899B9D85deDf4fD08033E0a7F6fD99 <button class="copy" type="button" data-copy="0x2206632CE9899B9D85deDf4fD08033E0a7F6fD99">复制</button></td></tr>
+            </tbody>
+          </table>
+          <p class="note">主网与以太坊的跨链桥还没有部署。</p>
+          <p>浏览器还索引到另一份较早的 USDae：<span class="mono">0x4C881435651556c10804b47797B836e1B901b9E1</span>。当前钱包兑换使用的是上表中的 <span class="mono">0x8DccAcBdCb784D72AEC6914DA0cdCa4AEBbDfc47</span>。</p>
+
+          <h3>Aegis 测试网</h3>
+          <table>
+            <thead><tr><th>名称</th><th>地址</th></tr></thead>
+            <tbody>
+              <tr><td>资金池 AegisPool</td><td class="addr mono">0x08214EB149adf0afC8F8437c4ca3f6A412eaF83D <button class="copy" type="button" data-copy="0x08214EB149adf0afC8F8437c4ca3f6A412eaF83D">复制</button></td></tr>
+              <tr><td>路由 AegisRouter</td><td class="addr mono">0xfA2d5BbD5d05280A7062cb5a23560C306aCa150a <button class="copy" type="button" data-copy="0xfA2d5BbD5d05280A7062cb5a23560C306aCa150a">复制</button></td></tr>
+              <tr><td>WAEG</td><td class="addr mono">0x675a5aEc23154820a4209304871Bb83134CEDA40 <button class="copy" type="button" data-copy="0x675a5aEc23154820a4209304871Bb83134CEDA40">复制</button></td></tr>
+              <tr><td>USDae</td><td class="addr mono">0x6581d1271509AcA5Ff340c3Cf486C0C2f2993ec9 <button class="copy" type="button" data-copy="0x6581d1271509AcA5Ff340c3Cf486C0C2f2993ec9">复制</button></td></tr>
+              <tr><td>订单簿</td><td class="addr mono">0x64aa8574C6Dc92b942937B25f8f85987DF73d789 <button class="copy" type="button" data-copy="0x64aa8574C6Dc92b942937B25f8f85987DF73d789">复制</button></td></tr>
+              <tr><td>NFT 市场</td><td class="addr mono">0x07598dD524E116d5018aF655D0fD0E0f07A751ed <button class="copy" type="button" data-copy="0x07598dD524E116d5018aF655D0fD0E0f07A751ed">复制</button></td></tr>
+              <tr><td>示例 NFT，Aegis Simple NFT</td><td class="addr mono">0x38e70Da77f240494668e94bD901b5746c27A393b <button class="copy" type="button" data-copy="0x38e70Da77f240494668e94bD901b5746c27A393b">复制</button></td></tr>
+              <tr><td>隐私池</td><td class="addr mono">0x375A96D51BA7e96628fF052c0b14a207806F93cd <button class="copy" type="button" data-copy="0x375A96D51BA7e96628fF052c0b14a207806F93cd">复制</button></td></tr>
+              <tr><td>水龙头地址</td><td class="addr mono">0x25b4347A654b9577Bb4d9BaA02BA316DF71d6e88 <button class="copy" type="button" data-copy="0x25b4347A654b9577Bb4d9BaA02BA316DF71d6e88">复制</button></td></tr>
+            </tbody>
+          </table>
+          <p>隐私池可读取 <code>root()</code> 和 <code>frontier()</code>。交易入口是 <code>transact(...)</code>，并且只能由外部账户直接调用。</p>
+        </div>
+        <div data-lang-block="en" hidden>
+          <h2>Contract addresses</h2>
+          <p>These addresses were checked on-chain. Identify tokens by contract address, not by symbol.</p>
+          <h3>Aegis mainnet</h3>
+          <table>
+            <thead><tr><th>Name</th><th>Address</th></tr></thead>
+            <tbody>
+              <tr><td>Pool, AegisPool</td><td class="addr mono">0x1C14610F4E65aD9d3e8BEfd5c15a0Fd7851bE2B6 <button class="copy" type="button" data-copy="0x1C14610F4E65aD9d3e8BEfd5c15a0Fd7851bE2B6">Copy</button></td></tr>
+              <tr><td>Router, AegisRouter</td><td class="addr mono">0x0d350E0AD5Ec9e42f8D9041814Fa9668c8c0081a <button class="copy" type="button" data-copy="0x0d350E0AD5Ec9e42f8D9041814Fa9668c8c0081a">Copy</button></td></tr>
+              <tr><td>WAEG</td><td class="addr mono">0xE5ebC5bA8245A3a560a4Ad2448Ee1dc4A93d0f4a <button class="copy" type="button" data-copy="0xE5ebC5bA8245A3a560a4Ad2448Ee1dc4A93d0f4a">Copy</button></td></tr>
+              <tr><td>USDae used by the wallet</td><td class="addr mono">0x8DccAcBdCb784D72AEC6914DA0cdCa4AEBbDfc47 <button class="copy" type="button" data-copy="0x8DccAcBdCb784D72AEC6914DA0cdCa4AEBbDfc47">Copy</button></td></tr>
+              <tr><td>Order book</td><td class="addr mono">0x9f7DA790A371F0aA79D46b9E2d384780B6ed1EE7 <button class="copy" type="button" data-copy="0x9f7DA790A371F0aA79D46b9E2d384780B6ed1EE7">Copy</button></td></tr>
+              <tr><td>NFT market</td><td class="addr mono">0x4A7e4e1Bec71E8D85625E362c4d05F5b43119b90 <button class="copy" type="button" data-copy="0x4A7e4e1Bec71E8D85625E362c4d05F5b43119b90">Copy</button></td></tr>
+              <tr><td>Wallet service-fee address</td><td class="addr mono">0xa104fBbAB4A97Cf15Bd9BF4E2D0937Afa9E95BE4 <button class="copy" type="button" data-copy="0xa104fBbAB4A97Cf15Bd9BF4E2D0937Afa9E95BE4">Copy</button></td></tr>
+              <tr><td>Shield pool</td><td class="addr mono">0x2206632CE9899B9D85deDf4fD08033E0a7F6fD99 <button class="copy" type="button" data-copy="0x2206632CE9899B9D85deDf4fD08033E0a7F6fD99">Copy</button></td></tr>
+            </tbody>
+          </table>
+          <p class="note">The mainnet Ethereum bridge is not deployed.</p>
+          <p>The explorer also indexes an earlier USDae at <span class="mono">0x4C881435651556c10804b47797B836e1B901b9E1</span>. Current wallet swaps use <span class="mono">0x8DccAcBdCb784D72AEC6914DA0cdCa4AEBbDfc47</span>.</p>
+
+          <h3>Aegis testnet</h3>
+          <table>
+            <thead><tr><th>Name</th><th>Address</th></tr></thead>
+            <tbody>
+              <tr><td>Pool, AegisPool</td><td class="addr mono">0x08214EB149adf0afC8F8437c4ca3f6A412eaF83D <button class="copy" type="button" data-copy="0x08214EB149adf0afC8F8437c4ca3f6A412eaF83D">Copy</button></td></tr>
+              <tr><td>Router, AegisRouter</td><td class="addr mono">0xfA2d5BbD5d05280A7062cb5a23560C306aCa150a <button class="copy" type="button" data-copy="0xfA2d5BbD5d05280A7062cb5a23560C306aCa150a">Copy</button></td></tr>
+              <tr><td>WAEG</td><td class="addr mono">0x675a5aEc23154820a4209304871Bb83134CEDA40 <button class="copy" type="button" data-copy="0x675a5aEc23154820a4209304871Bb83134CEDA40">Copy</button></td></tr>
+              <tr><td>USDae</td><td class="addr mono">0x6581d1271509AcA5Ff340c3Cf486C0C2f2993ec9 <button class="copy" type="button" data-copy="0x6581d1271509AcA5Ff340c3Cf486C0C2f2993ec9">Copy</button></td></tr>
+              <tr><td>Order book</td><td class="addr mono">0x64aa8574C6Dc92b942937B25f8f85987DF73d789 <button class="copy" type="button" data-copy="0x64aa8574C6Dc92b942937B25f8f85987DF73d789">Copy</button></td></tr>
+              <tr><td>NFT market</td><td class="addr mono">0x07598dD524E116d5018aF655D0fD0E0f07A751ed <button class="copy" type="button" data-copy="0x07598dD524E116d5018aF655D0fD0E0f07A751ed">Copy</button></td></tr>
+              <tr><td>Sample NFT, Aegis Simple NFT</td><td class="addr mono">0x38e70Da77f240494668e94bD901b5746c27A393b <button class="copy" type="button" data-copy="0x38e70Da77f240494668e94bD901b5746c27A393b">Copy</button></td></tr>
+              <tr><td>Shield pool</td><td class="addr mono">0x375A96D51BA7e96628fF052c0b14a207806F93cd <button class="copy" type="button" data-copy="0x375A96D51BA7e96628fF052c0b14a207806F93cd">Copy</button></td></tr>
+              <tr><td>Faucet address</td><td class="addr mono">0x25b4347A654b9577Bb4d9BaA02BA316DF71d6e88 <button class="copy" type="button" data-copy="0x25b4347A654b9577Bb4d9BaA02BA316DF71d6e88">Copy</button></td></tr>
+            </tbody>
+          </table>
+          <p>The shield pool exposes <code>root()</code> and <code>frontier()</code>. The transaction entry point is <code>transact(...)</code>, and it accepts only a direct call from an external account.</p>
+        </div>
+        <div data-lang-block="fr" hidden>
+          <h2>Adresses des contrats</h2>
+          <p>Ces adresses ont été vérifiées sur la chaîne. Identifiez un jeton par l’adresse du contrat, pas seulement par le symbole.</p>
+          <h3>Aegis mainnet</h3>
+          <table>
+            <thead><tr><th>Nom</th><th>Adresse</th></tr></thead>
+            <tbody>
+              <tr><td>Pool, AegisPool</td><td class="addr mono">0x1C14610F4E65aD9d3e8BEfd5c15a0Fd7851bE2B6 <button class="copy" type="button" data-copy="0x1C14610F4E65aD9d3e8BEfd5c15a0Fd7851bE2B6">Copier</button></td></tr>
+              <tr><td>Routeur, AegisRouter</td><td class="addr mono">0x0d350E0AD5Ec9e42f8D9041814Fa9668c8c0081a <button class="copy" type="button" data-copy="0x0d350E0AD5Ec9e42f8D9041814Fa9668c8c0081a">Copier</button></td></tr>
+              <tr><td>WAEG</td><td class="addr mono">0xE5ebC5bA8245A3a560a4Ad2448Ee1dc4A93d0f4a <button class="copy" type="button" data-copy="0xE5ebC5bA8245A3a560a4Ad2448Ee1dc4A93d0f4a">Copier</button></td></tr>
+              <tr><td>USDae utilisé par le portefeuille</td><td class="addr mono">0x8DccAcBdCb784D72AEC6914DA0cdCa4AEBbDfc47 <button class="copy" type="button" data-copy="0x8DccAcBdCb784D72AEC6914DA0cdCa4AEBbDfc47">Copier</button></td></tr>
+              <tr><td>Carnet d’ordres</td><td class="addr mono">0x9f7DA790A371F0aA79D46b9E2d384780B6ed1EE7 <button class="copy" type="button" data-copy="0x9f7DA790A371F0aA79D46b9E2d384780B6ed1EE7">Copier</button></td></tr>
+              <tr><td>Marché NFT</td><td class="addr mono">0x4A7e4e1Bec71E8D85625E362c4d05F5b43119b90 <button class="copy" type="button" data-copy="0x4A7e4e1Bec71E8D85625E362c4d05F5b43119b90">Copier</button></td></tr>
+              <tr><td>Adresse des frais de service du portefeuille</td><td class="addr mono">0xa104fBbAB4A97Cf15Bd9BF4E2D0937Afa9E95BE4 <button class="copy" type="button" data-copy="0xa104fBbAB4A97Cf15Bd9BF4E2D0937Afa9E95BE4">Copier</button></td></tr>
+              <tr><td>Pool de confidentialité</td><td class="addr mono">0x2206632CE9899B9D85deDf4fD08033E0a7F6fD99 <button class="copy" type="button" data-copy="0x2206632CE9899B9D85deDf4fD08033E0a7F6fD99">Copier</button></td></tr>
+            </tbody>
+          </table>
+          <p class="note">Le pont mainnet avec Ethereum n’est pas déployé.</p>
+          <p>L’explorateur indexe aussi un USDae plus ancien à <span class="mono">0x4C881435651556c10804b47797B836e1B901b9E1</span>. Les échanges actuels du portefeuille utilisent <span class="mono">0x8DccAcBdCb784D72AEC6914DA0cdCa4AEBbDfc47</span>.</p>
+          <h3>Aegis testnet</h3>
+          <table>
+            <thead><tr><th>Nom</th><th>Adresse</th></tr></thead>
+            <tbody>
+              <tr><td>Pool, AegisPool</td><td class="addr mono">0x08214EB149adf0afC8F8437c4ca3f6A412eaF83D <button class="copy" type="button" data-copy="0x08214EB149adf0afC8F8437c4ca3f6A412eaF83D">Copier</button></td></tr>
+              <tr><td>Routeur, AegisRouter</td><td class="addr mono">0xfA2d5BbD5d05280A7062cb5a23560C306aCa150a <button class="copy" type="button" data-copy="0xfA2d5BbD5d05280A7062cb5a23560C306aCa150a">Copier</button></td></tr>
+              <tr><td>WAEG</td><td class="addr mono">0x675a5aEc23154820a4209304871Bb83134CEDA40 <button class="copy" type="button" data-copy="0x675a5aEc23154820a4209304871Bb83134CEDA40">Copier</button></td></tr>
+              <tr><td>USDae</td><td class="addr mono">0x6581d1271509AcA5Ff340c3Cf486C0C2f2993ec9 <button class="copy" type="button" data-copy="0x6581d1271509AcA5Ff340c3Cf486C0C2f2993ec9">Copier</button></td></tr>
+              <tr><td>Carnet d’ordres</td><td class="addr mono">0x64aa8574C6Dc92b942937B25f8f85987DF73d789 <button class="copy" type="button" data-copy="0x64aa8574C6Dc92b942937B25f8f85987DF73d789">Copier</button></td></tr>
+              <tr><td>Marché NFT</td><td class="addr mono">0x07598dD524E116d5018aF655D0fD0E0f07A751ed <button class="copy" type="button" data-copy="0x07598dD524E116d5018aF655D0fD0E0f07A751ed">Copier</button></td></tr>
+              <tr><td>NFT d’exemple, Aegis Simple NFT</td><td class="addr mono">0x38e70Da77f240494668e94bD901b5746c27A393b <button class="copy" type="button" data-copy="0x38e70Da77f240494668e94bD901b5746c27A393b">Copier</button></td></tr>
+              <tr><td>Pool de confidentialité</td><td class="addr mono">0x375A96D51BA7e96628fF052c0b14a207806F93cd <button class="copy" type="button" data-copy="0x375A96D51BA7e96628fF052c0b14a207806F93cd">Copier</button></td></tr>
+              <tr><td>Adresse du faucet</td><td class="addr mono">0x25b4347A654b9577Bb4d9BaA02BA316DF71d6e88 <button class="copy" type="button" data-copy="0x25b4347A654b9577Bb4d9BaA02BA316DF71d6e88">Copier</button></td></tr>
+            </tbody>
+          </table>
+          <p>Le pool de confidentialité expose <code>root()</code> et <code>frontier()</code>. Le point d’entrée des transactions est <code>transact(...)</code>, et il n’accepte qu’un appel direct depuis un compte externe.</p>
+        </div>
+        <div data-lang-block="ja" hidden>
+          <h2>コントラクトアドレス</h2>
+          <p>次のアドレスは、対応するチェーン上でコントラクトコードを確認済みです。トークンは記号だけでなく、コントラクトアドレスで識別してください。</p>
+          <h3>Aegis メインネット</h3>
+          <table>
+            <thead><tr><th>名称</th><th>アドレス</th></tr></thead>
+            <tbody>
+              <tr><td>プール AegisPool</td><td class="addr mono">0x1C14610F4E65aD9d3e8BEfd5c15a0Fd7851bE2B6 <button class="copy" type="button" data-copy="0x1C14610F4E65aD9d3e8BEfd5c15a0Fd7851bE2B6">コピー</button></td></tr>
+              <tr><td>ルーター AegisRouter</td><td class="addr mono">0x0d350E0AD5Ec9e42f8D9041814Fa9668c8c0081a <button class="copy" type="button" data-copy="0x0d350E0AD5Ec9e42f8D9041814Fa9668c8c0081a">コピー</button></td></tr>
+              <tr><td>WAEG</td><td class="addr mono">0xE5ebC5bA8245A3a560a4Ad2448Ee1dc4A93d0f4a <button class="copy" type="button" data-copy="0xE5ebC5bA8245A3a560a4Ad2448Ee1dc4A93d0f4a">コピー</button></td></tr>
+              <tr><td>ウォレットと交換が使う USDae</td><td class="addr mono">0x8DccAcBdCb784D72AEC6914DA0cdCa4AEBbDfc47 <button class="copy" type="button" data-copy="0x8DccAcBdCb784D72AEC6914DA0cdCa4AEBbDfc47">コピー</button></td></tr>
+              <tr><td>オーダーブック</td><td class="addr mono">0x9f7DA790A371F0aA79D46b9E2d384780B6ed1EE7 <button class="copy" type="button" data-copy="0x9f7DA790A371F0aA79D46b9E2d384780B6ed1EE7">コピー</button></td></tr>
+              <tr><td>NFT マーケット</td><td class="addr mono">0x4A7e4e1Bec71E8D85625E362c4d05F5b43119b90 <button class="copy" type="button" data-copy="0x4A7e4e1Bec71E8D85625E362c4d05F5b43119b90">コピー</button></td></tr>
+              <tr><td>ウォレットのサービス手数料アドレス</td><td class="addr mono">0xa104fBbAB4A97Cf15Bd9BF4E2D0937Afa9E95BE4 <button class="copy" type="button" data-copy="0xa104fBbAB4A97Cf15Bd9BF4E2D0937Afa9E95BE4">コピー</button></td></tr>
+              <tr><td>プライバシプール</td><td class="addr mono">0x2206632CE9899B9D85deDf4fD08033E0a7F6fD99 <button class="copy" type="button" data-copy="0x2206632CE9899B9D85deDf4fD08033E0a7F6fD99">コピー</button></td></tr>
+            </tbody>
+          </table>
+          <p class="note">メインネットと Ethereum のブリッジはまだデプロイされていません。</p>
+          <p>エクスプローラーは、より早い USDae <span class="mono">0x4C881435651556c10804b47797B836e1B901b9E1</span> も索引しています。現在のウォレット交換が使うのは <span class="mono">0x8DccAcBdCb784D72AEC6914DA0cdCa4AEBbDfc47</span> です。</p>
+          <h3>Aegis テストネット</h3>
+          <table>
+            <thead><tr><th>名称</th><th>アドレス</th></tr></thead>
+            <tbody>
+              <tr><td>プール AegisPool</td><td class="addr mono">0x08214EB149adf0afC8F8437c4ca3f6A412eaF83D <button class="copy" type="button" data-copy="0x08214EB149adf0afC8F8437c4ca3f6A412eaF83D">コピー</button></td></tr>
+              <tr><td>ルーター AegisRouter</td><td class="addr mono">0xfA2d5BbD5d05280A7062cb5a23560C306aCa150a <button class="copy" type="button" data-copy="0xfA2d5BbD5d05280A7062cb5a23560C306aCa150a">コピー</button></td></tr>
+              <tr><td>WAEG</td><td class="addr mono">0x675a5aEc23154820a4209304871Bb83134CEDA40 <button class="copy" type="button" data-copy="0x675a5aEc23154820a4209304871Bb83134CEDA40">コピー</button></td></tr>
+              <tr><td>USDae</td><td class="addr mono">0x6581d1271509AcA5Ff340c3Cf486C0C2f2993ec9 <button class="copy" type="button" data-copy="0x6581d1271509AcA5Ff340c3Cf486C0C2f2993ec9">コピー</button></td></tr>
+              <tr><td>オーダーブック</td><td class="addr mono">0x64aa8574C6Dc92b942937B25f8f85987DF73d789 <button class="copy" type="button" data-copy="0x64aa8574C6Dc92b942937B25f8f85987DF73d789">コピー</button></td></tr>
+              <tr><td>NFT マーケット</td><td class="addr mono">0x07598dD524E116d5018aF655D0fD0E0f07A751ed <button class="copy" type="button" data-copy="0x07598dD524E116d5018aF655D0fD0E0f07A751ed">コピー</button></td></tr>
+              <tr><td>サンプル NFT、Aegis Simple NFT</td><td class="addr mono">0x38e70Da77f240494668e94bD901b5746c27A393b <button class="copy" type="button" data-copy="0x38e70Da77f240494668e94bD901b5746c27A393b">コピー</button></td></tr>
+              <tr><td>プライバシプール</td><td class="addr mono">0x375A96D51BA7e96628fF052c0b14a207806F93cd <button class="copy" type="button" data-copy="0x375A96D51BA7e96628fF052c0b14a207806F93cd">コピー</button></td></tr>
+              <tr><td>フォーセットのアドレス</td><td class="addr mono">0x25b4347A654b9577Bb4d9BaA02BA316DF71d6e88 <button class="copy" type="button" data-copy="0x25b4347A654b9577Bb4d9BaA02BA316DF71d6e88">コピー</button></td></tr>
+            </tbody>
+          </table>
+          <p>プライバシプールでは <code>root()</code> と <code>frontier()</code> を読めます。取引の入口は <code>transact(...)</code> で、外部アカウントからの直接呼び出しだけを受け付けます。</p>
+        </div>
+        <div data-lang-block="ko" hidden>
+          <h2>컨트랙트 주소</h2>
+          <p>아래 주소는 해당 체인에서 컨트랙트 코드를 확인했습니다. 토큰은 기호만이 아니라 컨트랙트 주소로 식별하세요.</p>
+          <h3>Aegis 메인넷</h3>
+          <table>
+            <thead><tr><th>이름</th><th>주소</th></tr></thead>
+            <tbody>
+              <tr><td>풀 AegisPool</td><td class="addr mono">0x1C14610F4E65aD9d3e8BEfd5c15a0Fd7851bE2B6 <button class="copy" type="button" data-copy="0x1C14610F4E65aD9d3e8BEfd5c15a0Fd7851bE2B6">복사</button></td></tr>
+              <tr><td>라우터 AegisRouter</td><td class="addr mono">0x0d350E0AD5Ec9e42f8D9041814Fa9668c8c0081a <button class="copy" type="button" data-copy="0x0d350E0AD5Ec9e42f8D9041814Fa9668c8c0081a">복사</button></td></tr>
+              <tr><td>WAEG</td><td class="addr mono">0xE5ebC5bA8245A3a560a4Ad2448Ee1dc4A93d0f4a <button class="copy" type="button" data-copy="0xE5ebC5bA8245A3a560a4Ad2448Ee1dc4A93d0f4a">복사</button></td></tr>
+              <tr><td>지갑과 교환이 사용하는 USDae</td><td class="addr mono">0x8DccAcBdCb784D72AEC6914DA0cdCa4AEBbDfc47 <button class="copy" type="button" data-copy="0x8DccAcBdCb784D72AEC6914DA0cdCa4AEBbDfc47">복사</button></td></tr>
+              <tr><td>주문장</td><td class="addr mono">0x9f7DA790A371F0aA79D46b9E2d384780B6ed1EE7 <button class="copy" type="button" data-copy="0x9f7DA790A371F0aA79D46b9E2d384780B6ed1EE7">복사</button></td></tr>
+              <tr><td>NFT 시장</td><td class="addr mono">0x4A7e4e1Bec71E8D85625E362c4d05F5b43119b90 <button class="copy" type="button" data-copy="0x4A7e4e1Bec71E8D85625E362c4d05F5b43119b90">복사</button></td></tr>
+              <tr><td>지갑 서비스 수수료 주소</td><td class="addr mono">0xa104fBbAB4A97Cf15Bd9BF4E2D0937Afa9E95BE4 <button class="copy" type="button" data-copy="0xa104fBbAB4A97Cf15Bd9BF4E2D0937Afa9E95BE4">복사</button></td></tr>
+              <tr><td>프라이버시 풀</td><td class="addr mono">0x2206632CE9899B9D85deDf4fD08033E0a7F6fD99 <button class="copy" type="button" data-copy="0x2206632CE9899B9D85deDf4fD08033E0a7F6fD99">복사</button></td></tr>
+            </tbody>
+          </table>
+          <p class="note">메인넷과 이더리움 사이의 브리지는 아직 배포되지 않았습니다.</p>
+          <p>탐색기는 더 이전의 USDae <span class="mono">0x4C881435651556c10804b47797B836e1B901b9E1</span>도 색인합니다. 현재 지갑 교환이 사용하는 주소는 <span class="mono">0x8DccAcBdCb784D72AEC6914DA0cdCa4AEBbDfc47</span>입니다.</p>
+          <h3>Aegis 테스트넷</h3>
+          <table>
+            <thead><tr><th>이름</th><th>주소</th></tr></thead>
+            <tbody>
+              <tr><td>풀 AegisPool</td><td class="addr mono">0x08214EB149adf0afC8F8437c4ca3f6A412eaF83D <button class="copy" type="button" data-copy="0x08214EB149adf0afC8F8437c4ca3f6A412eaF83D">복사</button></td></tr>
+              <tr><td>라우터 AegisRouter</td><td class="addr mono">0xfA2d5BbD5d05280A7062cb5a23560C306aCa150a <button class="copy" type="button" data-copy="0xfA2d5BbD5d05280A7062cb5a23560C306aCa150a">복사</button></td></tr>
+              <tr><td>WAEG</td><td class="addr mono">0x675a5aEc23154820a4209304871Bb83134CEDA40 <button class="copy" type="button" data-copy="0x675a5aEc23154820a4209304871Bb83134CEDA40">복사</button></td></tr>
+              <tr><td>USDae</td><td class="addr mono">0x6581d1271509AcA5Ff340c3Cf486C0C2f2993ec9 <button class="copy" type="button" data-copy="0x6581d1271509AcA5Ff340c3Cf486C0C2f2993ec9">복사</button></td></tr>
+              <tr><td>주문장</td><td class="addr mono">0x64aa8574C6Dc92b942937B25f8f85987DF73d789 <button class="copy" type="button" data-copy="0x64aa8574C6Dc92b942937B25f8f85987DF73d789">복사</button></td></tr>
+              <tr><td>NFT 시장</td><td class="addr mono">0x07598dD524E116d5018aF655D0fD0E0f07A751ed <button class="copy" type="button" data-copy="0x07598dD524E116d5018aF655D0fD0E0f07A751ed">복사</button></td></tr>
+              <tr><td>예시 NFT, Aegis Simple NFT</td><td class="addr mono">0x38e70Da77f240494668e94bD901b5746c27A393b <button class="copy" type="button" data-copy="0x38e70Da77f240494668e94bD901b5746c27A393b">복사</button></td></tr>
+              <tr><td>프라이버시 풀</td><td class="addr mono">0x375A96D51BA7e96628fF052c0b14a207806F93cd <button class="copy" type="button" data-copy="0x375A96D51BA7e96628fF052c0b14a207806F93cd">복사</button></td></tr>
+              <tr><td>수도꼭지 주소</td><td class="addr mono">0x25b4347A654b9577Bb4d9BaA02BA316DF71d6e88 <button class="copy" type="button" data-copy="0x25b4347A654b9577Bb4d9BaA02BA316DF71d6e88">복사</button></td></tr>
+            </tbody>
+          </table>
+          <p>프라이버시 풀에서는 <code>root()</code>와 <code>frontier()</code>를 읽을 수 있습니다. 거래 진입점은 <code>transact(...)</code>이며, 외부 계정의 직접 호출만 받습니다.</p>
+        </div>
+        <div data-lang-block="de" hidden>
+          <h2>Vertragsadressen</h2>
+          <p>Diese Adressen wurden auf der jeweiligen Chain geprüft. Erkennen Sie Token an der Vertragsadresse, nicht nur am Symbol.</p>
+          <h3>Aegis Mainnet</h3>
+          <table>
+            <thead><tr><th>Name</th><th>Adresse</th></tr></thead>
+            <tbody>
+              <tr><td>Pool, AegisPool</td><td class="addr mono">0x1C14610F4E65aD9d3e8BEfd5c15a0Fd7851bE2B6 <button class="copy" type="button" data-copy="0x1C14610F4E65aD9d3e8BEfd5c15a0Fd7851bE2B6">Kopieren</button></td></tr>
+              <tr><td>Router, AegisRouter</td><td class="addr mono">0x0d350E0AD5Ec9e42f8D9041814Fa9668c8c0081a <button class="copy" type="button" data-copy="0x0d350E0AD5Ec9e42f8D9041814Fa9668c8c0081a">Kopieren</button></td></tr>
+              <tr><td>WAEG</td><td class="addr mono">0xE5ebC5bA8245A3a560a4Ad2448Ee1dc4A93d0f4a <button class="copy" type="button" data-copy="0xE5ebC5bA8245A3a560a4Ad2448Ee1dc4A93d0f4a">Kopieren</button></td></tr>
+              <tr><td>USDae der Wallet</td><td class="addr mono">0x8DccAcBdCb784D72AEC6914DA0cdCa4AEBbDfc47 <button class="copy" type="button" data-copy="0x8DccAcBdCb784D72AEC6914DA0cdCa4AEBbDfc47">Kopieren</button></td></tr>
+              <tr><td>Orderbuch</td><td class="addr mono">0x9f7DA790A371F0aA79D46b9E2d384780B6ed1EE7 <button class="copy" type="button" data-copy="0x9f7DA790A371F0aA79D46b9E2d384780B6ed1EE7">Kopieren</button></td></tr>
+              <tr><td>NFT-Markt</td><td class="addr mono">0x4A7e4e1Bec71E8D85625E362c4d05F5b43119b90 <button class="copy" type="button" data-copy="0x4A7e4e1Bec71E8D85625E362c4d05F5b43119b90">Kopieren</button></td></tr>
+              <tr><td>Adresse der Wallet-Servicegebühr</td><td class="addr mono">0xa104fBbAB4A97Cf15Bd9BF4E2D0937Afa9E95BE4 <button class="copy" type="button" data-copy="0xa104fBbAB4A97Cf15Bd9BF4E2D0937Afa9E95BE4">Kopieren</button></td></tr>
+              <tr><td>Privatsphäre-Pool</td><td class="addr mono">0x2206632CE9899B9D85deDf4fD08033E0a7F6fD99 <button class="copy" type="button" data-copy="0x2206632CE9899B9D85deDf4fD08033E0a7F6fD99">Kopieren</button></td></tr>
+            </tbody>
+          </table>
+          <p class="note">Die Mainnet-Bridge zu Ethereum ist nicht bereitgestellt.</p>
+          <p>Der Explorer indexiert außerdem ein früheres USDae unter <span class="mono">0x4C881435651556c10804b47797B836e1B901b9E1</span>. Aktuelle Wallet-Tausche verwenden <span class="mono">0x8DccAcBdCb784D72AEC6914DA0cdCa4AEBbDfc47</span>.</p>
+          <h3>Aegis Testnet</h3>
+          <table>
+            <thead><tr><th>Name</th><th>Adresse</th></tr></thead>
+            <tbody>
+              <tr><td>Pool, AegisPool</td><td class="addr mono">0x08214EB149adf0afC8F8437c4ca3f6A412eaF83D <button class="copy" type="button" data-copy="0x08214EB149adf0afC8F8437c4ca3f6A412eaF83D">Kopieren</button></td></tr>
+              <tr><td>Router, AegisRouter</td><td class="addr mono">0xfA2d5BbD5d05280A7062cb5a23560C306aCa150a <button class="copy" type="button" data-copy="0xfA2d5BbD5d05280A7062cb5a23560C306aCa150a">Kopieren</button></td></tr>
+              <tr><td>WAEG</td><td class="addr mono">0x675a5aEc23154820a4209304871Bb83134CEDA40 <button class="copy" type="button" data-copy="0x675a5aEc23154820a4209304871Bb83134CEDA40">Kopieren</button></td></tr>
+              <tr><td>USDae</td><td class="addr mono">0x6581d1271509AcA5Ff340c3Cf486C0C2f2993ec9 <button class="copy" type="button" data-copy="0x6581d1271509AcA5Ff340c3Cf486C0C2f2993ec9">Kopieren</button></td></tr>
+              <tr><td>Orderbuch</td><td class="addr mono">0x64aa8574C6Dc92b942937B25f8f85987DF73d789 <button class="copy" type="button" data-copy="0x64aa8574C6Dc92b942937B25f8f85987DF73d789">Kopieren</button></td></tr>
+              <tr><td>NFT-Markt</td><td class="addr mono">0x07598dD524E116d5018aF655D0fD0E0f07A751ed <button class="copy" type="button" data-copy="0x07598dD524E116d5018aF655D0fD0E0f07A751ed">Kopieren</button></td></tr>
+              <tr><td>Beispiel-NFT, Aegis Simple NFT</td><td class="addr mono">0x38e70Da77f240494668e94bD901b5746c27A393b <button class="copy" type="button" data-copy="0x38e70Da77f240494668e94bD901b5746c27A393b">Kopieren</button></td></tr>
+              <tr><td>Privatsphäre-Pool</td><td class="addr mono">0x375A96D51BA7e96628fF052c0b14a207806F93cd <button class="copy" type="button" data-copy="0x375A96D51BA7e96628fF052c0b14a207806F93cd">Kopieren</button></td></tr>
+              <tr><td>Faucet-Adresse</td><td class="addr mono">0x25b4347A654b9577Bb4d9BaA02BA316DF71d6e88 <button class="copy" type="button" data-copy="0x25b4347A654b9577Bb4d9BaA02BA316DF71d6e88">Kopieren</button></td></tr>
+            </tbody>
+          </table>
+          <p>Der Privatsphäre-Pool stellt <code>root()</code> und <code>frontier()</code> bereit. Der Einstieg für Transaktionen ist <code>transact(...)</code>, und er akzeptiert nur einen direkten Aufruf von einem externen Konto.</p>
+        </div>
+        <div data-lang-block="ar" hidden>
+          <h2>عناوين العقود</h2>
+          <p>تم التحقق من هذه العناوين على السلسلة المقابلة. ميّز الرمز بعنوان العقد، وليس بالرمز المختصر وحده.</p>
+          <h3>شبكة Aegis الرئيسية</h3>
+          <table>
+            <thead><tr><th>الاسم</th><th>العنوان</th></tr></thead>
+            <tbody>
+              <tr><td>المجمع AegisPool</td><td class="addr mono">0x1C14610F4E65aD9d3e8BEfd5c15a0Fd7851bE2B6 <button class="copy" type="button" data-copy="0x1C14610F4E65aD9d3e8BEfd5c15a0Fd7851bE2B6">نسخ</button></td></tr>
+              <tr><td>الموجّه AegisRouter</td><td class="addr mono">0x0d350E0AD5Ec9e42f8D9041814Fa9668c8c0081a <button class="copy" type="button" data-copy="0x0d350E0AD5Ec9e42f8D9041814Fa9668c8c0081a">نسخ</button></td></tr>
+              <tr><td>WAEG</td><td class="addr mono">0xE5ebC5bA8245A3a560a4Ad2448Ee1dc4A93d0f4a <button class="copy" type="button" data-copy="0xE5ebC5bA8245A3a560a4Ad2448Ee1dc4A93d0f4a">نسخ</button></td></tr>
+              <tr><td>USDae الذي تستخدمه المحفظة</td><td class="addr mono">0x8DccAcBdCb784D72AEC6914DA0cdCa4AEBbDfc47 <button class="copy" type="button" data-copy="0x8DccAcBdCb784D72AEC6914DA0cdCa4AEBbDfc47">نسخ</button></td></tr>
+              <tr><td>دفتر الأوامر</td><td class="addr mono">0x9f7DA790A371F0aA79D46b9E2d384780B6ed1EE7 <button class="copy" type="button" data-copy="0x9f7DA790A371F0aA79D46b9E2d384780B6ed1EE7">نسخ</button></td></tr>
+              <tr><td>سوق NFT</td><td class="addr mono">0x4A7e4e1Bec71E8D85625E362c4d05F5b43119b90 <button class="copy" type="button" data-copy="0x4A7e4e1Bec71E8D85625E362c4d05F5b43119b90">نسخ</button></td></tr>
+              <tr><td>عنوان رسوم خدمة المحفظة</td><td class="addr mono">0xa104fBbAB4A97Cf15Bd9BF4E2D0937Afa9E95BE4 <button class="copy" type="button" data-copy="0xa104fBbAB4A97Cf15Bd9BF4E2D0937Afa9E95BE4">نسخ</button></td></tr>
+              <tr><td>مجمع الخصوصية</td><td class="addr mono">0x2206632CE9899B9D85deDf4fD08033E0a7F6fD99 <button class="copy" type="button" data-copy="0x2206632CE9899B9D85deDf4fD08033E0a7F6fD99">نسخ</button></td></tr>
+            </tbody>
+          </table>
+          <p class="note">جسر الشبكة الرئيسية مع إيثريوم غير منشور بعد.</p>
+          <p>يفهرس المستكشف أيضاً USDae أقدم عند <span class="mono">0x4C881435651556c10804b47797B836e1B901b9E1</span>. مبادلات المحفظة الحالية تستخدم <span class="mono">0x8DccAcBdCb784D72AEC6914DA0cdCa4AEBbDfc47</span>.</p>
+          <h3>شبكة Aegis التجريبية</h3>
+          <table>
+            <thead><tr><th>الاسم</th><th>العنوان</th></tr></thead>
+            <tbody>
+              <tr><td>المجمع AegisPool</td><td class="addr mono">0x08214EB149adf0afC8F8437c4ca3f6A412eaF83D <button class="copy" type="button" data-copy="0x08214EB149adf0afC8F8437c4ca3f6A412eaF83D">نسخ</button></td></tr>
+              <tr><td>الموجّه AegisRouter</td><td class="addr mono">0xfA2d5BbD5d05280A7062cb5a23560C306aCa150a <button class="copy" type="button" data-copy="0xfA2d5BbD5d05280A7062cb5a23560C306aCa150a">نسخ</button></td></tr>
+              <tr><td>WAEG</td><td class="addr mono">0x675a5aEc23154820a4209304871Bb83134CEDA40 <button class="copy" type="button" data-copy="0x675a5aEc23154820a4209304871Bb83134CEDA40">نسخ</button></td></tr>
+              <tr><td>USDae</td><td class="addr mono">0x6581d1271509AcA5Ff340c3Cf486C0C2f2993ec9 <button class="copy" type="button" data-copy="0x6581d1271509AcA5Ff340c3Cf486C0C2f2993ec9">نسخ</button></td></tr>
+              <tr><td>دفتر الأوامر</td><td class="addr mono">0x64aa8574C6Dc92b942937B25f8f85987DF73d789 <button class="copy" type="button" data-copy="0x64aa8574C6Dc92b942937B25f8f85987DF73d789">نسخ</button></td></tr>
+              <tr><td>سوق NFT</td><td class="addr mono">0x07598dD524E116d5018aF655D0fD0E0f07A751ed <button class="copy" type="button" data-copy="0x07598dD524E116d5018aF655D0fD0E0f07A751ed">نسخ</button></td></tr>
+              <tr><td>NFT تجريبي، Aegis Simple NFT</td><td class="addr mono">0x38e70Da77f240494668e94bD901b5746c27A393b <button class="copy" type="button" data-copy="0x38e70Da77f240494668e94bD901b5746c27A393b">نسخ</button></td></tr>
+              <tr><td>مجمع الخصوصية</td><td class="addr mono">0x375A96D51BA7e96628fF052c0b14a207806F93cd <button class="copy" type="button" data-copy="0x375A96D51BA7e96628fF052c0b14a207806F93cd">نسخ</button></td></tr>
+              <tr><td>عنوان الصنبور</td><td class="addr mono">0x25b4347A654b9577Bb4d9BaA02BA316DF71d6e88 <button class="copy" type="button" data-copy="0x25b4347A654b9577Bb4d9BaA02BA316DF71d6e88">نسخ</button></td></tr>
+            </tbody>
+          </table>
+          <p>يمكن قراءة <code>root()</code> و<code>frontier()</code> من مجمع الخصوصية. مدخل المعاملات هو <code>transact(...)</code>، ويقبل فقط استدعاءً مباشراً من حساب خارجي.</p>
+        </div>
+      </section>
+
+      <section id="bridge">
+        <div data-lang-block="zh">
+          <h2>跨链桥</h2>
+          <p>测试网已经开通 Aegis 与 Ethereum Sepolia 的桥。主网桥合约尚未部署，主网兑换页在桥部署前不能完成 Aegis 与以太坊主网之间的跨链。</p>
+          <h3>测试网原生币</h3>
+          <table>
+            <thead><tr><th>名称</th><th>地址</th></tr></thead>
+            <tbody>
+              <tr><td>Aegis 桥网关</td><td class="addr mono">0x7f22B0d877F0DF39C194177437BB2A87CCb7f80f</td></tr>
+              <tr><td>Aegis 上的 wETH</td><td class="addr mono">0xC1f0Ec0E3a5C787B26667f6226321d155ab6d5D3</td></tr>
+              <tr><td>Sepolia 桥网关</td><td class="addr mono">0xC8E0443433D843595FDC9dfCC145edFE2c07C8B0</td></tr>
+              <tr><td>Sepolia 上的 wAEG</td><td class="addr mono">0x40aB1E8527C32B55c2482e4c5ED193b3F6A6e89e</td></tr>
+            </tbody>
+          </table>
+          <p>路线：AEG 锁定后在 Sepolia 铸造 wAEG；wAEG 销毁后在 Aegis 解锁 AEG。ETH 锁定后在 Aegis 铸造 wETH；wETH 销毁后在 Sepolia 解锁 ETH。</p>
+          <h3>测试网官方 USDC</h3>
+          <table>
+            <thead><tr><th>名称</th><th>地址</th></tr></thead>
+            <tbody>
+              <tr><td>Aegis 稳定币网关</td><td class="addr mono">0xE7c491d3f26F2C9Ed551Ba349f75c74eB6d9b073</td></tr>
+              <tr><td>Aegis 上的 Bridged USDC</td><td class="addr mono">0x437B016fbD8297FB29d7cf6Ebc07E6CF6354936D</td></tr>
+              <tr><td>Sepolia 稳定币网关</td><td class="addr mono">0x5d2AA27E4b8c530bCA9A627E4B10636EC9b8812f</td></tr>
+              <tr><td>Sepolia 官方 USDC</td><td class="addr mono">0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238</td></tr>
+            </tbody>
+          </table>
+          <p>Sepolia 上没有本桥使用的官方 USDT，因此测试网 USDT 桥未开通。桥按 1 bps，也就是 0.01% 收取费用。跨链需要中继在线，把一边的锁定或销毁提交到另一边。</p>
+          <h3>以太坊主网官方稳定币，供以后主网桥使用</h3>
+          <ul>
+            <li>官方 USDC：<span class="mono">0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48</span></li>
+            <li>官方 USDT：<span class="mono">0xdAC17F958D2ee523a2206206994597C13D831ec7</span></li>
+          </ul>
+        </div>
+        <div data-lang-block="en" hidden>
+          <h2>Bridge</h2>
+          <p>The testnet bridge between Aegis and Ethereum Sepolia is live. Mainnet bridge contracts are not deployed, so the wallet cannot complete Aegis–Ethereum mainnet transfers until those contracts are deployed.</p>
+          <h3>Testnet native coins</h3>
+          <table>
+            <thead><tr><th>Name</th><th>Address</th></tr></thead>
+            <tbody>
+              <tr><td>Aegis bridge gateway</td><td class="addr mono">0x7f22B0d877F0DF39C194177437BB2A87CCb7f80f</td></tr>
+              <tr><td>wETH on Aegis</td><td class="addr mono">0xC1f0Ec0E3a5C787B26667f6226321d155ab6d5D3</td></tr>
+              <tr><td>Sepolia bridge gateway</td><td class="addr mono">0xC8E0443433D843595FDC9dfCC145edFE2c07C8B0</td></tr>
+              <tr><td>wAEG on Sepolia</td><td class="addr mono">0x40aB1E8527C32B55c2482e4c5ED193b3F6A6e89e</td></tr>
+            </tbody>
+          </table>
+          <p>Routes: lock AEG and mint wAEG on Sepolia; burn wAEG and unlock AEG on Aegis. Lock ETH and mint wETH on Aegis; burn wETH and unlock ETH on Sepolia.</p>
+          <h3>Testnet official USDC</h3>
+          <table>
+            <thead><tr><th>Name</th><th>Address</th></tr></thead>
+            <tbody>
+              <tr><td>Aegis stables gateway</td><td class="addr mono">0xE7c491d3f26F2C9Ed551Ba349f75c74eB6d9b073</td></tr>
+              <tr><td>Bridged USDC on Aegis</td><td class="addr mono">0x437B016fbD8297FB29d7cf6Ebc07E6CF6354936D</td></tr>
+              <tr><td>Sepolia stables gateway</td><td class="addr mono">0x5d2AA27E4b8c530bCA9A627E4B10636EC9b8812f</td></tr>
+              <tr><td>Official Sepolia USDC</td><td class="addr mono">0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238</td></tr>
+            </tbody>
+          </table>
+          <p>This bridge has no official USDT on Sepolia, so the testnet USDT route is closed. The bridge fee is 1 bp, or 0.01%. A relayer must stay online to submit the lock or burn on the other chain.</p>
+          <h3>Official Ethereum mainnet stablecoins, reserved for the later mainnet bridge</h3>
+          <ul>
+            <li>Official USDC: <span class="mono">0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48</span></li>
+            <li>Official USDT: <span class="mono">0xdAC17F958D2ee523a2206206994597C13D831ec7</span></li>
+          </ul>
+        </div>
+        <div data-lang-block="fr" hidden>
+          <h2>Pont</h2>
+          <p>Le pont testnet entre Aegis et Ethereum Sepolia est en service. Les contrats du pont mainnet ne sont pas déployés, donc le portefeuille ne peut pas terminer un transfert Aegis–Ethereum mainnet tant que ces contrats ne sont pas déployés.</p>
+          <h3>Monnaies natives du testnet</h3>
+          <table>
+            <thead><tr><th>Nom</th><th>Adresse</th></tr></thead>
+            <tbody>
+              <tr><td>Passerelle du pont Aegis</td><td class="addr mono">0x7f22B0d877F0DF39C194177437BB2A87CCb7f80f</td></tr>
+              <tr><td>wETH sur Aegis</td><td class="addr mono">0xC1f0Ec0E3a5C787B26667f6226321d155ab6d5D3</td></tr>
+              <tr><td>Passerelle du pont Sepolia</td><td class="addr mono">0xC8E0443433D843595FDC9dfCC145edFE2c07C8B0</td></tr>
+              <tr><td>wAEG sur Sepolia</td><td class="addr mono">0x40aB1E8527C32B55c2482e4c5ED193b3F6A6e89e</td></tr>
+            </tbody>
+          </table>
+          <p>Parcours : verrouiller AEG et émettre wAEG sur Sepolia ; brûler wAEG et déverrouiller AEG sur Aegis. Verrouiller ETH et émettre wETH sur Aegis ; brûler wETH et déverrouiller ETH sur Sepolia.</p>
+          <h3>USDC officiel du testnet</h3>
+          <table>
+            <thead><tr><th>Nom</th><th>Adresse</th></tr></thead>
+            <tbody>
+              <tr><td>Passerelle des stables Aegis</td><td class="addr mono">0xE7c491d3f26F2C9Ed551Ba349f75c74eB6d9b073</td></tr>
+              <tr><td>USDC ponté sur Aegis</td><td class="addr mono">0x437B016fbD8297FB29d7cf6Ebc07E6CF6354936D</td></tr>
+              <tr><td>Passerelle des stables Sepolia</td><td class="addr mono">0x5d2AA27E4b8c530bCA9A627E4B10636EC9b8812f</td></tr>
+              <tr><td>USDC officiel Sepolia</td><td class="addr mono">0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238</td></tr>
+            </tbody>
+          </table>
+          <p>Ce pont n’a pas d’USDT officiel sur Sepolia, donc la route USDT du testnet est fermée. Les frais du pont sont de 1 bp, soit 0,01 %. Un relais doit rester en ligne pour soumettre le verrouillage ou la destruction sur l’autre chaîne.</p>
+          <h3>Stablecoins officiels du mainnet Ethereum, réservés au futur pont mainnet</h3>
+          <ul>
+            <li>USDC officiel : <span class="mono">0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48</span></li>
+            <li>USDT officiel : <span class="mono">0xdAC17F958D2ee523a2206206994597C13D831ec7</span></li>
+          </ul>
+        </div>
+        <div data-lang-block="ja" hidden>
+          <h2>ブリッジ</h2>
+          <p>テストネットでは、Aegis と Ethereum Sepolia のブリッジが開通しています。メインネットのブリッジコントラクトはまだデプロイされていないため、デプロイされるまでウォレットは Aegis と Ethereum メインネットの間の送金を完了できません。</p>
+          <h3>テストネットのネイティブ通貨</h3>
+          <table>
+            <thead><tr><th>名称</th><th>アドレス</th></tr></thead>
+            <tbody>
+              <tr><td>Aegis ブリッジゲートウェイ</td><td class="addr mono">0x7f22B0d877F0DF39C194177437BB2A87CCb7f80f</td></tr>
+              <tr><td>Aegis 上の wETH</td><td class="addr mono">0xC1f0Ec0E3a5C787B26667f6226321d155ab6d5D3</td></tr>
+              <tr><td>Sepolia ブリッジゲートウェイ</td><td class="addr mono">0xC8E0443433D843595FDC9dfCC145edFE2c07C8B0</td></tr>
+              <tr><td>Sepolia 上の wAEG</td><td class="addr mono">0x40aB1E8527C32B55c2482e4c5ED193b3F6A6e89e</td></tr>
+            </tbody>
+          </table>
+          <p>経路：AEG をロックすると Sepolia で wAEG が発行され、wAEG をバーンすると Aegis で AEG が解除されます。ETH をロックすると Aegis で wETH が発行され、wETH をバーンすると Sepolia で ETH が解除されます。</p>
+          <h3>テストネットの公式 USDC</h3>
+          <table>
+            <thead><tr><th>名称</th><th>アドレス</th></tr></thead>
+            <tbody>
+              <tr><td>Aegis ステーブルゲートウェイ</td><td class="addr mono">0xE7c491d3f26F2C9Ed551Ba349f75c74eB6d9b073</td></tr>
+              <tr><td>Aegis 上の Bridged USDC</td><td class="addr mono">0x437B016fbD8297FB29d7cf6Ebc07E6CF6354936D</td></tr>
+              <tr><td>Sepolia ステーブルゲートウェイ</td><td class="addr mono">0x5d2AA27E4b8c530bCA9A627E4B10636EC9b8812f</td></tr>
+              <tr><td>Sepolia 公式 USDC</td><td class="addr mono">0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238</td></tr>
+            </tbody>
+          </table>
+          <p>Sepolia にはこのブリッジが使う公式 USDT がないため、テストネットの USDT 経路は開いていません。ブリッジ手数料は 1 bp、つまり 0.01% です。反対側のチェーンへロックまたはバーンを提出するため、リレーがオンラインである必要があります。</p>
+          <h3>将来のメインネットブリッジ用の Ethereum メインネット公式ステーブルコイン</h3>
+          <ul>
+            <li>公式 USDC：<span class="mono">0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48</span></li>
+            <li>公式 USDT：<span class="mono">0xdAC17F958D2ee523a2206206994597C13D831ec7</span></li>
+          </ul>
+        </div>
+        <div data-lang-block="ko" hidden>
+          <h2>브리지</h2>
+          <p>테스트넷에서는 Aegis와 Ethereum Sepolia 사이의 브리지가 열려 있습니다. 메인넷 브리지 컨트랙트는 아직 배포되지 않았으므로, 배포 전에는 지갑이 Aegis와 이더리움 메인넷 사이의 전송을 완료할 수 없습니다.</p>
+          <h3>테스트넷 네이티브 코인</h3>
+          <table>
+            <thead><tr><th>이름</th><th>주소</th></tr></thead>
+            <tbody>
+              <tr><td>Aegis 브리지 게이트웨이</td><td class="addr mono">0x7f22B0d877F0DF39C194177437BB2A87CCb7f80f</td></tr>
+              <tr><td>Aegis의 wETH</td><td class="addr mono">0xC1f0Ec0E3a5C787B26667f6226321d155ab6d5D3</td></tr>
+              <tr><td>Sepolia 브리지 게이트웨이</td><td class="addr mono">0xC8E0443433D843595FDC9dfCC145edFE2c07C8B0</td></tr>
+              <tr><td>Sepolia의 wAEG</td><td class="addr mono">0x40aB1E8527C32B55c2482e4c5ED193b3F6A6e89e</td></tr>
+            </tbody>
+          </table>
+          <p>경로: AEG를 잠그면 Sepolia에서 wAEG가 발행되고, wAEG를 소각하면 Aegis에서 AEG가 잠금 해제됩니다. ETH를 잠그면 Aegis에서 wETH가 발행되고, wETH를 소각하면 Sepolia에서 ETH가 잠금 해제됩니다.</p>
+          <h3>테스트넷 공식 USDC</h3>
+          <table>
+            <thead><tr><th>이름</th><th>주소</th></tr></thead>
+            <tbody>
+              <tr><td>Aegis 스테이블 게이트웨이</td><td class="addr mono">0xE7c491d3f26F2C9Ed551Ba349f75c74eB6d9b073</td></tr>
+              <tr><td>Aegis의 Bridged USDC</td><td class="addr mono">0x437B016fbD8297FB29d7cf6Ebc07E6CF6354936D</td></tr>
+              <tr><td>Sepolia 스테이블 게이트웨이</td><td class="addr mono">0x5d2AA27E4b8c530bCA9A627E4B10636EC9b8812f</td></tr>
+              <tr><td>Sepolia 공식 USDC</td><td class="addr mono">0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238</td></tr>
+            </tbody>
+          </table>
+          <p>Sepolia에는 이 브리지가 사용하는 공식 USDT가 없으므로 테스트넷 USDT 경로는 닫혀 있습니다. 브리지 수수료는 1 bp, 즉 0.01%입니다. 다른 체인에 잠금 또는 소각을 제출하려면 릴레이가 온라인 상태여야 합니다.</p>
+          <h3>이후 메인넷 브리지용 이더리움 메인넷 공식 스테이블코인</h3>
+          <ul>
+            <li>공식 USDC: <span class="mono">0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48</span></li>
+            <li>공식 USDT: <span class="mono">0xdAC17F958D2ee523a2206206994597C13D831ec7</span></li>
+          </ul>
+        </div>
+        <div data-lang-block="de" hidden>
+          <h2>Bridge</h2>
+          <p>Die Testnet-Bridge zwischen Aegis und Ethereum Sepolia ist in Betrieb. Die Mainnet-Bridge-Verträge sind nicht bereitgestellt, daher kann die Wallet Aegis–Ethereum-Mainnet-Übertragungen erst nach deren Bereitstellung abschließen.</p>
+          <h3>Native Testnet-Münzen</h3>
+          <table>
+            <thead><tr><th>Name</th><th>Adresse</th></tr></thead>
+            <tbody>
+              <tr><td>Aegis-Bridge-Gateway</td><td class="addr mono">0x7f22B0d877F0DF39C194177437BB2A87CCb7f80f</td></tr>
+              <tr><td>wETH auf Aegis</td><td class="addr mono">0xC1f0Ec0E3a5C787B26667f6226321d155ab6d5D3</td></tr>
+              <tr><td>Sepolia-Bridge-Gateway</td><td class="addr mono">0xC8E0443433D843595FDC9dfCC145edFE2c07C8B0</td></tr>
+              <tr><td>wAEG auf Sepolia</td><td class="addr mono">0x40aB1E8527C32B55c2482e4c5ED193b3F6A6e89e</td></tr>
+            </tbody>
+          </table>
+          <p>Wege: AEG sperren und wAEG auf Sepolia prägen; wAEG verbrennen und AEG auf Aegis freigeben. ETH sperren und wETH auf Aegis prägen; wETH verbrennen und ETH auf Sepolia freigeben.</p>
+          <h3>Offizielles Testnet-USDC</h3>
+          <table>
+            <thead><tr><th>Name</th><th>Adresse</th></tr></thead>
+            <tbody>
+              <tr><td>Aegis-Stablecoin-Gateway</td><td class="addr mono">0xE7c491d3f26F2C9Ed551Ba349f75c74eB6d9b073</td></tr>
+              <tr><td>Bridged USDC auf Aegis</td><td class="addr mono">0x437B016fbD8297FB29d7cf6Ebc07E6CF6354936D</td></tr>
+              <tr><td>Sepolia-Stablecoin-Gateway</td><td class="addr mono">0x5d2AA27E4b8c530bCA9A627E4B10636EC9b8812f</td></tr>
+              <tr><td>Offizielles Sepolia-USDC</td><td class="addr mono">0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238</td></tr>
+            </tbody>
+          </table>
+          <p>Diese Bridge hat kein offizielles USDT auf Sepolia, daher ist die Testnet-USDT-Route geschlossen. Die Bridge-Gebühr beträgt 1 bp, also 0,01 %. Ein Relayer muss online bleiben, um Sperre oder Verbrennung auf der anderen Chain einzureichen.</p>
+          <h3>Offizielle Stablecoins des Ethereum-Mainnets, reserviert für die spätere Mainnet-Bridge</h3>
+          <ul>
+            <li>Offizielles USDC: <span class="mono">0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48</span></li>
+            <li>Offizielles USDT: <span class="mono">0xdAC17F958D2ee523a2206206994597C13D831ec7</span></li>
+          </ul>
+        </div>
+        <div data-lang-block="ar" hidden>
+          <h2>الجسر</h2>
+          <p>جسر الشبكة التجريبية بين Aegis وEthereum Sepolia يعمل. عقود جسر الشبكة الرئيسية غير منشورة، لذلك لا تستطيع المحفظة إكمال التحويل بين Aegis وإيثريوم الرئيسية قبل نشر تلك العقود.</p>
+          <h3>العملات الأصلية للشبكة التجريبية</h3>
+          <table>
+            <thead><tr><th>الاسم</th><th>العنوان</th></tr></thead>
+            <tbody>
+              <tr><td>بوابة جسر Aegis</td><td class="addr mono">0x7f22B0d877F0DF39C194177437BB2A87CCb7f80f</td></tr>
+              <tr><td>wETH على Aegis</td><td class="addr mono">0xC1f0Ec0E3a5C787B26667f6226321d155ab6d5D3</td></tr>
+              <tr><td>بوابة جسر Sepolia</td><td class="addr mono">0xC8E0443433D843595FDC9dfCC145edFE2c07C8B0</td></tr>
+              <tr><td>wAEG على Sepolia</td><td class="addr mono">0x40aB1E8527C32B55c2482e4c5ED193b3F6A6e89e</td></tr>
+            </tbody>
+          </table>
+          <p>المسارات: قفل AEG وسك wAEG على Sepolia؛ حرق wAEG وفك قفل AEG على Aegis. قفل ETH وسك wETH على Aegis؛ حرق wETH وفك قفل ETH على Sepolia.</p>
+          <h3>USDC الرسمي للشبكة التجريبية</h3>
+          <table>
+            <thead><tr><th>الاسم</th><th>العنوان</th></tr></thead>
+            <tbody>
+              <tr><td>بوابة العملات المستقرة على Aegis</td><td class="addr mono">0xE7c491d3f26F2C9Ed551Ba349f75c74eB6d9b073</td></tr>
+              <tr><td>USDC المجسور على Aegis</td><td class="addr mono">0x437B016fbD8297FB29d7cf6Ebc07E6CF6354936D</td></tr>
+              <tr><td>بوابة العملات المستقرة على Sepolia</td><td class="addr mono">0x5d2AA27E4b8c530bCA9A627E4B10636EC9b8812f</td></tr>
+              <tr><td>USDC الرسمي على Sepolia</td><td class="addr mono">0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238</td></tr>
+            </tbody>
+          </table>
+          <p>لا يوجد USDT رسمي على Sepolia يستخدمه هذا الجسر، لذلك مسار USDT التجريبي مغلق. رسوم الجسر 1 bp أي 0.01%. يجب أن يبقى المرحّل متصلاً لإرسال القفل أو الحرق إلى السلسلة الأخرى.</p>
+          <h3>العملات المستقرة الرسمية على إيثريوم الرئيسية، محفوظة لجسر الشبكة الرئيسية لاحقاً</h3>
+          <ul>
+            <li>USDC الرسمي: <span class="mono">0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48</span></li>
+            <li>USDT الرسمي: <span class="mono">0xdAC17F958D2ee523a2206206994597C13D831ec7</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="source">
+        <div data-lang-block="zh">
+          <h2>开源代码</h2>
+          <ul>
+            <li>链、合约、浏览器和部署脚本：<a href="https://github.com/fujunzibo/AEG">https://github.com/fujunzibo/AEG</a></li>
+            <li>钱包：<a href="https://github.com/fujunzibo/aegis">https://github.com/fujunzibo/aegis</a></li>
+          </ul>
+          <p>公开仓库不包含节点数据、验证者私钥、钱包口令或运营私钥。节点运行数据留在服务器本地。</p>
+        </div>
+        <div data-lang-block="en" hidden>
+          <h2>Source code</h2>
+          <ul>
+            <li>Chain, contracts, explorer, and deploy scripts: <a href="https://github.com/fujunzibo/AEG">https://github.com/fujunzibo/AEG</a></li>
+            <li>Wallet: <a href="https://github.com/fujunzibo/aegis">https://github.com/fujunzibo/aegis</a></li>
+          </ul>
+          <p>The public repositories do not contain node data, validator private keys, wallet passphrases, or operator private keys. Node data stays on the servers.</p>
+        </div>
+        <div data-lang-block="fr" hidden>
+          <h2>Code source</h2>
+          <ul>
+            <li>Chaîne, contrats, explorateur et scripts de déploiement : <a href="https://github.com/fujunzibo/AEG">https://github.com/fujunzibo/AEG</a></li>
+            <li>Portefeuille : <a href="https://github.com/fujunzibo/aegis">https://github.com/fujunzibo/aegis</a></li>
+          </ul>
+          <p>Les dépôts publics ne contiennent pas les données des nœuds, les clés privées des validateurs, les phrases secrètes des portefeuilles ni les clés privées d’exploitation. Les données des nœuds restent sur les serveurs.</p>
+        </div>
+        <div data-lang-block="ja" hidden>
+          <h2>ソースコード</h2>
+          <ul>
+            <li>チェーン、コントラクト、エクスプローラー、デプロイスクリプト：<a href="https://github.com/fujunzibo/AEG">https://github.com/fujunzibo/AEG</a></li>
+            <li>ウォレット：<a href="https://github.com/fujunzibo/aegis">https://github.com/fujunzibo/aegis</a></li>
+          </ul>
+          <p>公開リポジトリには、ノードデータ、バリデータの秘密鍵、ウォレットのパスフレーズ、運用用の秘密鍵は含まれません。ノードデータはサーバー上に残ります。</p>
+        </div>
+        <div data-lang-block="ko" hidden>
+          <h2>소스 코드</h2>
+          <ul>
+            <li>체인, 컨트랙트, 탐색기, 배포 스크립트: <a href="https://github.com/fujunzibo/AEG">https://github.com/fujunzibo/AEG</a></li>
+            <li>지갑: <a href="https://github.com/fujunzibo/aegis">https://github.com/fujunzibo/aegis</a></li>
+          </ul>
+          <p>공개 저장소에는 노드 데이터, 검증자 개인 키, 지갑 암호, 운영 개인 키가 들어 있지 않습니다. 노드 데이터는 서버에 남습니다.</p>
+        </div>
+        <div data-lang-block="de" hidden>
+          <h2>Quellcode</h2>
+          <ul>
+            <li>Chain, Verträge, Explorer und Deploy-Skripte: <a href="https://github.com/fujunzibo/AEG">https://github.com/fujunzibo/AEG</a></li>
+            <li>Wallet: <a href="https://github.com/fujunzibo/aegis">https://github.com/fujunzibo/aegis</a></li>
+          </ul>
+          <p>Die öffentlichen Repositories enthalten keine Knotendaten, privaten Validator-Schlüssel, Wallet-Passphrasen oder privaten Betreiberschlüssel. Knotendaten bleiben auf den Servern.</p>
+        </div>
+        <div data-lang-block="ar" hidden>
+          <h2>الشفرة المصدرية</h2>
+          <ul>
+            <li>السلسلة والعقود والمستكشف وسكربتات النشر: <a href="https://github.com/fujunzibo/AEG">https://github.com/fujunzibo/AEG</a></li>
+            <li>المحفظة: <a href="https://github.com/fujunzibo/aegis">https://github.com/fujunzibo/aegis</a></li>
+          </ul>
+          <p>المستودعات العامة لا تحتوي على بيانات العقد، أو المفاتيح الخاصة للمدققين، أو عبارات مرور المحفظة، أو المفاتيح الخاصة للتشغيل. تبقى بيانات العقد على الخوادم.</p>
+        </div>
+      </section>
+
+      <section id="wallet">
+        <div data-lang-block="zh">
+          <h2>钱包功能</h2>
+          <p>Aegis 钱包提供 Android 应用和浏览器扩展。下载入口在 <a href="https://www.aegscan.com">www.aegscan.com</a>。扩展会向页面注入 <code>window.ethereum</code>，供其他网页连接钱包。</p>
+          <ul>
+            <li>创建、导入、锁定和解锁钱包。注册时可从同一组助记词生成 ETH、BTC、Solana 和 AEG 账户。</li>
+            <li>查看资产、发送代币、导入自定义合约代币。</li>
+            <li>支持 Aegis 主网和测试网，以及 Ethereum、Optimism、Arbitrum、Polygon、BNB Chain、Avalanche、Solana、Bitcoin、Sui 等网络。</li>
+            <li>兑换：同链兑换，以及在原币和目标币属于不同网络时自动走跨链。测试网已支持 AEG、ETH 和官方 USDC 跨链。</li>
+            <li>流动性：可在 Aegis 主网、Aegis 测试网，以及 Ethereum、Optimism、Arbitrum、Polygon、Base 和 BNB Chain 上添加或取回。</li>
+            <li>挂单：Aegis 主网和测试网订单簿。</li>
+            <li>市场行情和法币买卖入口。</li>
+            <li>NFT：查看、导入、发送、铸造，以及在 Aegis NFT 市场挂单和购买。</li>
+            <li>隐私账户：输入钱包密码后查看隐私余额，把 AEG 存入隐私余额，再按金额转给隐私地址或公开地址。详细步骤见下面的 <a href="#privacy">隐私功能</a>。</li>
+          </ul>
+        </div>
+        <div data-lang-block="en" hidden>
+          <h2>Wallet features</h2>
+          <p>The Aegis wallet ships as an Android app and a browser extension. Downloads are on <a href="https://www.aegscan.com">www.aegscan.com</a>. The extension injects <code>window.ethereum</code> so other pages can connect.</p>
+          <ul>
+            <li>Create, import, lock, and unlock wallets. Registration can derive ETH, BTC, Solana, and AEG accounts from one mnemonic.</li>
+            <li>View assets, send tokens, and import custom contract tokens.</li>
+            <li>Supports Aegis mainnet and testnet, plus Ethereum, Optimism, Arbitrum, Polygon, BNB Chain, Avalanche, Solana, Bitcoin, and Sui.</li>
+            <li>Exchange: same-chain swaps, and automatic bridging when the source and destination tokens are on different networks. Testnet currently supports AEG, ETH, and official USDC bridging.</li>
+            <li>Liquidity: add or remove positions on Aegis mainnet, Aegis testnet, Ethereum, Optimism, Arbitrum, Polygon, Base, and BNB Chain.</li>
+            <li>Limit orders on the Aegis mainnet and testnet order books.</li>
+            <li>Market data and a fiat buy/sell entry.</li>
+            <li>NFTs: view, import, send, mint, and list or buy on the Aegis NFT market.</li>
+            <li>Privacy account: enter the wallet password to see the privacy balance, deposit AEG into it, then send an amount to a privacy address or a public address. The steps are in <a href="#privacy">Privacy features</a> below.</li>
+          </ul>
+        </div>
+        <div data-lang-block="fr" hidden>
+          <h2>Fonctions du portefeuille</h2>
+          <p>Le portefeuille Aegis est fourni comme application Android et extension de navigateur. Les téléchargements sont sur <a href="https://www.aegscan.com">www.aegscan.com</a>. L’extension injecte <code>window.ethereum</code> pour que d’autres pages puissent se connecter.</p>
+          <ul>
+            <li>Créer, importer, verrouiller et déverrouiller un portefeuille. L’inscription peut dériver des comptes ETH, BTC, Solana et AEG à partir d’une même phrase mnémonique.</li>
+            <li>Voir les actifs, envoyer des jetons et importer des jetons de contrat personnalisés.</li>
+            <li>Prend en charge Aegis mainnet et testnet, ainsi qu’Ethereum, Optimism, Arbitrum, Polygon, BNB Chain, Avalanche, Solana, Bitcoin et Sui.</li>
+            <li>Échange : échanges sur la même chaîne, et pont automatique lorsque les jetons source et destination sont sur des réseaux différents. Le testnet prend actuellement en charge le pont AEG, ETH et USDC officiel.</li>
+            <li>Liquidité : ajouter ou retirer des positions sur Aegis mainnet, Aegis testnet, Ethereum, Optimism, Arbitrum, Polygon, Base et BNB Chain.</li>
+            <li>Ordres à cours limité sur les carnets d’ordres Aegis mainnet et testnet.</li>
+            <li>Données de marché et entrée d’achat/vente en monnaie fiduciaire.</li>
+            <li>NFT : voir, importer, envoyer, créer, et mettre en vente ou acheter sur le marché NFT Aegis.</li>
+            <li>Compte confidentiel : saisir le mot de passe pour voir le solde confidentiel, y déposer des AEG, puis envoyer un montant à une adresse confidentielle ou à une adresse publique. Les étapes sont dans <a href="#privacy">Fonctions de confidentialité</a> ci-dessous.</li>
+          </ul>
+        </div>
+        <div data-lang-block="ja" hidden>
+          <h2>ウォレット機能</h2>
+          <p>Aegis ウォレットは Android アプリとブラウザ拡張として提供されます。ダウンロードは <a href="https://www.aegscan.com">www.aegscan.com</a> です。拡張はページに <code>window.ethereum</code> を注入し、他のページがウォレットへ接続できるようにします。</p>
+          <ul>
+            <li>ウォレットの作成、インポート、ロック、解除。登録時に、同じリカバリーフレーズから ETH、BTC、Solana、AEG のアカウントを生成できます。</li>
+            <li>資産の表示、トークンの送信、カスタムコントラクトトークンのインポート。</li>
+            <li>Aegis メインネットとテストネット、および Ethereum、Optimism、Arbitrum、Polygon、BNB Chain、Avalanche、Solana、Bitcoin、Sui などに対応します。</li>
+            <li>交換：同一チェーンの交換と、元の通貨と先の通貨が異なるネットワークにあるときの自動ブリッジ。テストネットでは AEG、ETH、公式 USDC のブリッジに対応しています。</li>
+            <li>流動性：Aegis メインネット、Aegis テストネット、Ethereum、Optimism、Arbitrum、Polygon、Base、BNB Chain で追加または引き出しできます。</li>
+            <li>指値注文：Aegis メインネットとテストネットのオーダーブック。</li>
+            <li>市場データと法定通貨の売買入口。</li>
+            <li>NFT：表示、インポート、送信、ミント、および Aegis NFT マーケットでの出品と購入。</li>
+            <li>プライバシーアカウント：ウォレットのパスワードを入力してプライバシー残高を確認し、AEG を預け入れ、金額を指定してプライバシーアドレスまたは公開アドレスへ送ります。手順は下の <a href="#privacy">プライバシー機能</a> を参照してください。</li>
+          </ul>
+        </div>
+        <div data-lang-block="ko" hidden>
+          <h2>지갑 기능</h2>
+          <p>Aegis 지갑은 Android 앱과 브라우저 확장으로 제공됩니다. 다운로드는 <a href="https://www.aegscan.com">www.aegscan.com</a>에 있습니다. 확장은 페이지에 <code>window.ethereum</code>을 넣어 다른 페이지가 지갑에 연결할 수 있게 합니다.</p>
+          <ul>
+            <li>지갑 만들기, 가져오기, 잠금, 잠금 해제. 가입할 때 같은 복구 문구로 ETH, BTC, Solana, AEG 계정을 만들 수 있습니다.</li>
+            <li>자산 보기, 토큰 전송, 사용자 컨트랙트 토큰 가져오기.</li>
+            <li>Aegis 메인넷과 테스트넷, 그리고 Ethereum, Optimism, Arbitrum, Polygon, BNB Chain, Avalanche, Solana, Bitcoin, Sui 등을 지원합니다.</li>
+            <li>교환: 같은 체인 교환, 그리고 출발 토큰과 도착 토큰이 다른 네트워크에 있을 때 자동 브리지. 테스트넷은 현재 AEG, ETH, 공식 USDC 브리지를 지원합니다.</li>
+            <li>유동성: Aegis 메인넷, Aegis 테스트넷, Ethereum, Optimism, Arbitrum, Polygon, Base, BNB Chain에서 추가하거나 회수할 수 있습니다.</li>
+            <li>지정가 주문: Aegis 메인넷과 테스트넷 주문장.</li>
+            <li>시장 데이터와 법정화폐 매수/매도 입구.</li>
+            <li>NFT: 보기, 가져오기, 전송, 발행, 그리고 Aegis NFT 시장에서 등록과 구매.</li>
+            <li>프라이버시 계정: 지갑 비밀번호를 입력해 프라이버시 잔액을 보고, AEG를 입금한 뒤, 금액을 적어 프라이버시 주소나 공개 주소로 보냅니다. 자세한 단계는 아래 <a href="#privacy">프라이버시 기능</a>을 보세요.</li>
+          </ul>
+        </div>
+        <div data-lang-block="de" hidden>
+          <h2>Wallet-Funktionen</h2>
+          <p>Die Aegis-Wallet gibt es als Android-App und Browser-Erweiterung. Downloads stehen auf <a href="https://www.aegscan.com">www.aegscan.com</a>. Die Erweiterung injiziert <code>window.ethereum</code>, damit andere Seiten die Wallet verbinden können.</p>
+          <ul>
+            <li>Wallets erstellen, importieren, sperren und entsperren. Bei der Registrierung können ETH-, BTC-, Solana- und AEG-Konten aus derselben Wiederherstellungsphrase abgeleitet werden.</li>
+            <li>Vermögen ansehen, Token senden und eigene Vertrags-Token importieren.</li>
+            <li>Unterstützt Aegis Mainnet und Testnet sowie Ethereum, Optimism, Arbitrum, Polygon, BNB Chain, Avalanche, Solana, Bitcoin und Sui.</li>
+            <li>Tausch: Tausch auf derselben Chain und automatische Bridge, wenn Ausgangs- und Zieltoken auf verschiedenen Netzen liegen. Das Testnet unterstützt derzeit die Bridge für AEG, ETH und offizielles USDC.</li>
+            <li>Liquidität: Positionen auf Aegis Mainnet, Aegis Testnet, Ethereum, Optimism, Arbitrum, Polygon, Base und BNB Chain hinzufügen oder entfernen.</li>
+            <li>Limit-Orders in den Orderbüchern von Aegis Mainnet und Testnet.</li>
+            <li>Marktdaten und ein Einstieg für Kauf und Verkauf gegen Fiat.</li>
+            <li>NFTs: ansehen, importieren, senden, prägen sowie auf dem Aegis-NFT-Markt einstellen oder kaufen.</li>
+            <li>Privatsphäre-Konto: Wallet-Passwort eingeben, um das Privatsphäre-Guthaben zu sehen, AEG einzahlen und dann einen Betrag an eine Privatsphäre-Adresse oder eine öffentliche Adresse senden. Die Schritte stehen unten unter <a href="#privacy">Privatsphäre-Funktionen</a>.</li>
+          </ul>
+        </div>
+        <div data-lang-block="ar" hidden>
+          <h2>وظائف المحفظة</h2>
+          <p>تتوفر محفظة Aegis كتطبيق أندرويد وامتداد للمتصفح. التنزيل من <a href="https://www.aegscan.com">www.aegscan.com</a>. يحقن الامتداد <code>window.ethereum</code> حتى تتمكن الصفحات الأخرى من الاتصال بالمحفظة.</p>
+          <ul>
+            <li>إنشاء المحفظة واستيرادها وقفلها وفتحها. يمكن عند التسجيل اشتقاق حسابات ETH وBTC وSolana وAEG من عبارة الاسترداد نفسها.</li>
+            <li>عرض الأصول وإرسال الرموز واستيراد رموز عقود مخصصة.</li>
+            <li>تدعم شبكة Aegis الرئيسية والتجريبية، إضافة إلى Ethereum وOptimism وArbitrum وPolygon وBNB Chain وAvalanche وSolana وBitcoin وSui.</li>
+            <li>التبادل: تبادل على السلسلة نفسها، وجسر تلقائي عندما يكون رمز المصدر ورمز الوجهة على شبكتين مختلفتين. الشبكة التجريبية تدعم حالياً جسر AEG وETH وUSDC الرسمي.</li>
+            <li>السيولة: إضافة المراكز أو سحبها على شبكة Aegis الرئيسية والتجريبية وEthereum وOptimism وArbitrum وPolygon وBase وBNB Chain.</li>
+            <li>أوامر محددة السعر على دفتري أوامر شبكة Aegis الرئيسية والتجريبية.</li>
+            <li>بيانات السوق ومدخل شراء وبيع بالعملة النقدية.</li>
+            <li>NFT: العرض والاستيراد والإرسال والسك، والعرض أو الشراء في سوق NFT الخاص بـ Aegis.</li>
+            <li>حساب الخصوصية: أدخل كلمة مرور المحفظة لرؤية رصيد الخصوصية، وأودع AEG فيه، ثم أرسل مبلغاً إلى عنوان خصوصية أو عنوان عام. الخطوات في <a href="#privacy">ميزات الخصوصية</a> أدناه.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="privacy">
+        <div data-lang-block="zh">
+          <h2>隐私功能</h2>
+          <p>钱包顶部菜单里的「隐私」打开隐私账户。电脑上，这个菜单在「资产」和「市场」之间。手机上，顶部菜单收在右上角，先点菜单按钮，再点「隐私」。页面标题是「隐私账户」。</p>
+          <p>隐私操作只处理 AEG。测试网隐私池是 <span class="mono">0x375A96D51BA7e96628fF052c0b14a207806F93cd</span>，主网隐私池是 <span class="mono">0x2206632CE9899B9D85deDf4fD08033E0a7F6fD99</span>。两条链的票据分开，不能互用。</p>
+
+          <h3>公开地址和隐私地址</h3>
+          <ul>
+            <li>公开地址以 <code>0x</code> 开头，后面是 40 位十六进制。「资产」里的「发送资产」只接受这种地址。</li>
+            <li>隐私地址是 86 位十六进制，没有 <code>0x</code>。别人用它给你做隐私转账。把隐私地址填进「发送资产」的接收地址，会提示地址格式无效，钱不会发出去。</li>
+          </ul>
+
+          <h3>打开隐私账户</h3>
+          <ol>
+            <li>登录钱包，打开「隐私」。</li>
+            <li>在「钱包密码」里输入密码，点「导出隐私密钥」。</li>
+            <li>选择「Aegis 测试网」或「Aegis 主网」。当前钱包选中主网时，页面会先选主网，否则先选测试网。两条链的余额分开。</li>
+            <li>钱包会自动扫描，并显示隐私地址和隐私余额。点「刷新余额」可以再扫一次。</li>
+          </ol>
+          <p>隐私地址可以发给别人，用来接收隐私转账。同一组助记词在主网和测试网得到同一隐私地址。点「显示密钥」后才会出现查看密钥、收款查看密钥和花费密钥。这些密钥和助记词都不要发给别人。</p>
+          <p>页面下方会显示支付网络费的公开地址。这个地址要留有 AEG，用来支付网络费和服务费。</p>
+
+          <h3>存入隐私余额</h3>
+          <ol>
+            <li>确认已选对测试网或主网。</li>
+            <li>在「存入隐私余额」里填写数量。最小单位是 0.000000001 AEG，数量必须是这个单位的整数倍。例如 20 可以。</li>
+            <li>备注可以不填。填写时最长 512 字节。</li>
+            <li>点「存入」。等待页面显示「交易已确认」和交易哈希。</li>
+            <li>成功后钱包会自动刷新。隐私余额应随之增加。</li>
+          </ol>
+          <p>「存入」只把公开账户里的 AEG 存进你自己的隐私余额。支付账户里要有存入数量，再加上这笔网络费，以及与网络费相同的服务费。</p>
+
+          <h3>按金额转出</h3>
+          <ol>
+            <li>确认隐私余额足够支付要转出的数量。</li>
+            <li>在收款地址里填写对方的隐私地址，或对方的公开地址。公开地址可以带或不带 <code>0x</code>。</li>
+            <li>填写转出数量。数量可以小于当前隐私余额。</li>
+            <li>转给隐私地址时，备注可以不填。转给公开地址时，备注不会写进对方账户。</li>
+            <li>点「转出」。等待「交易已确认」。</li>
+            <li>如果对方收到的是隐私地址，请对方打开「隐私」，选同一条网络，输入密码后查看隐私余额。余额没有马上出现时，点「刷新余额」。</li>
+          </ol>
+          <p>转出指定金额后，多出的部分回到你自己的隐私余额。钱包会自动选用足够的隐私余额，一次最多使用 8 笔收入。隐私余额不够时，先存入。支付网络费的公开地址仍要留有 AEG。</p>
+          <p>转给公开地址时，指定金额进入该公开地址，链上能看到取出数量和这个公开地址。转给隐私地址时，收款地址和金额不会作为公开余额显示。</p>
+
+          <h3>链上能看到什么</h3>
+          <ul>
+            <li>存入时，支付账户的公开地址和存入数量会出现在链上。</li>
+            <li>隐私转账时，支付网络费的公开地址会出现在链上。收款隐私地址和票据金额不会作为公开余额显示。</li>
+            <li>取回时，取出数量和收款公开地址会出现在链上。</li>
+          </ul>
+
+          <h3>常见提示</h3>
+          <ul>
+            <li>「发送资产」里出现地址格式无效：接收地址填的是隐私地址。关掉这个窗口，改到「隐私」里操作。</li>
+            <li>「请先导出隐私密钥」：先输入钱包密码，点「导出隐私密钥」。</li>
+            <li>「隐私余额不足」：先存入，或把转出数量改小。</li>
+            <li>「收款地址要是隐私地址或公开地址」：隐私地址是 86 位十六进制。公开地址是 40 位十六进制，可以带 <code>0x</code>。</li>
+            <li>「隐私数量最小单位是 0.000000001 AEG」：把数量改成这个单位的整数倍。</li>
+            <li>「支付网络费的账户余额不足」：给页面上显示的网络费地址转入 AEG。</li>
+            <li>「扫描隐私余额失败，请重试」或「扫描到的前沿和隐私池当前前沿不一致」：点「刷新余额」。仍失败时，确认自己选的网络和对方转账时用的网络相同。</li>
+            <li>菜单里没有「隐私」：当前打开的钱包还没有隐私账户页面。这些步骤适用于带「隐私」菜单的钱包。</li>
+          </ul>
+        </div>
+        <div data-lang-block="en" hidden>
+          <h2>Privacy features</h2>
+          <p>The Privacy item in the wallet menu opens the privacy account. On a computer, it sits between Assets and Market. On a phone, open the menu at the top right, then tap Privacy. The page title is Privacy account.</p>
+          <p>Privacy actions move AEG only. The testnet privacy pool is <span class="mono">0x375A96D51BA7e96628fF052c0b14a207806F93cd</span>. The mainnet privacy pool is <span class="mono">0x2206632CE9899B9D85deDf4fD08033E0a7F6fD99</span>. Notes on the two networks are separate.</p>
+
+          <h3>Public addresses and privacy addresses</h3>
+          <ul>
+            <li>A public address starts with <code>0x</code> and continues with 40 hexadecimal characters. Send assets accepts only this form.</li>
+            <li>A privacy address is 86 hexadecimal characters and has no <code>0x</code> prefix. Other people use it to send you a private transfer. Pasting it into the recipient field of Send assets shows an invalid-address error, and nothing is sent.</li>
+          </ul>
+
+          <h3>Open the privacy account</h3>
+          <ol>
+            <li>Sign in to the wallet and open Privacy.</li>
+            <li>Enter the wallet password and tap Export privacy keys.</li>
+            <li>Choose Aegis testnet or Aegis mainnet. If the wallet is on mainnet, the page starts on mainnet. Otherwise it starts on testnet. The two balances are separate.</li>
+            <li>The wallet scans automatically and shows the privacy address and privacy balance. Tap Refresh balance to scan again.</li>
+          </ol>
+          <p>You can give the privacy address to other people so they can send you a private transfer. The same recovery phrase produces the same privacy address on mainnet and testnet. View key, incoming view key, and spend key appear only after you tap Show keys. Do not give those keys or the recovery phrase to anyone.</p>
+          <p>The bottom of the page shows the public address that pays the network fee. That address needs AEG for the network fee and the service fee.</p>
+
+          <h3>Deposit to the privacy balance</h3>
+          <ol>
+            <li>Confirm that testnet or mainnet is selected correctly.</li>
+            <li>Enter the amount under Deposit to privacy balance. The smallest unit is 0.000000001 AEG, and the amount must be a whole number of those units. For example, 20 is valid.</li>
+            <li>The memo is optional and can be at most 512 bytes.</li>
+            <li>Tap Deposit. Wait until the page shows the confirmed transaction hash.</li>
+            <li>The wallet then refreshes automatically. The privacy balance should increase.</li>
+          </ol>
+          <p>Deposit moves public AEG only into your own privacy balance. The paying account needs the deposit amount, plus the network fee, plus a service fee equal to that network fee.</p>
+
+          <h3>Send an amount</h3>
+          <ol>
+            <li>Confirm that the privacy balance covers the amount you want to send.</li>
+            <li>Enter the recipient’s privacy address or public address. A public address may include or omit <code>0x</code>.</li>
+            <li>Enter the amount. It can be smaller than the current privacy balance.</li>
+            <li>A memo is optional when sending to a privacy address. A memo is not written to a public address.</li>
+            <li>Tap Send and wait for the confirmation.</li>
+            <li>If the recipient used a privacy address, ask them to open Privacy, select the same network, enter the password, and check the privacy balance. If the balance has not appeared yet, tap Refresh balance.</li>
+          </ol>
+          <p>After the amount is sent, any remainder returns to your own privacy balance. The wallet selects enough of the privacy balance and uses at most 8 received amounts in one payment. If the privacy balance is short, deposit first. The public address that pays the network fee still needs AEG.</p>
+          <p>A public address receives the amount on that public address, and the chain shows the withdrawn amount and that address. A privacy address does not show the recipient or the amount as a public balance.</p>
+
+          <h3>What is visible on chain</h3>
+          <ul>
+            <li>A deposit shows the paying public address and the deposited amount.</li>
+            <li>A privacy transfer shows the public address that paid the network fee. The recipient privacy address and the note amount are not shown as a public balance.</li>
+            <li>A withdrawal shows the withdrawn amount and the receiving public address.</li>
+          </ul>
+
+          <h3>Common messages</h3>
+          <ul>
+            <li>Send assets reports an invalid address: the recipient field contains a privacy address. Close that window and use Privacy.</li>
+            <li>Export the privacy keys first: enter the wallet password and tap Export privacy keys.</li>
+            <li>Privacy balance is insufficient: deposit first, or reduce the amount.</li>
+            <li>The recipient must be a privacy address or a public address: a privacy address is 86 hexadecimal characters. A public address is 40 hexadecimal characters and may start with <code>0x</code>.</li>
+            <li>The minimum privacy amount is 0.000000001 AEG: change the amount to a whole number of those units.</li>
+            <li>The account paying the network fee does not have enough balance: send AEG to the fee address shown on the page.</li>
+            <li>Scanning the privacy balance failed, or the scanned frontier does not match: tap Refresh balance. If it still fails, confirm that you selected the same network the other person used.</li>
+            <li>The menu has no Privacy item: this wallet does not include the privacy account page. These steps apply to a wallet that shows the Privacy menu.</li>
+          </ul>
+        </div>
+        <div data-lang-block="fr" hidden>
+          <h2>Fonctions de confidentialité</h2>
+          <p>L’entrée Confidentialité du menu du portefeuille ouvre le compte confidentiel. Sur ordinateur, elle se trouve entre Actifs et Marché. Sur téléphone, ouvrez le menu en haut à droite, puis touchez Confidentialité. Le titre de la page est Compte confidentiel.</p>
+          <p>Les opérations de confidentialité ne déplacent que des AEG. Le pool de confidentialité du testnet est <span class="mono">0x375A96D51BA7e96628fF052c0b14a207806F93cd</span>. Le pool du mainnet est <span class="mono">0x2206632CE9899B9D85deDf4fD08033E0a7F6fD99</span>. Les notes des deux réseaux sont séparées.</p>
+          <h3>Adresses publiques et adresses confidentielles</h3>
+          <ul>
+            <li>Une adresse publique commence par <code>0x</code> et continue avec 40 caractères hexadécimaux. Envoyer un actif n’accepte que cette forme.</li>
+            <li>Une adresse confidentielle compte 86 caractères hexadécimaux et n’a pas de préfixe <code>0x</code>. D’autres personnes l’utilisent pour vous envoyer un transfert confidentiel. La coller dans le destinataire de Envoyer un actif affiche une erreur d’adresse invalide, et rien n’est envoyé.</li>
+          </ul>
+          <h3>Ce que la page montre après l’export</h3>
+          <p>Après avoir saisi le mot de passe et touché Exporter les clés de confidentialité, la page affiche les éléments ci-dessous. Ils sont dérivés de la phrase de récupération de ce portefeuille. La même phrase produit la même adresse confidentielle sur le mainnet et le testnet.</p>
+          <ul>
+            <li>Adresse confidentielle : vous pouvez la donner à d’autres personnes pour qu’elles vous envoient un transfert confidentiel.</li>
+            <li>Clé de consultation : la clé de consultation complète. Ne la donnez à personne.</li>
+            <li>Clé de consultation entrante : le portefeuille l’utilise pour analyser les notes reçues. Ne la donnez à personne.</li>
+            <li>Clé de dépense : masquée jusqu’à ce que vous touchiez Afficher la clé de dépense. Quiconque la possède peut dépenser le solde confidentiel. Ne la partagez pas et n’en envoyez pas de capture.</li>
+          </ul>
+          <p class="note">Ne donnez aux autres que l’adresse confidentielle. Gardez pour vous la clé de consultation, la clé de consultation entrante, la clé de dépense et la phrase de récupération.</p>
+          <h3>Ouvrir le compte confidentiel</h3>
+          <ol>
+            <li>Connectez-vous au portefeuille et ouvrez Confidentialité.</li>
+            <li>Saisissez le mot de passe du portefeuille et touchez Exporter les clés de confidentialité.</li>
+            <li>Choisissez Aegis Testnet ou Aegis Mainnet. Si le portefeuille est sur le mainnet, la page démarre sur le mainnet. Sinon elle démarre sur le testnet. Les deux soldes sont séparés.</li>
+            <li>Le portefeuille analyse automatiquement et affiche l’adresse confidentielle et le solde confidentiel. Touchez Actualiser le solde pour analyser à nouveau.</li>
+          </ol>
+          <p>Vous pouvez donner l’adresse confidentielle à d’autres personnes pour qu’elles vous envoient un transfert confidentiel. La même phrase produit la même adresse sur le mainnet et le testnet. La clé de consultation, la clé de consultation entrante et la clé de dépense n’apparaissent qu’après Afficher les clés. Ne donnez pas ces clés ni la phrase de récupération.</p>
+          <p>Le bas de la page affiche l’adresse publique qui paie les frais de réseau. Cette adresse doit avoir des AEG pour les frais de réseau et les frais de service.</p>
+          <h3>Déposer sur le solde confidentiel</h3>
+          <ol>
+            <li>Vérifiez que le testnet ou le mainnet est bien sélectionné.</li>
+            <li>Saisissez le montant sous Déposer sur le solde confidentiel. La plus petite unité est 0.000000001 AEG, et le montant doit être un nombre entier de ces unités. Par exemple, 20 est valide.</li>
+            <li>Le mémo est facultatif et peut contenir au plus 512 octets.</li>
+            <li>Touchez Déposer. Attendez que la page affiche le hash de transaction confirmé.</li>
+            <li>Le portefeuille actualise ensuite automatiquement. Le solde confidentiel doit augmenter.</li>
+          </ol>
+          <p>Le dépôt place les AEG publics uniquement sur votre propre solde confidentiel. Le compte payeur doit avoir le montant du dépôt, plus les frais de réseau, plus des frais de service égaux à ces frais de réseau.</p>
+          <h3>Transférer vers l’adresse confidentielle de quelqu’un d’autre</h3>
+          <ol>
+            <li>Vérifiez que le solde confidentiel couvre le montant.</li>
+            <li>Saisissez l’adresse confidentielle ou l’adresse publique du destinataire, puis le montant.</li>
+            <li>Touchez Envoyer et attendez la confirmation.</li>
+            <li>Si le destinataire a utilisé une adresse confidentielle, demandez-lui d’ouvrir Confidentialité, de choisir le même réseau, de saisir le mot de passe et de vérifier le solde. Si le solde n’apparaît pas encore, touchez Actualiser le solde.</li>
+          </ol>
+          <p>Saisissez l’adresse confidentielle ou l’adresse publique du destinataire, puis le montant. Le montant peut être inférieur au solde confidentiel. Le reste revient à votre propre solde confidentiel. Une adresse publique reçoit le montant sur cette adresse. Une adresse confidentielle reçoit le montant dans son solde confidentiel. L’adresse publique qui paie les frais de réseau doit encore avoir des AEG.</p>
+          <h3>Envoyer vers une adresse publique</h3>
+          <ol>
+            <li>Saisissez l’adresse publique du destinataire et le montant.</li>
+            <li>Touchez Envoyer.</li>
+            <li>Le montant indiqué arrive sur cette adresse publique. Le reste revient à votre solde confidentiel.</li>
+          </ol>
+          <h3>Ce qui est visible sur la chaîne</h3>
+          <ul>
+            <li>Un dépôt montre l’adresse publique payeuse et le montant déposé.</li>
+            <li>Un transfert confidentiel montre l’adresse publique qui a payé les frais de réseau. L’adresse confidentielle du destinataire et le montant de la note ne sont pas affichés comme un solde public.</li>
+            <li>Un retrait montre le montant retiré et l’adresse publique destinataire.</li>
+          </ul>
+          <h3>Messages courants</h3>
+          <ul>
+            <li>Envoyer un actif signale une adresse invalide : le champ destinataire contient une adresse confidentielle. Fermez cette fenêtre et utilisez Confidentialité.</li>
+            <li>Exportez d’abord les clés de confidentialité : saisissez le mot de passe et touchez Exporter les clés de confidentialité.</li>
+            <li>Sélectionnez une note non dépensée : analysez d’abord, puis sélectionnez une note marquée Non dépensée.</li>
+            <li>Cette note a déjà été dépensée : analysez à nouveau et sélectionnez une autre note non dépensée.</li>
+            <li>Le montant confidentiel minimum est de 0.000000001 AEG : changez le montant pour un nombre entier de ces unités.</li>
+            <li>Le compte qui paie les frais de réseau n’a pas assez de solde : envoyez des AEG à l’adresse de frais affichée sur la page.</li>
+            <li>La frontière analysée ne correspond pas à la frontière actuelle du pool de confidentialité : analysez à nouveau plus tard. Si l’erreur continue, vérifiez que vous avez choisi le même réseau que l’autre personne.</li>
+            <li>Le menu n’a pas d’entrée Confidentialité : ce portefeuille n’inclut pas la page du compte confidentiel. Ces étapes s’appliquent à un portefeuille qui affiche le menu Confidentialité.</li>
+          </ul>
+        </div>
+        <div data-lang-block="ja" hidden>
+          <h2>プライバシー機能</h2>
+          <p>ウォレットのメニューにある「プライバシー」がプライバシーアカウントを開きます。パソコンでは、「資産」と「マーケット」の間にあります。スマートフォンでは、右上のメニューを開き、「プライバシー」をタップします。ページの見出しは「プライバシーアカウント」です。</p>
+          <p>プライバシー操作が扱うのは AEG だけです。テストネットのプライバシプールは <span class="mono">0x375A96D51BA7e96628fF052c0b14a207806F93cd</span>、メインネットのプライバシプールは <span class="mono">0x2206632CE9899B9D85deDf4fD08033E0a7F6fD99</span> です。二つのチェーンのノートは分かれており、互いに使えません。</p>
+          <h3>公開アドレスとプライバシーアドレス</h3>
+          <ul>
+            <li>公開アドレスは <code>0x</code> で始まり、その後に 16 進数 40 文字が続きます。「資産を送信」はこの形式だけを受け付けます。</li>
+            <li>プライバシーアドレスは 16 進数 86 文字で、<code>0x</code> はありません。他の人があなたへプライバシー送金するときに使います。「資産を送信」の受取欄に貼ると、アドレス形式が無効だと表示され、資金は送られません。</li>
+          </ul>
+          <h3>エクスポート後に表示される項目</h3>
+          <p>ウォレットのパスワードを入力し、「プライバシーキーをエクスポート」を押すと、次の項目が表示されます。これらは現在のウォレットのリカバリーフレーズから導出されます。同じフレーズは、メインネットとテストネットで同じプライバシーアドレスになります。</p>
+          <ul>
+            <li>プライバシーアドレス：他の人に渡して、プライバシー送金を受け取るために使えます。</li>
+            <li>閲覧キー：完全な閲覧キーです。他の人に渡さないでください。</li>
+            <li>受取閲覧キー：ウォレットが受け取ったノートをスキャンするために使います。他の人に渡さないでください。</li>
+            <li>使用キー：初期状態では隠れています。「使用キーを表示」を押すと現れます。これを持つ人はプライバシー残高を使えます。他の人に渡さず、スクリーンショットも送らないでください。</li>
+          </ul>
+          <p class="note">外部に渡すのはプライバシーアドレスだけです。閲覧キー、受取閲覧キー、使用キー、リカバリーフレーズは自分の手元に置いてください。</p>
+          <h3>プライバシーアカウントを開く</h3>
+          <ol>
+            <li>ウォレットにログインし、「プライバシー」を開きます。</li>
+            <li>「ウォレットのパスワード」にパスワードを入力し、「プライバシーキーをエクスポート」を押します。</li>
+            <li>「Aegis テストネット」または「Aegis メインネット」を選びます。ウォレットがメインネットなら、ページもメインネットから始まります。それ以外はテストネットから始まります。二つの残高は分かれています。</li>
+            <li>ウォレットが自動でスキャンし、プライバシーアドレスとプライバシー残高を表示します。もう一度確認するときは「残高を更新」を押します。</li>
+          </ol>
+          <p>プライバシーアドレスは他の人に渡して、プライバシー送金を受け取るために使えます。同じリカバリーフレーズは、メインネットとテストネットで同じプライバシーアドレスになります。閲覧キー、受取閲覧キー、使用キーは「キーを表示」を押したあとだけ現れます。これらのキーとリカバリーフレーズは他の人に渡さないでください。</p>
+          <p>ページ下部には、ネットワーク手数料を払う公開アドレスが出ます。このアドレスには、ネットワーク手数料とサービス手数料のための AEG が必要です。</p>
+          <h3>プライバシー残高へ預ける</h3>
+          <ol>
+            <li>テストネットかメインネットかを正しく選んでいることを確認します。</li>
+            <li>「プライバシー残高へ預け入れ」に数量を入れます。最小単位は 0.000000001 AEG で、数量はこの単位の整数倍である必要があります。たとえば 20 は使えます。</li>
+            <li>メモは省略できます。書く場合は最大 512 バイトです。</li>
+            <li>「預け入れ」を押します。ページに確認済みの取引ハッシュが出るまで待ちます。</li>
+            <li>成功するとウォレットが自動で更新します。プライバシー残高が増えるはずです。</li>
+          </ol>
+          <p>「預け入れ」は、公開アカウントの AEG を自分のプライバシー残高にだけ入れます。支払いアカウントには、預ける数量に加えて、この取引のネットワーク手数料と、それと同じ額のサービス手数料が必要です。</p>
+          <h3>他人のプライバシーアドレスへ送金する</h3>
+          <ol>
+            <li>プライバシー残高が送る金額以上あることを確認します。</li>
+            <li>相手のプライバシーアドレスまたは公開アドレスと、金額を入力します。</li>
+            <li>「送金」を押し、確認を待ちます。</li>
+            <li>相手がプライバシーアドレスを使った場合は、「プライバシー」を開き、同じネットワークを選び、パスワードを入力して残高を確認するよう伝えてください。まだ増えていなければ「残高を更新」を押します。</li>
+          </ol>
+          <p>受取人のプライバシーアドレスまたは公開アドレスと、送る金額を入力します。金額は現在のプライバシー残高より小さくできます。残額は自分のプライバシー残高に戻ります。公開アドレスには、その公開アドレスへ金額が届きます。プライバシーアドレスには、そのプライバシー残高として届きます。ネットワーク手数料を払う公開アドレスには、AEG が残っている必要があります。</p>
+          <h3>公開アドレスへ送る</h3>
+          <ol>
+            <li>受取人の公開アドレスと金額を入力します。</li>
+            <li>「送金」を押します。</li>
+            <li>指定した金額がその公開アドレスへ届きます。残額は自分のプライバシー残高に戻ります。</li>
+          </ol>
+          <h3>チェーン上で見えるもの</h3>
+          <ul>
+            <li>預け入れでは、支払いアカウントの公開アドレスと預けた数量がチェーン上に出ます。</li>
+            <li>プライバシー送金では、ネットワーク手数料を払った公開アドレスがチェーン上に出ます。受取プライバシーアドレスとノートの金額は、公開残高としては表示されません。</li>
+            <li>引き出しでは、引き出した数量と受取の公開アドレスがチェーン上に出ます。</li>
+          </ul>
+          <h3>よく出る表示</h3>
+          <ul>
+            <li>「資産を送信」でアドレス形式が無効と出る：受取欄にプライバシーアドレスが入っています。この画面を閉じ、「プライバシー」で操作してください。</li>
+            <li>「先にプライバシーキーをエクスポートしてください」：先にパスワードを入力し、「プライバシーキーをエクスポート」を押します。</li>
+            <li>「未使用のノートを選択してください」：先にスキャンし、「未使用」のノートを選びます。</li>
+            <li>「このノートはすでに使用されています」：もう一度スキャンし、別の未使用ノートを選びます。</li>
+            <li>「プライバシー数量の最小単位は 0.000000001 AEG です」：数量をこの単位の整数倍に直します。</li>
+            <li>「ネットワーク手数料を支払うアカウントの残高が不足しています」：ページに表示された手数料アドレスへ AEG を送ります。</li>
+            <li>「スキャンしたフロンティアがプライバシプールの現在のフロンティアと一致しません」：しばらくしてから再度スキャンします。まだ失敗する場合は、自分と相手が同じネットワークを使っているか確認します。</li>
+            <li>メニューに「プライバシー」がない：今開いているウォレットにはプライバシーアカウントのページがありません。この手順は、「プライバシー」メニューがあるウォレット向けです。</li>
+          </ul>
+        </div>
+        <div data-lang-block="ko" hidden>
+          <h2>프라이버시 기능</h2>
+          <p>지갑 메뉴의 「프라이버시」가 프라이버시 계정을 엽니다. 컴퓨터에서는 「자산」과 「시장」 사이에 있습니다. 휴대전화에서는 오른쪽 위 메뉴를 연 다음 「프라이버시」를 누릅니다. 페이지 제목은 「프라이버시 계정」입니다.</p>
+          <p>프라이버시 작업은 AEG만 다룹니다. 테스트넷 프라이버시 풀은 <span class="mono">0x375A96D51BA7e96628fF052c0b14a207806F93cd</span>이고, 메인넷 프라이버시 풀은 <span class="mono">0x2206632CE9899B9D85deDf4fD08033E0a7F6fD99</span>입니다. 두 체인의 노트는 서로 분리되어 함께 쓸 수 없습니다.</p>
+          <h3>공개 주소와 프라이버시 주소</h3>
+          <ul>
+            <li>공개 주소는 <code>0x</code>로 시작하고 뒤에 16진수 40자가 이어집니다. 「자산 보내기」는 이 형식만 받습니다.</li>
+            <li>프라이버시 주소는 16진수 86자이며 <code>0x</code>가 없습니다. 다른 사람이 프라이버시 전송을 보낼 때 사용합니다. 「자산 보내기」의 받는 주소에 붙여 넣으면 주소 형식이 올바르지 않다고 나오고, 돈은 전송되지 않습니다.</li>
+          </ul>
+          <h3>내보낸 뒤 페이지에 보이는 항목</h3>
+          <p>지갑 비밀번호를 입력하고 「프라이버시 키 내보내기」를 누르면 아래 항목이 보입니다. 이 내용은 현재 지갑의 복구 문구에서 만들어집니다. 같은 복구 문구는 메인넷과 테스트넷에서 같은 프라이버시 주소를 만듭니다.</p>
+          <ul>
+            <li>프라이버시 주소: 다른 사람에게 알려 프라이버시 전송을 받을 수 있습니다.</li>
+            <li>조회 키: 전체 조회 키입니다. 다른 사람에게 주지 마세요.</li>
+            <li>수신 조회 키: 지갑이 받은 노트를 스캔할 때 사용합니다. 다른 사람에게 주지 마세요.</li>
+            <li>지출 키: 기본으로 숨겨져 있습니다. 「지출 키 표시」를 누르면 나타납니다. 이 키를 가진 사람은 프라이버시 잔액을 쓸 수 있습니다. 다른 사람에게 주거나 화면을 찍어 보내지 마세요.</li>
+          </ul>
+          <p class="note">밖으로는 프라이버시 주소만 알려 주세요. 조회 키, 수신 조회 키, 지출 키, 복구 문구는 본인만 보관하세요.</p>
+          <h3>프라이버시 계정 열기</h3>
+          <ol>
+            <li>지갑에 로그인한 뒤 「프라이버시」를 엽니다.</li>
+            <li>「지갑 비밀번호」에 비밀번호를 입력하고 「프라이버시 키 내보내기」를 누릅니다.</li>
+            <li>「Aegis 테스트넷」 또는 「Aegis 메인넷」을 선택합니다. 지갑이 메인넷이면 페이지도 메인넷에서 시작합니다. 그렇지 않으면 테스트넷에서 시작합니다. 두 잔액은 서로 분리되어 있습니다.</li>
+            <li>지갑이 자동으로 스캔하고 프라이버시 주소와 프라이버시 잔액을 보여 줍니다. 다시 확인하려면 「잔액 새로고침」을 누릅니다.</li>
+          </ol>
+          <p>프라이버시 주소는 다른 사람에게 알려 프라이버시 전송을 받을 때 사용합니다. 같은 복구 문구는 메인넷과 테스트넷에서 같은 프라이버시 주소를 만듭니다. 조회 키, 수신 조회 키, 지출 키는 「키 표시」를 누른 뒤에만 나타납니다. 이 키와 복구 문구는 다른 사람에게 주지 마세요.</p>
+          <p>페이지 아래에는 네트워크 수수료를 내는 공개 주소가 표시됩니다. 이 주소에는 네트워크 수수료와 서비스 수수료를 위한 AEG가 있어야 합니다.</p>
+          <h3>프라이버시 잔액에 입금하기</h3>
+          <ol>
+            <li>테스트넷 또는 메인넷이 맞게 선택되었는지 확인합니다.</li>
+            <li>「프라이버시 잔액에 입금」에 수량을 입력합니다. 최소 단위는 0.000000001 AEG이고, 수량은 이 단위의 정수배여야 합니다. 예를 들어 20은 사용할 수 있습니다.</li>
+            <li>메모는 비워 둘 수 있습니다. 입력할 경우 최대 512바이트입니다.</li>
+            <li>「입금」을 누릅니다. 페이지에 확인된 거래 해시가 나올 때까지 기다립니다.</li>
+            <li>성공하면 지갑이 자동으로 새로고침합니다. 프라이버시 잔액이 늘어나야 합니다.</li>
+          </ol>
+          <p>「입금」은 공개 계정의 AEG를 자신의 프라이버시 잔액으로만 넣습니다. 지불 계정에는 예치 수량과 함께, 이번 네트워크 수수료와 그와 같은 서비스 수수료가 있어야 합니다.</p>
+          <h3>다른 사람의 프라이버시 주소로 보내기</h3>
+          <ol>
+            <li>프라이버시 잔액이 보낼 금액 이상인지 확인합니다.</li>
+            <li>상대의 프라이버시 주소 또는 공개 주소와 금액을 입력합니다.</li>
+            <li>「보내기」를 누르고 확인을 기다립니다.</li>
+            <li>상대가 프라이버시 주소를 썼다면 「프라이버시」를 열고, 같은 네트워크를 고르고, 비밀번호를 입력한 뒤 잔액을 확인하라고 알려 주세요. 아직 늘지 않았다면 「잔액 새로고침」을 누릅니다.</li>
+          </ol>
+          <p>받는 사람의 프라이버시 주소 또는 공개 주소와 보낼 금액을 입력합니다. 금액은 현재 프라이버시 잔액보다 작을 수 있습니다. 남은 금액은 자신의 프라이버시 잔액으로 돌아갑니다. 공개 주소는 그 공개 주소로 금액을 받습니다. 프라이버시 주소는 해당 프라이버시 잔액으로 받습니다. 네트워크 수수료를 내는 공개 주소에는 AEG가 남아 있어야 합니다.</p>
+          <h3>공개 주소로 보내기</h3>
+          <ol>
+            <li>받는 사람의 공개 주소와 금액을 입력합니다.</li>
+            <li>「보내기」를 누릅니다.</li>
+            <li>지정한 금액이 그 공개 주소로 갑니다. 남은 금액은 자신의 프라이버시 잔액으로 돌아갑니다.</li>
+          </ol>
+          <h3>체인에서 보이는 내용</h3>
+          <ul>
+            <li>예치할 때는 지불 계정의 공개 주소와 예치 수량이 체인에 나타납니다.</li>
+            <li>프라이버시 전송에서는 네트워크 수수료를 낸 공개 주소가 체인에 나타납니다. 수신 프라이버시 주소와 노트 금액은 공개 잔액으로 표시되지 않습니다.</li>
+            <li>출금할 때는 출금 수량과 받는 공개 주소가 체인에 나타납니다.</li>
+          </ul>
+          <h3>자주 보는 안내</h3>
+          <ul>
+            <li>「자산 보내기」에서 주소 형식이 올바르지 않다고 나옴: 받는 주소에 프라이버시 주소가 들어 있습니다. 이 창을 닫고 「프라이버시」에서 진행하세요.</li>
+            <li>「먼저 프라이버시 키를 내보내세요」: 먼저 비밀번호를 입력하고 「프라이버시 키 내보내기」를 누릅니다.</li>
+            <li>「사용하지 않은 노트를 선택하세요」: 먼저 스캔한 뒤 「미사용」 노트를 선택합니다.</li>
+            <li>「이 노트는 이미 사용되었습니다」: 다시 스캔하고 다른 미사용 노트를 선택합니다.</li>
+            <li>「프라이버시 수량의 최소 단위는 0.000000001 AEG입니다」: 수량을 이 단위의 정수배로 바꿉니다.</li>
+            <li>「네트워크 수수료를 내는 계정의 잔액이 부족합니다」: 페이지에 표시된 수수료 주소로 AEG를 보냅니다.</li>
+            <li>「스캔한 프론티어가 프라이버시 풀의 현재 프론티어와 일치하지 않습니다」: 잠시 뒤 다시 스캔합니다. 계속 실패하면 자신과 상대가 같은 네트워크를 썼는지 확인합니다.</li>
+            <li>메뉴에 「프라이버시」가 없음: 지금 연 지갑에는 프라이버시 계정 페이지가 없습니다. 이 단계는 「프라이버시」 메뉴가 있는 지갑에 해당합니다.</li>
+          </ul>
+        </div>
+        <div data-lang-block="de" hidden>
+          <h2>Privatsphäre-Funktionen</h2>
+          <p>Der Menüpunkt Privatsphäre in der Wallet öffnet das Privatsphäre-Konto. Am Computer steht er zwischen Vermögen und Markt. Auf dem Telefon öffnen Sie das Menü oben rechts und tippen dann auf Privatsphäre. Der Seitentitel ist Privatsphäre-Konto.</p>
+          <p>Privatsphäre-Vorgänge bewegen nur AEG. Der Privatsphäre-Pool des Testnets ist <span class="mono">0x375A96D51BA7e96628fF052c0b14a207806F93cd</span>. Der Pool des Mainnets ist <span class="mono">0x2206632CE9899B9D85deDf4fD08033E0a7F6fD99</span>. Notes der beiden Netze sind getrennt.</p>
+          <h3>Öffentliche Adressen und Privatsphäre-Adressen</h3>
+          <ul>
+            <li>Eine öffentliche Adresse beginnt mit <code>0x</code> und hat danach 40 Hexadezimalzeichen. Vermögen senden akzeptiert nur diese Form.</li>
+            <li>Eine Privatsphäre-Adresse hat 86 Hexadezimalzeichen und kein Präfix <code>0x</code>. Andere Personen verwenden sie, um Ihnen eine private Überweisung zu senden. Wenn Sie sie in das Empfängerfeld von Vermögen senden einfügen, erscheint ein Fehler zur ungültigen Adresse, und es wird nichts gesendet.</li>
+          </ul>
+          <h3>Was die Seite nach dem Export zeigt</h3>
+          <p>Nachdem Sie das Wallet-Passwort eingegeben und Privatsphäre-Schlüssel exportieren angetippt haben, zeigt die Seite die folgenden Einträge. Sie werden aus der Wiederherstellungsphrase dieser Wallet abgeleitet. Dieselbe Phrase erzeugt auf Mainnet und Testnet dieselbe Privatsphäre-Adresse.</p>
+          <ul>
+            <li>Privatsphäre-Adresse: Sie können sie anderen geben, damit diese Ihnen eine private Überweisung senden.</li>
+            <li>Ansichtsschlüssel: der vollständige Ansichtsschlüssel. Geben Sie ihn niemandem.</li>
+            <li>Eingangs-Ansichtsschlüssel: die Wallet verwendet ihn, um empfangene Notes zu scannen. Geben Sie ihn niemandem.</li>
+            <li>Ausgabeschlüssel: verborgen, bis Sie Ausgabeschlüssel anzeigen antippen. Wer ihn hat, kann das private Guthaben ausgeben. Teilen Sie ihn nicht und senden Sie keinen Screenshot davon.</li>
+          </ul>
+          <p class="note">Geben Sie anderen nur die Privatsphäre-Adresse. Behalten Sie Ansichtsschlüssel, Eingangs-Ansichtsschlüssel, Ausgabeschlüssel und Wiederherstellungsphrase für sich.</p>
+          <h3>Privatsphäre-Konto öffnen</h3>
+          <ol>
+            <li>Melden Sie sich in der Wallet an und öffnen Sie Privatsphäre.</li>
+            <li>Geben Sie das Wallet-Passwort ein und tippen Sie auf Privatsphäre-Schlüssel exportieren.</li>
+            <li>Wählen Sie Aegis Testnet oder Aegis Mainnet. Wenn die Wallet auf dem Mainnet ist, startet die Seite auf dem Mainnet. Sonst startet sie auf dem Testnet. Die beiden Guthaben sind getrennt.</li>
+            <li>Die Wallet scannt automatisch und zeigt die Privatsphäre-Adresse und das Privatsphäre-Guthaben. Tippen Sie auf Guthaben aktualisieren, um erneut zu scannen.</li>
+          </ol>
+          <p>Sie können die Privatsphäre-Adresse anderen geben, damit sie Ihnen eine private Überweisung senden. Dieselbe Wiederherstellungsphrase erzeugt auf Mainnet und Testnet dieselbe Privatsphäre-Adresse. Ansichtsschlüssel, Eingangs-Ansichtsschlüssel und Ausgabeschlüssel erscheinen erst nach Schlüssel anzeigen. Geben Sie diese Schlüssel und die Wiederherstellungsphrase nicht weiter.</p>
+          <p>Unten auf der Seite steht die öffentliche Adresse, die die Netzwerkgebühr zahlt. Diese Adresse braucht AEG für die Netzwerkgebühr und die Servicegebühr.</p>
+          <h3>Auf das Privatsphäre-Guthaben einzahlen</h3>
+          <ol>
+            <li>Prüfen Sie, ob Testnet oder Mainnet richtig gewählt ist.</li>
+            <li>Geben Sie den Betrag unter Auf das Privatsphäre-Guthaben einzahlen ein. Die kleinste Einheit ist 0.000000001 AEG, und der Betrag muss ein ganzzahliges Vielfaches dieser Einheit sein. Zum Beispiel ist 20 gültig.</li>
+            <li>Die Notiz ist optional und darf höchstens 512 Byte lang sein.</li>
+            <li>Tippen Sie auf Einzahlen. Warten Sie, bis die Seite den bestätigten Transaktionshash zeigt.</li>
+            <li>Die Wallet aktualisiert danach automatisch. Das Privatsphäre-Guthaben sollte steigen.</li>
+          </ol>
+          <p>Einzahlen legt öffentliche AEG nur auf Ihr eigenes Privatsphäre-Guthaben. Das zahlende Konto braucht den Einzahlungsbetrag plus die Netzwerkgebühr plus eine Servicegebühr in Höhe dieser Netzwerkgebühr.</p>
+          <h3>An die Privatsphäre-Adresse einer anderen Person überweisen</h3>
+          <ol>
+            <li>Prüfen Sie, ob das Privatsphäre-Guthaben den Betrag deckt.</li>
+            <li>Geben Sie die Privatsphäre-Adresse oder die öffentliche Adresse des Empfängers und den Betrag ein.</li>
+            <li>Tippen Sie auf Senden und warten Sie auf die Bestätigung.</li>
+            <li>Wenn die empfangende Person eine Privatsphäre-Adresse verwendet hat, bitten Sie sie, Privatsphäre zu öffnen, dasselbe Netz zu wählen, das Passwort einzugeben und das Guthaben zu prüfen. Wenn das Guthaben noch nicht gestiegen ist, tippen Sie auf Guthaben aktualisieren.</li>
+          </ol>
+          <p>Geben Sie die Privatsphäre-Adresse oder die öffentliche Adresse des Empfängers und den Betrag ein. Der Betrag kann kleiner sein als das aktuelle Privatsphäre-Guthaben. Der Rest geht zurück auf Ihr eigenes Privatsphäre-Guthaben. Eine öffentliche Adresse erhält den Betrag auf dieser Adresse. Eine Privatsphäre-Adresse erhält den Betrag auf ihrem Privatsphäre-Guthaben. Die öffentliche Adresse, die die Netzwerkgebühr zahlt, braucht weiterhin AEG.</p>
+          <h3>An eine öffentliche Adresse senden</h3>
+          <ol>
+            <li>Geben Sie die öffentliche Adresse des Empfängers und den Betrag ein.</li>
+            <li>Tippen Sie auf Senden.</li>
+            <li>Der angegebene Betrag geht an diese öffentliche Adresse. Der Rest geht zurück auf Ihr Privatsphäre-Guthaben.</li>
+          </ol>
+          <h3>Was auf der Chain sichtbar ist</h3>
+          <ul>
+            <li>Eine Einzahlung zeigt die zahlende öffentliche Adresse und den eingezahlten Betrag.</li>
+            <li>Eine Privatsphäre-Überweisung zeigt die öffentliche Adresse, die die Netzwerkgebühr bezahlt hat. Die Privatsphäre-Adresse des Empfängers und der Note-Betrag erscheinen nicht als öffentliches Guthaben.</li>
+            <li>Eine Auszahlung zeigt den ausgezahlten Betrag und die empfangende öffentliche Adresse.</li>
+          </ul>
+          <h3>Häufige Meldungen</h3>
+          <ul>
+            <li>Vermögen senden meldet eine ungültige Adresse: das Empfängerfeld enthält eine Privatsphäre-Adresse. Schließen Sie dieses Fenster und verwenden Sie Privatsphäre.</li>
+            <li>Bitte zuerst die Privatsphäre-Schlüssel exportieren: geben Sie das Passwort ein und tippen Sie auf Privatsphäre-Schlüssel exportieren.</li>
+            <li>Bitte eine nicht ausgegebene Note auswählen: scannen Sie zuerst und wählen Sie dann eine Note mit Nicht ausgegeben.</li>
+            <li>Diese Note wurde bereits ausgegeben: scannen Sie erneut und wählen Sie eine andere nicht ausgegebene Note.</li>
+            <li>Die kleinste Privatsphäre-Einheit ist 0.000000001 AEG: ändern Sie den Betrag auf ein ganzzahliges Vielfaches dieser Einheit.</li>
+            <li>Das Konto für die Netzwerkgebühr hat nicht genug Guthaben: senden Sie AEG an die auf der Seite angezeigte Gebührenadresse.</li>
+            <li>Die gescannte Frontier stimmt nicht mit der aktuellen Frontier des Privatsphäre-Pools überein: scannen Sie später erneut. Wenn es weiter fehlschlägt, prüfen Sie, ob Sie dasselbe Netz wie die andere Person gewählt haben.</li>
+            <li>Das Menü hat keinen Eintrag Privatsphäre: diese Wallet enthält die Seite des Privatsphäre-Kontos nicht. Diese Schritte gelten für eine Wallet, die das Menü Privatsphäre zeigt.</li>
+          </ul>
+        </div>
+        <div data-lang-block="ar" hidden>
+          <h2>ميزات الخصوصية</h2>
+          <p>عنصر الخصوصية في قائمة المحفظة يفتح حساب الخصوصية. على الحاسوب يقع بين الأصول والسوق. على الهاتف افتح القائمة في أعلى اليمين ثم اضغط الخصوصية. عنوان الصفحة هو حساب الخصوصية.</p>
+          <p>عمليات الخصوصية تنقل AEG فقط. مجمع الخصوصية على الشبكة التجريبية هو <span class="mono">0x375A96D51BA7e96628fF052c0b14a207806F93cd</span>، ومجمع الشبكة الرئيسية هو <span class="mono">0x2206632CE9899B9D85deDf4fD08033E0a7F6fD99</span>. ملاحظات الشبكتين منفصلة ولا يمكن استخدامها معاً.</p>
+          <h3>العناوين العامة وعناوين الخصوصية</h3>
+          <ul>
+            <li>العنوان العام يبدأ بـ <code>0x</code> ويتبعه 40 حرفاً ست عشرياً. إرسال الأصل يقبل هذا الشكل فقط.</li>
+            <li>عنوان الخصوصية مكوّن من 86 حرفاً ست عشرياً وليس فيه بادئة <code>0x</code>. يستخدمه الآخرون لإرسال تحويل خصوصية إليك. لصقه في خانة المستلم في إرسال الأصل يظهر خطأ في صيغة العنوان، ولا يُرسل شيء.</li>
+          </ul>
+          <h3>ما تعرضه الصفحة بعد التصدير</h3>
+          <p>بعد إدخال كلمة مرور المحفظة والضغط على تصدير مفاتيح الخصوصية، تعرض الصفحة العناصر التالية. تُشتق من عبارة الاسترداد لهذه المحفظة. العبارة نفسها تنتج عنوان الخصوصية نفسه على الشبكة الرئيسية والتجريبية.</p>
+          <ul>
+            <li>عنوان الخصوصية: يمكن إعطاؤه للآخرين ليستلموا لك تحويل خصوصية.</li>
+            <li>مفتاح العرض: مفتاح العرض الكامل. لا تعطه لأحد.</li>
+            <li>مفتاح عرض الوارد: تستخدمه المحفظة لمسح الملاحظات المستلمة. لا تعطه لأحد.</li>
+            <li>مفتاح الإنفاق: مخفي حتى تضغط إظهار مفتاح الإنفاق. من يملكه يستطيع إنفاق رصيد الخصوصية. لا تشاركه ولا ترسل لقطة شاشة له.</li>
+          </ul>
+          <p class="note">أعطِ الآخرين عنوان الخصوصية فقط. احتفظ بمفتاح العرض ومفتاح عرض الوارد ومفتاح الإنفاق وعبارة الاسترداد لنفسك.</p>
+          <h3>فتح حساب الخصوصية</h3>
+          <ol>
+            <li>سجّل الدخول إلى المحفظة وافتح الخصوصية.</li>
+            <li>أدخل كلمة مرور المحفظة واضغط تصدير مفاتيح الخصوصية.</li>
+            <li>اختر شبكة Aegis التجريبية أو شبكة Aegis الرئيسية. إذا كانت المحفظة على الشبكة الرئيسية تبدأ الصفحة عليها، وإلا تبدأ على الشبكة التجريبية. الرصيدان منفصلان.</li>
+            <li>تمسح المحفظة تلقائياً وتعرض عنوان الخصوصية ورصيد الخصوصية. اضغط تحديث الرصيد للمسح مرة أخرى.</li>
+          </ol>
+          <p>يمكن إعطاء عنوان الخصوصية للآخرين ليستلموا لك تحويل خصوصية. عبارة الاسترداد نفسها تنتج عنوان الخصوصية نفسه على الشبكة الرئيسية والتجريبية. مفتاح العرض ومفتاح عرض الوارد ومفتاح الإنفاق لا تظهر إلا بعد الضغط على إظهار المفاتيح. لا تعطِ هذه المفاتيح ولا عبارة الاسترداد لأحد.</p>
+          <p>أسفل الصفحة يظهر العنوان العام الذي يدفع رسوم الشبكة. يحتاج هذا العنوان إلى AEG لدفع رسوم الشبكة ورسوم الخدمة.</p>
+          <h3>الإيداع في رصيد الخصوصية</h3>
+          <ol>
+            <li>تأكد من اختيار الشبكة التجريبية أو الرئيسية بشكل صحيح.</li>
+            <li>أدخل الكمية في الإيداع في رصيد الخصوصية. أصغر وحدة هي 0.000000001 AEG، ويجب أن تكون الكمية مضاعفاً صحيحاً لهذه الوحدة. مثلاً 20 صالحة.</li>
+            <li>الملاحظة اختيارية، وحدها الأقصى 512 بايت.</li>
+            <li>اضغط إيداع. انتظر حتى تعرض الصفحة تجزئة المعاملة المؤكدة.</li>
+            <li>بعد النجاح تحدّث المحفظة الرصيد تلقائياً. يجب أن يزيد رصيد الخصوصية.</li>
+          </ol>
+          <p>الإيداع يضع AEG العام في رصيد الخصوصية الخاص بك فقط. يحتاج حساب الدفع إلى كمية الإيداع، إضافة إلى رسوم الشبكة، ورسوم خدمة مساوية لتلك الرسوم.</p>
+          <h3>التحويل إلى عنوان خصوصية شخص آخر</h3>
+          <ol>
+            <li>تأكد أن رصيد الخصوصية يغطي المبلغ.</li>
+            <li>أدخل عنوان خصوصية المستلم أو عنوانه العام، ثم أدخل المبلغ.</li>
+            <li>اضغط إرسال وانتظر التأكيد.</li>
+            <li>إذا استخدم المستلم عنوان خصوصية، اطلب منه فتح الخصوصية واختيار الشبكة نفسها وإدخال كلمة المرور ثم التحقق من الرصيد. إذا لم يظهر الرصيد بعد، يضغط تحديث الرصيد.</li>
+          </ol>
+          <p>أدخل عنوان خصوصية المستلم أو عنوانه العام، ثم أدخل المبلغ. يمكن أن يكون المبلغ أقل من رصيد الخصوصية الحالي. يعود الباقي إلى رصيد الخصوصية الخاص بك. العنوان العام يستلم المبلغ على ذلك العنوان. عنوان الخصوصية يستلم المبلغ في رصيد الخصوصية الخاص به. يجب أن يبقى في العنوان العام الذي يدفع رسوم الشبكة مقدار من AEG.</p>
+          <h3>الإرسال إلى عنوان عام</h3>
+          <ol>
+            <li>أدخل العنوان العام للمستلم والمبلغ.</li>
+            <li>اضغط إرسال.</li>
+            <li>يصل المبلغ المحدد إلى ذلك العنوان العام. يعود الباقي إلى رصيد الخصوصية الخاص بك.</li>
+          </ol>
+          <h3>ما يظهر على السلسلة</h3>
+          <ul>
+            <li>عند الإيداع يظهر العنوان العام لحساب الدفع وكمية الإيداع على السلسلة.</li>
+            <li>عند تحويل الخصوصية يظهر العنوان العام الذي دفع رسوم الشبكة. عنوان خصوصية المستلم وكمية الملاحظة لا يظهران كرصيد عام.</li>
+            <li>عند السحب تظهر كمية السحب والعنوان العام المستلم على السلسلة.</li>
+          </ul>
+          <h3>رسائل شائعة</h3>
+          <ul>
+            <li>إرسال الأصل يعرض أن صيغة العنوان غير صالحة: خانة المستلم تحتوي على عنوان خصوصية. أغلق هذه النافذة واستخدم الخصوصية.</li>
+            <li>يرجى تصدير مفاتيح الخصوصية أولاً: أدخل كلمة المرور واضغط تصدير مفاتيح الخصوصية.</li>
+            <li>يرجى اختيار ملاحظة غير مُنفَقة: امسح أولاً ثم اختر ملاحظة معلّمة بغير مُنفَق.</li>
+            <li>تم إنفاق هذه الملاحظة بالفعل: امسح مرة أخرى واختر ملاحظة أخرى غير مُنفَقة.</li>
+            <li>أصغر وحدة لكمية الخصوصية هي 0.000000001 AEG: غيّر الكمية إلى مضاعف صحيح لهذه الوحدة.</li>
+            <li>رصيد الحساب الذي يدفع رسوم الشبكة غير كافٍ: أرسل AEG إلى عنوان الرسوم الظاهر في الصفحة.</li>
+            <li>الحد الممسوح لا يطابق الحد الحالي لمجمع الخصوصية: امسح مرة أخرى لاحقاً. إذا استمر الفشل، تأكد أنك اخترت الشبكة نفسها التي استخدمها الطرف الآخر.</li>
+            <li>القائمة لا تحتوي على الخصوصية: المحفظة المفتوحة حالياً لا تتضمن صفحة حساب الخصوصية. هذه الخطوات تخص محفظة تعرض قائمة الخصوصية.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="fees">
+        <div data-lang-block="zh">
+          <h2>费用</h2>
+          <ul>
+            <li>链上交易支付 AEG 网络费。</li>
+            <li>Aegis 资金池兑换手续费为 1 bp，即 0.01%。</li>
+            <li>测试网跨链桥手续费为 1 bp，即 0.01%。</li>
+            <li>钱包在 Aegis 上发送资产时，另收一笔与该笔实际网络费相同的服务费，支付到 <span class="mono">0xa104fBbAB4A97Cf15Bd9BF4E2D0937Afa9E95BE4</span>。</li>
+            <li>钱包在 Aegis 上做隐私存入、隐私转账或取回时，也另收一笔与该笔实际网络费相同的服务费，支付到同一地址。</li>
+            <li>钱包在 Aegis 上做资金池兑换时，另收支付数量的 0.1% 作为服务费。</li>
+          </ul>
+        </div>
+        <div data-lang-block="en" hidden>
+          <h2>Fees</h2>
+          <ul>
+            <li>On-chain transactions pay the AEG network fee.</li>
+            <li>The Aegis pool swap fee is 1 bp, or 0.01%.</li>
+            <li>The testnet bridge fee is 1 bp, or 0.01%.</li>
+            <li>When the wallet sends assets on Aegis, it also charges a service fee equal to that transaction’s network fee, paid to <span class="mono">0xa104fBbAB4A97Cf15Bd9BF4E2D0937Afa9E95BE4</span>.</li>
+            <li>When the wallet deposits, privately transfers, or withdraws on Aegis, it also charges a service fee equal to that transaction’s network fee, paid to the same address.</li>
+            <li>When the wallet swaps through the Aegis pool, it also charges a 0.1% service fee on the input amount.</li>
+          </ul>
+        </div>
+        <div data-lang-block="fr" hidden>
+          <h2>Frais</h2>
+          <ul>
+            <li>Les transactions on-chain paient les frais de réseau en AEG.</li>
+            <li>Les frais d’échange du pool Aegis sont de 1 bp, soit 0,01 %.</li>
+            <li>Les frais du pont testnet sont de 1 bp, soit 0,01 %.</li>
+            <li>Lorsque le portefeuille envoie des actifs sur Aegis, il prélève aussi des frais de service égaux aux frais de réseau de cette transaction, payés à <span class="mono">0xa104fBbAB4A97Cf15Bd9BF4E2D0937Afa9E95BE4</span>.</li>
+            <li>Lorsque le portefeuille dépose, transfère de façon confidentielle ou retire sur Aegis, il prélève aussi des frais de service égaux aux frais de réseau de cette transaction, payés à la même adresse.</li>
+            <li>Lorsque le portefeuille échange via le pool Aegis, il prélève aussi 0,1 % du montant d’entrée comme frais de service.</li>
+          </ul>
+        </div>
+        <div data-lang-block="ja" hidden>
+          <h2>手数料</h2>
+          <ul>
+            <li>チェーン上の取引は AEG のネットワーク手数料を支払います。</li>
+            <li>Aegis プールの交換手数料は 1 bp、つまり 0.01% です。</li>
+            <li>テストネットブリッジの手数料は 1 bp、つまり 0.01% です。</li>
+            <li>ウォレットが Aegis 上で資産を送るとき、その取引の実際のネットワーク手数料と同じ額のサービス手数料を、別途 <span class="mono">0xa104fBbAB4A97Cf15Bd9BF4E2D0937Afa9E95BE4</span> へ支払います。</li>
+            <li>ウォレットが Aegis 上でプライバシーの預け入れ、送金、引き出しを行うときも、その取引の実際のネットワーク手数料と同じ額のサービス手数料を同じアドレスへ支払います。</li>
+            <li>ウォレットが Aegis プールで交換するとき、支払数量の 0.1% をサービス手数料として別途徴収します。</li>
+          </ul>
+        </div>
+        <div data-lang-block="ko" hidden>
+          <h2>수수료</h2>
+          <ul>
+            <li>체인 거래는 AEG 네트워크 수수료를 냅니다.</li>
+            <li>Aegis 풀 교환 수수료는 1 bp, 즉 0.01%입니다.</li>
+            <li>테스트넷 브리지 수수료는 1 bp, 즉 0.01%입니다.</li>
+            <li>지갑이 Aegis에서 자산을 보낼 때, 그 거래의 실제 네트워크 수수료와 같은 서비스 수수료를 추가로 <span class="mono">0xa104fBbAB4A97Cf15Bd9BF4E2D0937Afa9E95BE4</span>에 냅니다.</li>
+            <li>지갑이 Aegis에서 프라이버시 예치, 전송, 출금을 할 때도, 그 거래의 실제 네트워크 수수료와 같은 서비스 수수료를 같은 주소에 냅니다.</li>
+            <li>지갑이 Aegis 풀에서 교환할 때, 지불 수량의 0.1%를 서비스 수수료로 추가로 받습니다.</li>
+          </ul>
+        </div>
+        <div data-lang-block="de" hidden>
+          <h2>Gebühren</h2>
+          <ul>
+            <li>On-Chain-Transaktionen zahlen die AEG-Netzwerkgebühr.</li>
+            <li>Die Tauschgebühr des Aegis-Pools beträgt 1 bp, also 0,01 %.</li>
+            <li>Die Gebühr der Testnet-Bridge beträgt 1 bp, also 0,01 %.</li>
+            <li>Wenn die Wallet Vermögen auf Aegis sendet, erhebt sie zusätzlich eine Servicegebühr in Höhe der tatsächlichen Netzwerkgebühr dieser Transaktion, gezahlt an <span class="mono">0xa104fBbAB4A97Cf15Bd9BF4E2D0937Afa9E95BE4</span>.</li>
+            <li>Wenn die Wallet auf Aegis einzahlt, privat überweist oder auszahlt, erhebt sie ebenfalls eine Servicegebühr in Höhe der Netzwerkgebühr dieser Transaktion, gezahlt an dieselbe Adresse.</li>
+            <li>Wenn die Wallet über den Aegis-Pool tauscht, erhebt sie zusätzlich 0,1 % des Eingangsbetrags als Servicegebühr.</li>
+          </ul>
+        </div>
+        <div data-lang-block="ar" hidden>
+          <h2>الرسوم</h2>
+          <ul>
+            <li>معاملات السلسلة تدفع رسوم الشبكة بعملة AEG.</li>
+            <li>رسوم التبادل في مجمع Aegis هي 1 bp، أي 0.01%.</li>
+            <li>رسوم جسر الشبكة التجريبية هي 1 bp، أي 0.01%.</li>
+            <li>عندما ترسل المحفظة أصولاً على Aegis، تحصّل أيضاً رسوم خدمة مساوية لرسوم الشبكة الفعلية لتلك المعاملة، وتُدفع إلى <span class="mono">0xa104fBbAB4A97Cf15Bd9BF4E2D0937Afa9E95BE4</span>.</li>
+            <li>عندما تودع المحفظة أو تحوّل بخصوصية أو تسحب على Aegis، تحصّل أيضاً رسوم خدمة مساوية لرسوم شبكة تلك المعاملة، وتُدفع إلى العنوان نفسه.</li>
+            <li>عندما تتبادل المحفظة عبر مجمع Aegis، تحصّل أيضاً 0.1% من كمية الدفع كرسوم خدمة.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <span data-lang-block="zh">反馈：<a href="mailto:admin@aegscan.com">admin@aegscan.com</a></span>
+    <span data-lang-block="en" hidden>Feedback: <a href="mailto:admin@aegscan.com">admin@aegscan.com</a></span>
+    <span data-lang-block="fr" hidden>Commentaires : <a href="mailto:admin@aegscan.com">admin@aegscan.com</a></span>
+    <span data-lang-block="ja" hidden>連絡先：<a href="mailto:admin@aegscan.com">admin@aegscan.com</a></span>
+    <span data-lang-block="ko" hidden>문의: <a href="mailto:admin@aegscan.com">admin@aegscan.com</a></span>
+    <span data-lang-block="de" hidden>Feedback: <a href="mailto:admin@aegscan.com">admin@aegscan.com</a></span>
+    <span data-lang-block="ar" hidden>للتواصل: <a href="mailto:admin@aegscan.com">admin@aegscan.com</a></span>
+  </footer>
+  <script src="/docs/docs.js?v=20270101"></script>
+</body>
+</html>

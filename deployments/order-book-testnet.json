@@ -1,0 +1,12 @@
+{
+  "deployedAt": "2026-12-29T11:39:00.473Z",
+  "network": "testnet",
+  "chainId": 2000251,
+  "rpc": "https://rpc-testnet.aegscan.com",
+  "deployer": "0x25b4347A654b9577Bb4d9BaA02BA316DF71d6e88",
+  "contract": "0x64aa8574C6Dc92b942937B25f8f85987DF73d789",
+  "deployTx": "0x67540f2b1d993d51e7b75e06df85d39955552977baf4e596d9fb7b16feee2700",
+  "blockNumber": 1161236,
+  "nextOrderId": "0",
+  "explorer": "https://testnet.aegscan.com/#/address/0x64aa8574C6Dc92b942937B25f8f85987DF73d789"
+}

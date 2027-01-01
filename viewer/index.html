@@ -25,7 +25,9 @@
     button.ghost { background: #fff; color: #175cd3; border: 1px solid #d0d5dd; }
     button:disabled { opacity: .6; cursor: default; }
     .lang { display: flex; flex-direction: column; gap: 2px; color: #667085; font-size: 12px; }
-    main { max-width: 1100px; margin: 0 auto; padding: 24px 20px 48px; }
+    main { max-width: 1100px; margin: 0 auto; padding: 24px 20px 32px; }
+    footer { max-width: 1100px; margin: 0 auto; padding: 8px 20px 36px; color: #667085; font-size: 14px; }
+    footer a { font-weight: 600; }
     h1 { margin: 0 0 12px; font-size: 26px; }
     h2 { margin: 22px 0 10px; font-size: 18px; }
     p { margin: 0 0 14px; }
@@ -100,6 +102,10 @@
     <p id="search-result"></p>
     <div id="view"></div>
   </main>
+  <footer>
+    <span data-i18n="contactLabel">Feedback and suggestions</span>:
+    <a href="mailto:admin@aegscan.com">admin@aegscan.com</a>
+  </footer>
   <script src="/explorer.js"></script>
 </body>
 </html>

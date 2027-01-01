@@ -1,0 +1,14 @@
+[Unit]
+Description=Aegis Ethereum testnet bridge relayer
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=/opt/aegis/bridge
+ExecStart=/opt/aegis/node/bin/node scripts/eth-bridge-relayer.mjs
+Restart=always
+RestartSec=8
+MemoryMax=256M
+
+[Install]
+WantedBy=multi-user.target

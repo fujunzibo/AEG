@@ -1,0 +1,16 @@
+{
+  "deployedAt": "2026-12-19T13:09:26.522Z",
+  "label": "testnet",
+  "chainId": 2000251,
+  "shieldPool": "0x41E012EaC40cA93DA16A2585eC6429dFE1334C3b",
+  "deployTx": "0x5d5db3057c0dbf904f17062a74e70b8765ff1e4441604bb7be5ac4019e164e17",
+  "blockNumber": 733570,
+  "root": "0xae2935f1dfd8a24aed7c70df7de3a668eb7a49b1319880dde2bbd9031ae5d82f",
+  "frontier": "0x00",
+  "shieldTx": "0x1cfa131c2241b97bbd431ef514914bf377afade79488703d8a720023aa418d97",
+  "shieldBlock": 733611,
+  "transferTx": "0x743f56a6f74ad09639e04e0d5af3156cbe2d267f58599516f312a41a6792d5f5",
+  "transferBlock": 733642,
+  "unshieldTx": "0x136531fdbb3a8770239e098e3ae2e8765dcc09e47f9e5da0baae5ad1a2538dee",
+  "unshieldBlock": 733647
+}

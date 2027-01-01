@@ -2,7 +2,7 @@ const LOCALES = ["en", "zh", "ja", "ko", "de", "fr", "ar"];
 const RTL = new Set(["ar"]);
 const TEXT = {
   en: {
-    language: "Language", explorer: "Aegis Explorer", home: "Home", blocks: "Blocks", transactions: "Transactions", faucetNav: "Faucet",
+    language: "Language", contactLabel: "Feedback and suggestions", explorer: "Aegis Explorer", home: "Home", blocks: "Blocks", transactions: "Transactions", faucetNav: "Faucet",
     searchPlaceholder: "Search by address, transaction, block, or token symbol", search: "Search", searching: "Searching…",
     networkTestnet: "Testnet", networkMainnet: "Mainnet", latestBlock: "Latest block", chainId: "Chain ID", indexedTxs: "Transactions", baseFee: "Base fee",
     indexing: "Indexing blocks {indexed} / {latest}. Earlier records appear as indexing finishes.", latestBlocks: "Latest blocks", latestTxs: "Latest transactions", viewAll: "View all",
@@ -12,6 +12,8 @@ const TEXT = {
     overview: "Overview", parentHash: "Parent hash", gasLimit: "Gas limit", gasPrice: "Gas price", txFee: "Transaction fee", nonce: "Nonce", input: "Input data", logs: "Logs", noLogs: "No logs.",
     tokenTransfers: "Token transfers", noTransfers: "No token transfers yet.", balance: "Balance", accountType: "Type", contract: "Contract", eoa: "Address", size: "Size", showAll: "Show all",
     approval: "Approval", transferEvent: "Transfer", token: "Token",
+    placed: "Placed", filled: "Filled", cancelled: "Cancelled", leverageSet: "Leverage set", buy: "Buy", sell: "Sell",
+    market: "Market", side: "Side", tick: "Price tick", qty: "Quantity", orderId: "Order ID", leverage: "Leverage", decodedCall: "Decoded call",
     tokensHeading: "Tokens", nativeKind: "Native coin", contractKind: "Contract token", decimals: "Decimals", totalSupply: "Total supply", owner: "Owner", tokenContract: "Contract", notDeployed: "Not deployed on this chain.", nativeNote: "AEG pays gas and is transferred as the chain's native coin.",
     label_faucet: "Faucet", label_pool: "Pool", label_book: "Order book", label_bridge: "Bridge", label_tokenA: "Token A", label_tokenB: "Token B", label_wrapped: "Wrapped AEG", label_waeg: "WAEG", label_usdae: "USDae", label_router: "Router",
     intro: "Each address can claim at most twice a day, 1 AEG and 1 USDae each time. Enter the code in the image before claiming. RPC: {url}",
@@ -24,7 +26,7 @@ const TEXT = {
     claim_rejected: "Claim rejected.", node_down: "The transfer was not sent. Make sure the node is running.", node_rejected: "The node rejected the transaction."
   },
   zh: {
-    language: "语言", explorer: "Aegis 浏览器", home: "首页", blocks: "区块", transactions: "交易", faucetNav: "水龙头",
+    language: "语言", contactLabel: "反馈与建议", explorer: "Aegis 浏览器", home: "首页", blocks: "区块", transactions: "交易", faucetNav: "水龙头",
     searchPlaceholder: "搜索地址、交易哈希、区块或代币符号", search: "搜索", searching: "正在搜索…",
     networkTestnet: "测试网", networkMainnet: "主网", latestBlock: "最新区块", chainId: "链 ID", indexedTxs: "交易数", baseFee: "基础费用",
     indexing: "正在索引区块 {indexed} / {latest}。索引完成后会显示更早的记录。", latestBlocks: "最新区块", latestTxs: "最新交易", viewAll: "查看全部",
@@ -34,6 +36,8 @@ const TEXT = {
     overview: "概览", parentHash: "父区块哈希", gasLimit: "Gas 上限", gasPrice: "Gas 价格", txFee: "交易费", nonce: "序号", input: "输入数据", logs: "日志", noLogs: "没有日志。",
     tokenTransfers: "代币转账", noTransfers: "还没有代币转账。", balance: "余额", accountType: "类型", contract: "合约", eoa: "普通地址", size: "大小", showAll: "展开",
     approval: "授权", transferEvent: "转账", token: "代币",
+    placed: "挂单", filled: "成交", cancelled: "撤单", leverageSet: "设置杠杆", buy: "买入", sell: "卖出",
+    market: "市场", side: "方向", tick: "价格档位", qty: "数量", orderId: "订单号", leverage: "杠杆", decodedCall: "解码调用",
     tokensHeading: "代币", nativeKind: "原生代币", contractKind: "合约代币", decimals: "小数位", totalSupply: "总供应量", owner: "所有者", tokenContract: "合约", notDeployed: "这条链上还没有部署。", nativeNote: "AEG 用来支付 gas，并作为这条链的原生币转账。",
     label_faucet: "水龙头", label_pool: "资金池", label_book: "订单簿", label_bridge: "跨链桥", label_tokenA: "代币 A", label_tokenB: "代币 B", label_wrapped: "封装 AEG", label_waeg: "封装 AEG", label_usdae: "USDae", label_router: "路由",
     intro: "每个地址每天最多领取 2 次，每次 1 AEG 和 1 USDae。填写图中的验证码后再领取。RPC：{url}",
@@ -46,7 +50,7 @@ const TEXT = {
     claim_rejected: "领取被拒绝", node_down: "转账没有发出，请确认节点正在运行", node_rejected: "节点拒绝了交易"
   },
   ja: {
-    language: "言語", explorer: "Aegis エクスプローラー", home: "ホーム", blocks: "ブロック", transactions: "トランザクション", faucetNav: "フォーセット",
+    language: "言語", contactLabel: "ご意見・ご提案", explorer: "Aegis エクスプローラー", home: "ホーム", blocks: "ブロック", transactions: "トランザクション", faucetNav: "フォーセット",
     searchPlaceholder: "アドレス、トランザクション、ブロック、トークン記号を検索", search: "検索", searching: "検索しています…",
     networkTestnet: "テストネット", networkMainnet: "メインネット", latestBlock: "最新ブロック", chainId: "チェーン ID", indexedTxs: "トランザクション数", baseFee: "基本手数料",
     indexing: "ブロック {indexed} / {latest} を索引しています。完了すると過去の記録も表示されます。", latestBlocks: "最新ブロック", latestTxs: "最新トランザクション", viewAll: "すべて表示",
@@ -68,7 +72,7 @@ const TEXT = {
     claim_rejected: "受け取りは拒否されました。", node_down: "送金は送信されませんでした。ノードが起動していることを確認してください。", node_rejected: "ノードがトランザクションを拒否しました。"
   },
   ko: {
-    language: "언어", explorer: "Aegis 탐색기", home: "홈", blocks: "블록", transactions: "트랜잭션", faucetNav: "파우셋",
+    language: "언어", contactLabel: "의견 및 제안", explorer: "Aegis 탐색기", home: "홈", blocks: "블록", transactions: "트랜잭션", faucetNav: "파우셋",
     searchPlaceholder: "주소, 트랜잭션, 블록 또는 토큰 기호 검색", search: "검색", searching: "검색 중…",
     networkTestnet: "테스트넷", networkMainnet: "메인넷", latestBlock: "최신 블록", chainId: "체인 ID", indexedTxs: "트랜잭션 수", baseFee: "기본 수수료",
     indexing: "블록 {indexed} / {latest} 색인 중입니다. 색인이 끝나면 이전 기록이 나타납니다.", latestBlocks: "최신 블록", latestTxs: "최신 트랜잭션", viewAll: "전체 보기",
@@ -90,7 +94,7 @@ const TEXT = {
     claim_rejected: "받기가 거부되었습니다.", node_down: "전송이 보내지지 않았습니다. 노드가 실행 중인지 확인하세요.", node_rejected: "노드가 트랜잭션을 거부했습니다."
   },
   de: {
-    language: "Sprache", explorer: "Aegis Explorer", home: "Start", blocks: "Blöcke", transactions: "Transaktionen", faucetNav: "Faucet",
+    language: "Sprache", contactLabel: "Feedback und Vorschläge", explorer: "Aegis Explorer", home: "Start", blocks: "Blöcke", transactions: "Transaktionen", faucetNav: "Faucet",
     searchPlaceholder: "Adresse, Transaktion, Block oder Token-Symbol suchen", search: "Suchen", searching: "Suche…",
     networkTestnet: "Testnetz", networkMainnet: "Hauptnetz", latestBlock: "Neuester Block", chainId: "Chain-ID", indexedTxs: "Transaktionen", baseFee: "Basisgebühr",
     indexing: "Blöcke {indexed} / {latest} werden indexiert. Ältere Einträge erscheinen danach.", latestBlocks: "Neueste Blöcke", latestTxs: "Neueste Transaktionen", viewAll: "Alle anzeigen",
@@ -112,7 +116,7 @@ const TEXT = {
     claim_rejected: "Abholung abgelehnt.", node_down: "Die Überweisung wurde nicht gesendet. Stellen Sie sicher, dass der Knoten läuft.", node_rejected: "Der Knoten hat die Transaktion abgelehnt."
   },
   fr: {
-    language: "Langue", explorer: "Explorateur Aegis", home: "Accueil", blocks: "Blocs", transactions: "Transactions", faucetNav: "Faucet",
+    language: "Langue", contactLabel: "Commentaires et suggestions", explorer: "Explorateur Aegis", home: "Accueil", blocks: "Blocs", transactions: "Transactions", faucetNav: "Faucet",
     searchPlaceholder: "Rechercher une adresse, une transaction, un bloc ou un symbole", search: "Rechercher", searching: "Recherche…",
     networkTestnet: "Testnet", networkMainnet: "Réseau principal", latestBlock: "Dernier bloc", chainId: "ID de chaîne", indexedTxs: "Transactions", baseFee: "Frais de base",
     indexing: "Indexation des blocs {indexed} / {latest}. Les enregistrements plus anciens apparaissent ensuite.", latestBlocks: "Derniers blocs", latestTxs: "Dernières transactions", viewAll: "Tout voir",
@@ -134,7 +138,7 @@ const TEXT = {
     claim_rejected: "Réception refusée.", node_down: "Le transfert n’a pas été envoyé. Vérifiez que le nœud est en cours d’exécution.", node_rejected: "Le nœud a refusé la transaction."
   },
   ar: {
-    language: "اللغة", explorer: "مستكشف Aegis", home: "الرئيسية", blocks: "الكتل", transactions: "المعاملات", faucetNav: "الصنبور",
+    language: "اللغة", contactLabel: "الملاحظات والاقتراحات", explorer: "مستكشف Aegis", home: "الرئيسية", blocks: "الكتل", transactions: "المعاملات", faucetNav: "الصنبور",
     searchPlaceholder: "ابحث بالعنوان أو المعاملة أو الكتلة أو رمز التوكن", search: "بحث", searching: "جارٍ البحث…",
     networkTestnet: "شبكة تجريبية", networkMainnet: "الشبكة الرئيسية", latestBlock: "أحدث كتلة", chainId: "معرّف السلسلة", indexedTxs: "المعاملات", baseFee: "الرسوم الأساسية",
     indexing: "تجري فهرسة الكتل {indexed} / {latest}. تظهر السجلات الأقدم بعد اكتمال الفهرسة.", latestBlocks: "أحدث الكتل", latestTxs: "أحدث المعاملات", viewAll: "عرض الكل",
@@ -251,6 +255,42 @@ function methodLabel(name) {
   if (name === "native") return t("nativeTransfer");
   if (name === "create") return t("contractCreation");
   return name || "";
+}
+
+function sideLabel(side) {
+  return Number(side) === 0 ? t("buy") : t("sell");
+}
+
+function orderCallText(call) {
+  if (!call) return "";
+  if (call.method === "place") {
+    return `${methodLabel(call.method)} ${call.market || ""} ${sideLabel(call.side)} ${t("tick")} ${call.tick} ${t("qty")} ${call.qty}`.replace(/\s+/g, " ").trim();
+  }
+  if (call.method === "cancel") {
+    return `${methodLabel(call.method)} ${call.market || ""} #${call.orderId}`;
+  }
+  if (call.method === "setLeverage") {
+    return `${methodLabel(call.method)} ${call.market || ""} ${call.leverage}`;
+  }
+  return call.method || "";
+}
+
+function orderLogCells(log) {
+  const decoded = log.decoded || {};
+  const market = decoded.marketName || decoded.market || "";
+  if (decoded.type === "Placed") {
+    return `<tr><td>${addr(log.address)}</td><td>${esc(t("placed"))}</td><td>${addr(decoded.account)}</td><td>${esc(market + " #" + decoded.orderId)}</td><td>${esc(sideLabel(decoded.side) + " · " + t("tick") + " " + decoded.tick + " · " + t("qty") + " " + decoded.qty)}</td></tr>`;
+  }
+  if (decoded.type === "Filled") {
+    return `<tr><td>${addr(log.address)}</td><td>${esc(t("filled"))}</td><td>${esc(market)}</td><td>${esc("#" + decoded.orderId)}</td><td>${esc(t("qty") + " " + decoded.qty)}</td></tr>`;
+  }
+  if (decoded.type === "Cancelled") {
+    return `<tr><td>${addr(log.address)}</td><td>${esc(t("cancelled"))}</td><td>${esc(market)}</td><td>${esc("#" + decoded.orderId)}</td><td>—</td></tr>`;
+  }
+  if (decoded.type === "LeverageSet") {
+    return `<tr><td>${addr(log.address)}</td><td>${esc(t("leverageSet"))}</td><td>${addr(decoded.account)}</td><td>${esc(market)}</td><td>${esc(t("leverage") + " " + decoded.leverage)}</td></tr>`;
+  }
+  return "";
 }
 
 function addr(value, full) {
@@ -597,7 +637,9 @@ async function route() {
       const short = input.length > 180 ? input.slice(0, 180) + "…" : input;
       const logs = (data.logs || []).length ? `<div class="table-wrap"><table><thead><tr><th>${esc(t("token"))}</th><th>${esc(t("method"))}</th><th>${esc(t("from"))}</th><th>${esc(t("to"))}</th><th>${esc(t("value"))}</th></tr></thead><tbody>
         ${data.logs.map((log) => {
-          if (log.decoded) {
+          const orderRow = orderLogCells(log);
+          if (orderRow) return orderRow;
+          if (log.decoded && (log.decoded.type === "Transfer" || log.decoded.type === "Approval")) {
             const kind = log.decoded.type === "Approval" ? t("approval") : t("transferEvent");
             const amount = tokenAmount(log.decoded.amount, log.decimals, log.symbol || tokenSymbol(log.address));
             return `<tr><td>${tokenLink(log.address, log.symbol)}</td><td>${esc(kind)}</td><td>${addr(log.decoded.from)}</td><td>${addr(log.decoded.to)}</td><td>${esc(amount)}</td></tr>`;
@@ -620,6 +662,7 @@ async function route() {
           ${kv(t("gasUsed"), esc(num(data.gasUsed) + " / " + num(data.gas)))}
           ${kv(t("nonce"), num(data.nonce))}
           ${kv(t("method"), esc(methodLabel(data.method)))}
+          ${data.call ? kv(t("decodedCall"), esc(orderCallText(data.call))) : ""}
           ${kv(t("input"), `<details><summary class="mono">${esc(short)}</summary><pre>${esc(input)}</pre></details>`)}
         </dl></div>
         <h2>${esc(t("logs"))}</h2>${logs}`;

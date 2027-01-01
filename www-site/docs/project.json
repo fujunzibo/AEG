@@ -1,0 +1,68 @@
+{
+  "updatedAt": "2026-12-31",
+  "name": "Aegis",
+  "nativeCurrency": { "name": "Aegis", "symbol": "AEG", "decimals": 18 },
+  "signature": "secp256k1",
+  "consensus": "QBFT",
+  "networks": {
+    "mainnet": {
+      "chainId": 200025,
+      "rpc": "https://rpc.aegscan.com",
+      "explorer": "https://aegscan.com",
+      "blockPeriodSeconds": 1
+    },
+    "testnet": {
+      "chainId": 2000251,
+      "rpc": "https://rpc-testnet.aegscan.com",
+      "explorer": "https://testnet.aegscan.com",
+      "faucet": "https://faucet.aegscan.com",
+      "blockPeriodSeconds": 2
+    }
+  },
+  "website": "https://www.aegscan.com",
+  "docs": "https://www.aegscan.com/docs/",
+  "source": {
+    "chain": "https://github.com/fujunzibo/AEG",
+    "wallet": "https://github.com/fujunzibo/aegis"
+  },
+  "serviceFeeAddress": "0xa104fBbAB4A97Cf15Bd9BF4E2D0937Afa9E95BE4",
+  "contracts": {
+    "mainnet": {
+      "pool": "0x1C14610F4E65aD9d3e8BEfd5c15a0Fd7851bE2B6",
+      "router": "0x0d350E0AD5Ec9e42f8D9041814Fa9668c8c0081a",
+      "waeg": "0xE5ebC5bA8245A3a560a4Ad2448Ee1dc4A93d0f4a",
+      "usdae": "0x8DccAcBdCb784D72AEC6914DA0cdCa4AEBbDfc47",
+      "orderBook": "0x9f7DA790A371F0aA79D46b9E2d384780B6ed1EE7",
+      "nftMarket": "0x4A7e4e1Bec71E8D85625E362c4d05F5b43119b90",
+      "shieldPool": "0x2206632CE9899B9D85deDf4fD08033E0a7F6fD99",
+      "ethBridge": ""
+    },
+    "testnet": {
+      "pool": "0x08214EB149adf0afC8F8437c4ca3f6A412eaF83D",
+      "router": "0xfA2d5BbD5d05280A7062cb5a23560C306aCa150a",
+      "waeg": "0x675a5aEc23154820a4209304871Bb83134CEDA40",
+      "usdae": "0x6581d1271509AcA5Ff340c3Cf486C0C2f2993ec9",
+      "orderBook": "0x64aa8574C6Dc92b942937B25f8f85987DF73d789",
+      "nftMarket": "0x07598dD524E116d5018aF655D0fD0E0f07A751ed",
+      "simpleNft": "0x38e70Da77f240494668e94bD901b5746c27A393b",
+      "shieldPool": "0x375A96D51BA7e96628fF052c0b14a207806F93cd",
+      "ethBridgeGateway": "0x7f22B0d877F0DF39C194177437BB2A87CCb7f80f",
+      "weth": "0xC1f0Ec0E3a5C787B26667f6226321d155ab6d5D3",
+      "stablesGateway": "0xE7c491d3f26F2C9Ed551Ba349f75c74eB6d9b073",
+      "bridgedUsdc": "0x437B016fbD8297FB29d7cf6Ebc07E6CF6354936D"
+    },
+    "ethereumSepolia": {
+      "chainId": 11155111,
+      "bridgeGateway": "0xC8E0443433D843595FDC9dfCC145edFE2c07C8B0",
+      "waeg": "0x40aB1E8527C32B55c2482e4c5ED193b3F6A6e89e",
+      "stablesGateway": "0x5d2AA27E4b8c530bCA9A627E4B10636EC9b8812f",
+      "officialUsdc": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238"
+    },
+    "ethereumMainnet": {
+      "chainId": 1,
+      "officialUsdc": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+      "officialUsdt": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+      "bridgeGateway": ""
+    }
+  }
+}

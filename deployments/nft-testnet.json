@@ -1,0 +1,13 @@
+{
+  "deployedAt": "2026-12-26T12:50:26.737Z",
+  "network": "testnet",
+  "chainId": 2000251,
+  "rpc": "https://rpc-testnet.aegscan.com",
+  "deployer": "0x25b4347A654b9577Bb4d9BaA02BA316DF71d6e88",
+  "name": "Aegis Simple NFT",
+  "symbol": "ASNFT",
+  "contract": "0x38e70Da77f240494668e94bD901b5746c27A393b",
+  "deployTx": "0x39a8f96a1960937647f2be92e926eb7196521d764e6ade76440132f789ab3f03",
+  "blockNumber": 1034183,
+  "explorer": "https://testnet.aegscan.com/#/address/0x38e70Da77f240494668e94bD901b5746c27A393b"
+}

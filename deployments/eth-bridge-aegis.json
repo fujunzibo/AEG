@@ -1,0 +1,15 @@
+{
+  "deployedAt": "2026-12-20T01:50:54.539Z",
+  "feeBps": 1,
+  "operator": "0x379044f489082425339A78D527De8f2161a4cE80",
+  "aegis": {
+    "chainId": 2000251,
+    "rpc": "https://rpc-testnet.aegscan.com",
+    "gateway": "0x7f22B0d877F0DF39C194177437BB2A87CCb7f80f",
+    "weth": "0xC1f0Ec0E3a5C787B26667f6226321d155ab6d5D3",
+    "fromBlock": 756405,
+    "deployGatewayTx": "0x46e535b288b9cb45d0f1084de18a45743e4d58855c93b43e3e5e44cf1cef542d",
+    "deployWrappedTx": "0x277a2952c06df579df6d4acd5e781453e7e6a2c211b513a494416f80a1c7bd9f",
+    "fundOperatorTx": "0x566df775651819f15c5802dac2e13f89c186b499770f24895d21cebe8dbc0b5b"
+  }
+}

@@ -9,9 +9,11 @@ use orchard::circuit::{ProvingKey, VerifyingKey};
 use orchard::keys::{FullViewingKey, IncomingViewingKey, Scope, SpendAuthorizingKey, SpendingKey};
 use orchard::note::{ExtractedNoteCommitment, Nullifier, RandomSeed, Rho};
 use orchard::note_encryption::ENC_CIPHERTEXT_SIZE;
-use orchard::tree::{Anchor, MerkleHashOrchard, MerklePath};
+use orchard::tree::{Anchor, MerkleHashOrchard};
+pub use orchard::tree::MerklePath;
 use orchard::value::{NoteValue, ValueCommitment};
-use orchard::{Action, Note, NoteVersion, Proof, NOTE_COMMITMENT_TREE_DEPTH};
+use orchard::{Action, NoteVersion, Proof, NOTE_COMMITMENT_TREE_DEPTH};
+pub use orchard::Note;
 use orchard::primitives::redpallas::{self, Binding, SpendAuth};
 use blake2b_simd::Params;
 
@@ -122,40 +124,120 @@ pub fn shield(seed: &[u8], recipient: &Address, amount: u64, memo: &str, previou
     Ok((calldata, next))
 }
 
-pub fn transfer(seed: &[u8], note: &Note, path: &MerklePath, recipient: &Address, previous: &OrchardFrontier) -> Result<(Vec<u8>, OrchardFrontier), String> {
-    let keys = keys_from_seed(seed)?;
-    let amount = note.value().inner();
-    let memo_bytes = [0u8; 512];
-    let version = BundleVersion::orchard_v2();
-    let mut builder = Builder::new(
-        BundleType::Transactional { bundle_required: true, pad_to_minimum: None },
-        version,
-        version.default_flags(),
-        anchor_of(previous),
-    ).map_err(|error| format!("不能建立屏蔽转账: {error:?}"))?;
-    builder.add_spend(keys.full_viewing.clone(), *note, path.clone()).map_err(|error| format!("不能花费屏蔽票据: {error:?}"))?;
-    builder.add_output(Some(keys.full_viewing.to_ovk(Scope::External)), *recipient, NoteValue::from_raw(amount), memo_bytes)
-        .map_err(|error| format!("不能添加收款: {error:?}"))?;
-    let (unauthorized, _) = builder.build::<i64>(rand::rng()).map_err(|error| format!("不能组装屏蔽转账: {error:?}"))?.ok_or("没有生成屏蔽转账")?;
-    let proven = unauthorized.create_proof(proving_key(), rand::rng()).map_err(|error| format!("不能生成证明: {error:?}"))?;
-    let ask = SpendAuthorizingKey::from(&keys.spending);
-    finish(proven, previous, [0u8; 20], &[ask]).map(|(next, calldata)| (calldata, next))
+pub const MAX_SPENDS: usize = 8;
+
+fn memo_bytes(memo: &str) -> Result<[u8; 512], String> {
+    let raw = memo.as_bytes();
+    if raw.len() > 512 {
+        return Err("备注最长 512 字节".into());
+    }
+    let mut out = [0u8; 512];
+    out[..raw.len()].copy_from_slice(raw);
+    Ok(out)
 }
 
-pub fn unshield(seed: &[u8], note: &Note, path: &MerklePath, payout: [u8; 20], previous: &OrchardFrontier) -> Result<(Vec<u8>, OrchardFrontier), String> {
-    let keys = keys_from_seed(seed)?;
+fn spend_total(keys: &ShieldKeys, spends: &[(Note, MerklePath)]) -> Result<u64, String> {
+    if spends.is_empty() {
+        return Err("没有可花费的隐私余额".into());
+    }
+    if spends.len() > MAX_SPENDS {
+        return Err("一次最多花费 8 张票据，请先把较小的金额转给自己合并".into());
+    }
+    let mut total = 0u64;
+    for (note, _) in spends {
+        if note.recipient() != keys.address {
+            return Err("这张票据不属于当前隐私账户".into());
+        }
+        total = total.checked_add(note.value().inner()).ok_or("数量超出范围")?;
+    }
+    Ok(total)
+}
+
+fn prove_spend(
+    keys: &ShieldKeys,
+    spends: &[(Note, MerklePath)],
+    outputs: &[(&Address, u64, [u8; 512])],
+    payout: [u8; 20],
+    previous: &OrchardFrontier,
+    build_error: &str,
+) -> Result<(Vec<u8>, OrchardFrontier), String> {
     let version = BundleVersion::orchard_v2();
     let mut builder = Builder::new(
         BundleType::Transactional { bundle_required: true, pad_to_minimum: None },
         version,
         version.default_flags(),
         anchor_of(previous),
-    ).map_err(|error| format!("不能建立转出交易: {error:?}"))?;
-    builder.add_spend(keys.full_viewing, *note, path.clone()).map_err(|error| format!("不能花费屏蔽票据: {error:?}"))?;
-    let (unauthorized, _) = builder.build::<i64>(rand::rng()).map_err(|error| format!("不能组装转出交易: {error:?}"))?.ok_or("没有生成转出交易")?;
+    ).map_err(|error| format!("{build_error}: {error:?}"))?;
+    for (note, path) in spends {
+        builder.add_spend(keys.full_viewing.clone(), *note, path.clone()).map_err(|error| format!("不能花费屏蔽票据: {error:?}"))?;
+    }
+    for (recipient, amount, memo) in outputs {
+        builder.add_output(Some(keys.full_viewing.to_ovk(Scope::External)), **recipient, NoteValue::from_raw(*amount), *memo)
+            .map_err(|error| format!("不能添加收款: {error:?}"))?;
+    }
+    let (unauthorized, _) = builder.build::<i64>(rand::rng()).map_err(|error| format!("不能组装屏蔽交易: {error:?}"))?.ok_or("没有生成屏蔽交易")?;
     let proven = unauthorized.create_proof(proving_key(), rand::rng()).map_err(|error| format!("不能生成证明: {error:?}"))?;
     let ask = SpendAuthorizingKey::from(&keys.spending);
     finish(proven, previous, payout, &[ask]).map(|(next, calldata)| (calldata, next))
+}
+
+pub fn transfer(seed: &[u8], note: &Note, path: &MerklePath, recipient: &Address, previous: &OrchardFrontier) -> Result<(Vec<u8>, OrchardFrontier), String> {
+    transfer_amount(seed, &[(*note, path.clone())], recipient, note.value().inner(), "", previous)
+}
+
+pub fn transfer_amount(
+    seed: &[u8],
+    spends: &[(Note, MerklePath)],
+    recipient: &Address,
+    amount: u64,
+    memo: &str,
+    previous: &OrchardFrontier,
+) -> Result<(Vec<u8>, OrchardFrontier), String> {
+    if amount == 0 {
+        return Err("数量要大于 0".into());
+    }
+    let keys = keys_from_seed(seed)?;
+    let total = spend_total(&keys, spends)?;
+    if total < amount {
+        return Err("隐私余额不足".into());
+    }
+    let mut outputs = vec![(recipient, amount, memo_bytes(memo)?)];
+    let change = total - amount;
+    if change > 0 {
+        outputs.push((&keys.address, change, [0u8; 512]));
+    }
+    prove_spend(&keys, spends, &outputs, [0u8; 20], previous, "不能建立屏蔽转账")
+}
+
+pub fn unshield(seed: &[u8], note: &Note, path: &MerklePath, payout: [u8; 20], previous: &OrchardFrontier) -> Result<(Vec<u8>, OrchardFrontier), String> {
+    unshield_amount(seed, &[(*note, path.clone())], note.value().inner(), payout, previous)
+}
+
+pub fn unshield_amount(
+    seed: &[u8],
+    spends: &[(Note, MerklePath)],
+    amount: u64,
+    payout: [u8; 20],
+    previous: &OrchardFrontier,
+) -> Result<(Vec<u8>, OrchardFrontier), String> {
+    if amount == 0 {
+        return Err("数量要大于 0".into());
+    }
+    if payout == [0u8; 20] {
+        return Err("公开地址无效".into());
+    }
+    let keys = keys_from_seed(seed)?;
+    let total = spend_total(&keys, spends)?;
+    if total < amount {
+        return Err("隐私余额不足".into());
+    }
+    let change = total - amount;
+    let outputs = if change > 0 {
+        vec![(&keys.address, change, [0u8; 512])]
+    } else {
+        Vec::new()
+    };
+    prove_spend(&keys, spends, &outputs, payout, previous, "不能建立转出交易")
 }
 
 pub fn scan(incoming_bytes: &[u8; 64], previous: &OrchardFrontier, calldata: &[u8]) -> Result<Vec<FoundNote>, String> {
@@ -185,6 +267,40 @@ pub fn scan(incoming_bytes: &[u8; 64], previous: &OrchardFrontier, calldata: &[u
         memo,
         record: encode_note(&note, &witness),
     }).collect())
+}
+
+pub fn scan_transactions(
+    incoming_bytes: &[u8; 64],
+    previous: &OrchardFrontier,
+    transactions: &[Vec<u8>],
+) -> Result<(Vec<FoundNote>, OrchardFrontier), String> {
+    let incoming = IncomingViewingKey::from_bytes(incoming_bytes).into_option().ok_or("查看密钥无效")?;
+    let mut frontier = previous.clone();
+    let mut tracked: Vec<(Note, String, IncrementalWitness<MerkleHashOrchard, DEPTH>)> = Vec::new();
+    for calldata in transactions {
+        let public_data = decode_calldata(calldata)?;
+        let bundle = decode_bundle(&public_data.bundle)?;
+        for (index, action) in bundle.actions().iter().enumerate() {
+            let leaf = MerkleHashOrchard::from_cmx(action.cmx());
+            for item in &mut tracked {
+                item.2.append(leaf).map_err(|_| "承诺树已满")?;
+            }
+            if !frontier.append(leaf) {
+                return Err("承诺树已满".into());
+            }
+            if let Some((note, _address, memo)) = bundle.decrypt_output_with_key(index, &incoming) {
+                let tree = CommitmentTree::from_frontier(&frontier);
+                let witness = IncrementalWitness::from_tree(tree).ok_or("不能为这张票据保留证明路径")?;
+                tracked.push((note, memo_text(&memo), witness));
+            }
+        }
+    }
+    let notes = tracked.into_iter().map(|(note, memo, witness)| FoundNote {
+        value: note.value().inner(),
+        memo,
+        record: encode_note(&note, &witness),
+    }).collect();
+    Ok((notes, frontier))
 }
 
 pub fn check_calldata(payload: &[u8], value_wei: u128) -> Result<(), String> {
@@ -643,5 +759,46 @@ mod tests {
         let (note, path) = decode_note_record(&found[0].record).unwrap();
         let (out, _) = unshield(&seed, &note, &path, [1u8; 20], &after_transfer).unwrap();
         check_calldata(&out, 0).unwrap();
+    }
+
+    #[test]
+    fn later_commitments_refresh_the_note_path() {
+        let seed = [9u8; 32];
+        let keys = keys_from_seed(&seed).unwrap();
+        let empty = empty_frontier();
+        let (first, after_first) = shield(&seed, &keys.address, 5, "first", &empty).unwrap();
+        let stale = scan(&keys.incoming.to_bytes(), &empty, &first).unwrap();
+        let (second, after_second) = shield(&seed, &keys.address, 3, "second", &after_first).unwrap();
+        let (note, stale_path) = decode_note_record(&stale[0].record).unwrap();
+        let cmx = ExtractedNoteCommitment::from(note.commitment());
+        assert_ne!(stale_path.root(cmx).to_bytes(), anchor_of(&after_second).to_bytes());
+        let (fresh, frontier) = scan_transactions(&keys.incoming.to_bytes(), &empty, &[first, second]).unwrap();
+        assert_eq!(encode_frontier(&frontier), encode_frontier(&after_second));
+        assert_eq!(fresh.len(), 2);
+        let (note, path) = decode_note_record(&fresh[0].record).unwrap();
+        let cmx = ExtractedNoteCommitment::from(note.commitment());
+        assert_eq!(path.root(cmx).to_bytes(), anchor_of(&after_second).to_bytes());
+    }
+
+    #[test]
+    fn partial_transfer_returns_change_and_partial_unshield_pays_the_amount() {
+        let seed = [9u8; 32];
+        let keys = keys_from_seed(&seed).unwrap();
+        let empty = empty_frontier();
+        let (shielded, after_shield) = shield(&seed, &keys.address, 10, "", &empty).unwrap();
+        let (found, _) = scan_transactions(&keys.incoming.to_bytes(), &empty, &[shielded]).unwrap();
+        let (note, path) = decode_note_record(&found[0].record).unwrap();
+        let (moved, after_transfer) = transfer_amount(&seed, &[(note, path)], &keys.address, 4, "pay", &after_shield).unwrap();
+        check_calldata(&moved, 0).unwrap();
+        let (received, _) = scan_transactions(&keys.incoming.to_bytes(), &after_shield, &[moved]).unwrap();
+        let mut values: Vec<u64> = received.iter().map(|note| note.value).collect();
+        values.sort_unstable();
+        assert_eq!(values, vec![4, 6]);
+        let spends: Vec<(Note, MerklePath)> = received.iter().map(|note| decode_note_record(&note.record).unwrap()).collect();
+        let (out, _) = unshield_amount(&seed, &spends, 7, [1u8; 20], &after_transfer).unwrap();
+        check_calldata(&out, 0).unwrap();
+        let public_data = decode_calldata(&out).unwrap();
+        assert_eq!(public_data.value_balance, 7);
+        assert_eq!(public_data.payout, [1u8; 20]);
     }
 }

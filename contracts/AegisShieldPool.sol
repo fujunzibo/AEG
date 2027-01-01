@@ -1,16 +1,20 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
-/// @notice Testnet shielded pool for AEG.
+/// @notice Shielded pool for AEG.
 /// The node plugin verifies the Orchard proof, signatures, and Merkle update.
-/// This contract checks that the update starts from the current anchor and frontier,
-/// records nullifiers, and moves the public AEG that the proof's value balance names.
+/// This contract accepts only a direct call, so that plugin check cannot be skipped
+/// by calling the pool from another contract. It checks that the update starts from
+/// the current anchor and frontier, records nullifiers, writes the new tree, and
+/// only then moves the public AEG that the proof's value balance names.
 contract AegisShieldPool {
     uint256 public constant UNIT = 1_000_000_000;
 
     bytes32 public root;
     bytes public frontier;
     mapping(bytes32 => bool) public nullifierUsed;
+
+    uint256 private locked = 1;
 
     event Transact(bytes32 indexed anchor, bytes32 indexed newRoot, int256 valueBalance, bytes bundle);
 
@@ -31,6 +35,10 @@ contract AegisShieldPool {
         int256 valueBalance,
         address payable payout
     ) external payable {
+        require(locked == 1, "reentrant");
+        locked = 2;
+        require(msg.sender == tx.origin, "direct");
+        require(valueBalance >= type(int64).min && valueBalance <= type(int64).max, "balance");
         require(anchor == root, "anchor");
         require(keccak256(previousFrontier) == keccak256(frontier), "frontier");
         require(newRoot != bytes32(0), "newRoot");
@@ -41,20 +49,28 @@ contract AegisShieldPool {
             require(!nullifierUsed[nullifier], "spent");
             nullifierUsed[nullifier] = true;
         }
+
         if (valueBalance > 0) {
             require(msg.value == 0, "value");
-            uint256 pay = uint256(valueBalance) * UNIT;
-            (bool ok, ) = payout.call{value: pay}("");
-            require(ok, "pay");
         } else if (valueBalance < 0) {
             require(payout == address(0), "payout");
-            uint256 need = uint256(-valueBalance) * UNIT;
-            require(msg.value == need, "value");
+            require(msg.value == uint256(-valueBalance) * UNIT, "value");
         } else {
             require(msg.value == 0, "value");
         }
+
         root = newRoot;
         frontier = newFrontier;
         emit Transact(anchor, newRoot, valueBalance, bundle);
+
+        if (valueBalance > 0) {
+            _pay(payout, uint256(valueBalance) * UNIT);
+        }
+        locked = 1;
+    }
+
+    function _pay(address payable payout, uint256 amount) private {
+        (bool ok, ) = payout.call{value: amount}("");
+        require(ok, "pay");
     }
 }

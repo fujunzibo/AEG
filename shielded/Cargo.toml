@@ -5,7 +5,7 @@ edition = "2021"
 publish = false
 
 [dependencies]
-orchard = { version = "0.17", features = ["circuit"] }
+orchard = { version = "0.17", default-features = false, features = ["circuit", "std", "zeroize"] }
 incrementalmerkletree = { version = "0.9", features = ["legacy-api"] }
 nonempty = "0.11"
 rand = "0.10"

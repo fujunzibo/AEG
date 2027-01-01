@@ -17,7 +17,10 @@ final class ShieldDaemon {
     private BufferedReader output;
 
     ShieldDaemon(final Path pluginDir) {
-        this.binary = pluginDir.resolve("aegis-shield.exe");
+        final String name = System.getProperty("os.name", "").toLowerCase().contains("win")
+                ? "aegis-shield.exe"
+                : "aegis-shield";
+        this.binary = pluginDir.resolve(name);
     }
 
     synchronized void start() {

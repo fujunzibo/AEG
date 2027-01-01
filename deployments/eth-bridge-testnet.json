@@ -1,0 +1,42 @@
+{
+  "deployedAt": "2026-12-20T02:54:22.843Z",
+  "feeBps": 1,
+  "operator": "0x379044f489082425339A78D527De8f2161a4cE80",
+  "aegis": {
+    "chainId": 2000251,
+    "rpc": "https://rpc-testnet.aegscan.com",
+    "gateway": "0x7f22B0d877F0DF39C194177437BB2A87CCb7f80f",
+    "weth": "0xC1f0Ec0E3a5C787B26667f6226321d155ab6d5D3",
+    "fromBlock": 756405,
+    "deployGatewayTx": "0x46e535b288b9cb45d0f1084de18a45743e4d58855c93b43e3e5e44cf1cef542d",
+    "deployWrappedTx": "0x277a2952c06df579df6d4acd5e781453e7e6a2c211b513a494416f80a1c7bd9f"
+  },
+  "ethereum": {
+    "chainId": 11155111,
+    "rpc": "https://ethereum-sepolia-rpc.publicnode.com",
+    "gateway": "0xC8E0443433D843595FDC9dfCC145edFE2c07C8B0",
+    "waeg": "0x40aB1E8527C32B55c2482e4c5ED193b3F6A6e89e",
+    "fromBlock": 12373549,
+    "deployGatewayTx": "0x8160d62b0f8e5a5d31a971b9614389907a9f3c7b7db3b964a61f8ef988e2a1a9",
+    "deployWrappedTx": "0x5acd812abd470770691fe21b8224bfb88c96b48ffa57e56655856a5b427f9492"
+  },
+  "stables": {
+    "deployedAt": "2026-12-20T11:26:51.261Z",
+    "aegis": {
+      "gateway": "0xE7c491d3f26F2C9Ed551Ba349f75c74eB6d9b073",
+      "usdc": "0x437B016fbD8297FB29d7cf6Ebc07E6CF6354936D",
+      "usdt": "",
+      "fromBlock": 773672,
+      "deployGatewayTx": "0x47e48c833e5b2f43ddd659eaca33a4bb9ec6084a8371b68e273b618541275508",
+      "deployUsdcTx": "0x0b5214427470b506d130e201e99523e6bac48e493feaac98c9c71e6c091da546",
+      "fundOperatorTx": "0x5a9a111059d065858bdd98dbc93587eae1ee2e4557ae2201a42b958548a65f6a"
+    },
+    "ethereum": {
+      "gateway": "0x5d2AA27E4b8c530bCA9A627E4B10636EC9b8812f",
+      "usdc": "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238",
+      "usdt": "",
+      "fromBlock": 12375923,
+      "deployGatewayTx": "0xcade0a59d26f95b882474834344a11200e579bf5cfb95297e70382203c5fc9cd"
+    }
+  }
+}

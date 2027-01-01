@@ -13,10 +13,12 @@ final class ShieldRule implements TransactionValidationRule {
     static final Bytes SELECTOR = Bytes.fromHexString("0xe750872d");
 
     private final Path poolFile;
+    private final Path retiredFile;
     private final ShieldDaemon daemon;
 
     ShieldRule(final Path pluginDir, final ShieldDaemon daemon) {
         this.poolFile = pluginDir.resolve("shield-pool.address");
+        this.retiredFile = pluginDir.resolve("shield-pool.retired");
         this.daemon = daemon;
     }
 
@@ -26,7 +28,11 @@ final class ShieldRule implements TransactionValidationRule {
         if (to.isEmpty()) {
             return Optional.empty();
         }
-        final Address pool = readPool();
+        final Address retired = readAddress(retiredFile);
+        if (retired != null && retired.equals(to.get())) {
+            return Optional.of("旧隐私池已停用");
+        }
+        final Address pool = readAddress(poolFile);
         if (pool == null || !pool.equals(to.get())) {
             return Optional.empty();
         }
@@ -42,12 +48,12 @@ final class ShieldRule implements TransactionValidationRule {
         }
     }
 
-    private Address readPool() {
-        if (!Files.isRegularFile(poolFile)) {
+    private Address readAddress(final Path file) {
+        if (!Files.isRegularFile(file)) {
             return null;
         }
         try {
-            final String text = Files.readString(poolFile).trim();
+            final String text = Files.readString(file).trim();
             if (text.isEmpty()) {
                 return null;
             }

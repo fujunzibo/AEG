@@ -1,0 +1,10 @@
+{
+  "deployedAt": "2026-12-30T18:12:41.919Z",
+  "label": "testnet",
+  "chainId": 2000251,
+  "shieldPool": "0x375A96D51BA7e96628fF052c0b14a207806F93cd",
+  "deployTx": "0x683c079eefe6f9f4f230a32d3a51fe02a5ee5ac84cf423bc620c2524b6e3ddce",
+  "blockNumber": 1216247,
+  "root": "0xae2935f1dfd8a24aed7c70df7de3a668eb7a49b1319880dde2bbd9031ae5d82f",
+  "frontier": "0x00"
+}

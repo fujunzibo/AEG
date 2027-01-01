@@ -9,6 +9,14 @@ from pathlib import Path
 
 TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
 APPROVAL_TOPIC = "0x8c5be1e5ebec7d5bd14f71427d1e84f3dd0314c0f7b2291e5b200ac8c7c3b925"
+PAGE_SIZE = 20
+
+try:
+    from eth_utils import keccak
+except ImportError:
+    keccak = None
+
+
 def _selector_map() -> dict[str, str]:
     signatures = {
         "setOwner(address)": "setOwner",
@@ -22,8 +30,11 @@ def _selector_map() -> dict[str, str]:
         "removeLiquidity(address,address,uint256,uint256,uint256)": "removeLiquidity",
         "swap(address,address,uint256,uint256)": "swap",
         "place(address,address,uint256,uint256)": "place",
+        "place(string,uint8,uint64,uint64)": "place",
         "fill(uint256,uint256)": "fill",
         "cancel(uint256)": "cancel",
+        "cancel(string,uint256)": "cancel",
+        "setLeverage(string,uint256)": "setLeverage",
         "lock(address,uint256,uint256,address)": "lock",
         "release(uint256,address,address,address,uint256,uint256)": "release",
         "deposit()": "deposit",
@@ -37,6 +48,23 @@ def _selector_map() -> dict[str, str]:
 
 
 SELECTORS = _selector_map()
+SELECTORS.update({
+    "0xed6fc26e": "place",
+    "0x06909f69": "cancel",
+    "0x95512d59": "setLeverage",
+})
+
+PLACED_TOPIC = "0x176e63add3b3d6121102819590c3a17a198f6bc8255d5e10de7f615d150ba4b5"
+FILLED_TOPIC = "0xe25418ea71ddbbc3ba11234b5c40ed008adb12ecfead0347e9eab26158b9be4a"
+CANCELLED_TOPIC = "0x9a07783c26ba1161617a3713cf36578795b21ea2c22643a1e3875722f3f0413b"
+LEVERAGE_TOPIC = "0x14c1ce431bda9bd47ce2c59d0ce8caa0752e7f3a22b7554ec5be3798de981ac7"
+MARKET_NAMES = {
+    "0xd66be17901695a51e4dbc149c3b66ca0e37a8d6e7d28dcb1755de84b1f943691": "AEG-USDae",
+}
+ORDER_BOOKS = {
+    2000251: "0x64aa8574c6dc92b942937b25f8f85987df73d789",
+    200025: "0x9f7da790a371f0aa79d46b9e2d384780b6ed1ee7",
+}
 
 
 class NotFound(LookupError):
@@ -124,6 +152,12 @@ def abi_word(data: str, index: int) -> bytes | None:
     start = index * 64
     if len(raw) < start + 64:
         return None
+    try:
+        return bytes.fromhex(raw[start:start + 64])
+    except ValueError:
+        return None
+
+
 def abi_uint(data: str) -> int | None:
     word = abi_word(data, 0)
     if word is None:
@@ -141,6 +175,10 @@ def abi_address(data: str) -> str:
 def abi_string(data: str) -> str:
     raw = data[2:] if str(data).startswith("0x") else str(data or "")
     if len(raw) < 128:
+        return ""
+    try:
+        blob = bytes.fromhex(raw)
+    except ValueError:
         return ""
     offset = int.from_bytes(blob[:32], "big")
     if offset + 32 > len(blob):
@@ -160,6 +198,10 @@ def abi_text(data: str) -> str:
         if text:
             return text
     if len(raw) < 64:
+        return ""
+    try:
+        blob = bytes.fromhex(raw[:64]).rstrip(b"\x00")
+    except ValueError:
         return ""
     if not blob or any(byte < 32 or byte >= 127 for byte in blob):
         return ""
@@ -185,11 +227,22 @@ def read_erc20(upstream: str, address: str):
     """Return token metadata, False when the contract is not an ERC-20, or None when it should be retried."""
     if not (address.startswith("0x") and len(address) == 42):
         return False
+    try:
+        code = rpc_call(upstream, "eth_getCode", [address, "latest"]) or "0x"
+    except Exception:
+        return None
     if code in ("0x", "0x0"):
         return None
 
     def call(selector: str) -> str:
         return rpc_call(upstream, "eth_call", [{"to": address, "data": selector}, "latest"]) or "0x"
+
+    try:
+        name = clean_token_text(abi_text(call(NAME_SELECTOR)), 64)
+        symbol = clean_token_text(abi_text(call(SYMBOL_SELECTOR)), 32)
+        decimals = abi_uint(call(DECIMALS_SELECTOR))
+    except RuntimeError:
+        return False
     except Exception:
         return None
     if not symbol or decimals is None or decimals > 255:
@@ -224,12 +277,62 @@ def topic_address(topic: str) -> str:
     return "0x" + topic[-40:].lower()
 
 
+def topic_uint(topic: str) -> str:
+    return str(int(topic, 16))
+
+
+def data_uint(data: str, index: int) -> str:
+    word = abi_word(data, index)
+    if word is None:
+        return "0"
+    return str(int.from_bytes(word, "big"))
+
+
+def market_name(key: str) -> str:
+    return MARKET_NAMES.get((key or "").lower(), key or "")
+
+
+def decode_order_call(tx_input: str) -> dict | None:
+    if not tx_input or len(tx_input) < 10:
+        return None
+    selector = tx_input[:10].lower()
+    body = "0x" + tx_input[10:]
+    if selector == "0xed6fc26e":
+        side = abi_word(body, 1)
+        if side is None:
+            return None
+        return {
+            "method": "place",
+            "market": abi_string(body),
+            "side": int.from_bytes(side, "big"),
+            "tick": data_uint(body, 2),
+            "qty": data_uint(body, 3),
+        }
+    if selector == "0x06909f69":
+        return {
+            "method": "cancel",
+            "market": abi_string(body),
+            "orderId": data_uint(body, 1),
+        }
+    if selector == "0x95512d59":
+        return {
+            "method": "setLeverage",
+            "market": abi_string(body),
+            "leverage": data_uint(body, 1),
+        }
+    return None
+
+
 def load_labels(root: Path, chain_id: int, faucet: str) -> dict[str, str]:
     labels = {}
     if faucet:
         labels[faucet.lower()] = "faucet"
     path = root / "deployments" / "latest.json"
     if not path.exists():
+        return labels
+    try:
+        document = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
         return labels
     for section in ("testnet", "mainnet"):
         network = document.get(section) or {}
@@ -360,6 +463,11 @@ class Explorer:
             code = rpc_call(self.upstream, "eth_getCode", [address, "latest"]) or "0x"
             if code not in ("0x", "0x0"):
                 kept[address] = name
+        book = ORDER_BOOKS.get(chain_id)
+        if book:
+            code = rpc_call(self.upstream, "eth_getCode", [book, "latest"]) or "0x"
+            if code not in ("0x", "0x0"):
+                kept[book] = "book"
         self.labels = kept
 
     def _catch_up(self) -> None:
@@ -576,6 +684,7 @@ class Explorer:
         payload = self._tx_row(row)
         payload.update(progress)
         payload["input"] = row["input"]
+        payload["call"] = decode_order_call(row["input"] or "")
         payload["logs"] = [self._log_row(item) for item in logs]
         return payload
 
@@ -656,6 +765,7 @@ class Explorer:
                 )
             )
         payload["logs"] = logs
+        payload["call"] = decode_order_call(payload.get("input") or "")
         payload.update(progress)
         return payload
 
@@ -1077,7 +1187,7 @@ class Explorer:
             "gasPrice": row["gas_price"],
             "status": row["status"],
             "timestamp": row["timestamp"],
-            "method": row["method"],
+            "method": method_name(row["input"] or "0x", row["to_addr"] or ""),
             **self._token_fields(row),
         }
 
@@ -1120,6 +1230,40 @@ class Explorer:
                 "from": topic_address(row["topic1"]),
                 "to": topic_address(row["topic2"]),
                 "amount": str(hex_int(row["data"])),
+            }
+        elif row["topic0"] == PLACED_TOPIC and row["topic1"] and row["topic2"] and row["topic3"]:
+            decoded = {
+                "type": "Placed",
+                "market": row["topic1"],
+                "marketName": market_name(row["topic1"]),
+                "orderId": topic_uint(row["topic2"]),
+                "account": topic_address(row["topic3"]),
+                "side": int(data_uint(row["data"], 0)),
+                "tick": data_uint(row["data"], 1),
+                "qty": data_uint(row["data"], 2),
+            }
+        elif row["topic0"] == FILLED_TOPIC and row["topic1"] and row["topic2"]:
+            decoded = {
+                "type": "Filled",
+                "market": row["topic1"],
+                "marketName": market_name(row["topic1"]),
+                "orderId": topic_uint(row["topic2"]),
+                "qty": data_uint(row["data"], 0),
+            }
+        elif row["topic0"] == CANCELLED_TOPIC and row["topic1"] and row["topic2"]:
+            decoded = {
+                "type": "Cancelled",
+                "market": row["topic1"],
+                "marketName": market_name(row["topic1"]),
+                "orderId": topic_uint(row["topic2"]),
+            }
+        elif row["topic0"] == LEVERAGE_TOPIC and row["topic1"] and row["topic2"]:
+            decoded = {
+                "type": "LeverageSet",
+                "account": topic_address(row["topic1"]),
+                "market": row["topic2"],
+                "marketName": market_name(row["topic2"]),
+                "leverage": data_uint(row["data"], 0),
             }
         payload = {"address": row["address"], "topics": topics, "data": row["data"], "decoded": decoded, "symbol": "", "decimals": None}
         meta = self._token_meta(row["address"] or "")

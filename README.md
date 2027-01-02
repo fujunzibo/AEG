@@ -1,5 +1,7 @@
 # Aegis
 
+[中文](README.md) · [English](README.en.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Deutsch](README.de.md) · [العربية](README.ar.md)
+
 Aegis 是一条兼容以太坊的公链。原生代币是 AEG，18 位小数。账户和签名使用 secp256k1，执行环境是 EVM，共识是 QBFT。
 
 这个仓库包含隐私池合约、隐私证明、Besu 校验插件、官网说明和部署脚本。钱包在另一个仓库：<https://github.com/simonaeg/aegis>。
